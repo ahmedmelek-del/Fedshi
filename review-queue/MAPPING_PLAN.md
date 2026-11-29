@@ -21,6 +21,12 @@
 App products in total: 6,745. Many are old or non-FED assortment that will never have a FED item. That's fine: the target
 is every FED item that reached the app.
 
+## Status (29 Nov 2026)
+- **Read-only view `public.fed_app_links` is live** (Commercial Platform). It uses four exact methods: `sku_fed_code`, `input_sku`, `po_resourced` (purchase order `fid` → `resourced_fid`) and `erp_pr` (PR code → ERPNext lines, only when the PR maps to exactly one app product).
+- Result: 1,427 app products ↔ 1,257 FED items; 328 products are confirmed by more than one method; 340 of the 1,281 ghost-tested items now have a sales link.
+- 113 products point to more than one FED item, probably duplicate FED items or bundles. Resolve these before anything is persisted.
+- Not written into `assortment_mappings`: that table belongs to the nightly `run-assortment-sync`, which is paused (`assortment_sync_paused=true`) and was emptied after creating synthetic inputs and items. Persisting there needs the owner's OK.
+
 ## Plan
 ### Layer 1: exact links (no human needed)
 1. Fill `assortment_mappings` from the two exact paths. Add `method` (`sku_fed_code` / `input_sku` / `erp_pr` /
