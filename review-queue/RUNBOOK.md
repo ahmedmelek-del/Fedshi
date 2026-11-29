@@ -25,6 +25,10 @@ This writes `data/pending.json`, plus a text sheet and a photo contact sheet (20
 in `data/judge/`. If it says 0 pending, stop: everything is already scored.
 
 ## 2. Judge
+- Read Ahmed's recent feedback first: `python3 score_queue.py feedback 30`. It shows the verdicts (too high / too low),
+  the factors he says the score missed, and his own novelty/wow/video against the AI's.
+  - Use it as calibration for the judge. For example, if he keeps marking novelty too high, score novelty more strictly.
+  - It never changes the formula or a saved score; formula changes go through a backtest and his OK.
 - Read `judge.md`.
 - For each sheet, read `sheet_NN.txt` and open `sheet_NN.png` with the Read tool. Look at every photo.
 - Write `data/judge/answer_NN.json` with an answer for every ticket.
@@ -43,7 +47,8 @@ End with a short summary:
 - how many suggestions were scored;
 - the count per tier;
 - the top 5 (ticket, name, score);
-- agreement so far from `stats`: for each tier, how many Ahmed approved or rejected, and how tested items did.
+- agreement so far from `stats`: for each tier, how many Ahmed approved or rejected, and how tested items did;
+- feedback so far: how many feedback rows, the top missed factors and any judge bias.
 
 ## Formula (v1)
 score = 100 × (0.75 × judge + 0.25 × data) + 10 if the same FED item passed a ghost test before + 8 if it already sold 20+ orders in its first 30 days on Fedshi (v1.1, via the `fed_app_link_best` view; capped at 100).

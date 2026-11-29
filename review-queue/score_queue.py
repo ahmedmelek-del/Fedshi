@@ -11,6 +11,7 @@ Commands (run from review-queue/):
   python3 score_queue.py combine         # data/judge/answer_NN.json + signals -> data/scores.json (and a summary)
   python3 score_queue.py save            # data/scores.json -> Supabase review_scores
   python3 score_queue.py stats           # shadow-mode agreement per tier (JSON)
+  python3 score_queue.py feedback [days]  # Ahmed's score feedback from the Review Queue -> data/feedback.json + summary
 
 Supabase calls use the funnel key (SOURCING_TOKEN env var); see RUNBOOK.md.
 """
@@ -200,6 +201,27 @@ def stats():
     print(json.dumps(rpc('review_stats', {}), indent=1))
 
 
+def feedback(days=30):
+    import collections
+    import datetime
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=int(days))).isoformat()
+    rows = rpc('review_feedback', {'since': since})
+    os.makedirs('data', exist_ok=True)
+    json.dump(rows, open('data/feedback.json', 'w'), ensure_ascii=False, indent=1)
+    verdicts = collections.Counter(r.get('verdict') or 'none' for r in rows)
+    factors = collections.Counter(f for r in rows for f in (r.get('factors') or []))
+    gaps = collections.defaultdict(list)   # Ahmed's 1-5 minus the AI's, per judge criterion
+    for r in rows:
+        for k in ('novelty', 'wow', 'video'):
+            mine, ai = (r.get('judge') or {}).get(k), (r.get('ai_judge') or {}).get(k)
+            if mine is not None and ai is not None:
+                gaps[k].append(mine - ai)
+    print(json.dumps({'feedback_rows': len(rows), 'verdicts': verdicts, 'top_missed_factors': factors.most_common(8),
+                      'judge_bias_ahmed_minus_ai': {k: round(sum(v) / len(v), 2) for k, v in gaps.items() if v},
+                      'notes': [f"{r['ticket_id']}: {r['note']}" for r in rows if r.get('note')][:10]},
+                     ensure_ascii=False, indent=1))
+
+
 if __name__ == '__main__':
     cmd, args = sys.argv[1], sys.argv[2:]
-    {'pending': pending, 'combine': combine, 'save': save, 'stats': stats}[cmd](*args)
+    {'pending': pending, 'combine': combine, 'save': save, 'stats': stats, 'feedback': feedback}[cmd](*args)
