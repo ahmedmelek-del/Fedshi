@@ -24,11 +24,14 @@ import urllib.request
 
 SUPABASE = 'https://rndbaaladvmgpbsecxba.supabase.co/rest/v1/rpc/'
 PUBLISHABLE_KEY = 'sb_publishable_LIxScKDbumZJE62PSvVC9A_LMl6Txut'  # public key, safe to keep in the repo
-MODEL_VERSION = 'v1.1-2026-11-29'
+MODEL_VERSION = 'v1.2-2026-11-29'
 
 # v1 weights, calibrated on a blind backtest of 240 suggestions (Sep-Nov 2026): judge AUC 0.66 vs everything.
 JUDGE_WEIGHTS = {'novelty': 0.50, 'wow': 0.25, 'video': 0.25}   # 1-5 scores from the judge
 JUDGE_SHARE, DATA_SHARE = 0.75, 0.25
+# Inside the data part: product type 80%, buyer 20% (= 5% of the score). Ahmed: buyers raise almost everything,
+# so their track record gets little weight; backtest AUC 0.662 -> 0.660 when lowered from 12.5% to 5%.
+PTYPE_WEIGHT, BUYER_WEIGHT = 0.8, 0.2
 PASSED_BEFORE_BONUS = 10
 APP_SELLER_BONUS = 8          # same FED item already sold 20+ orders in its first 30 days on Fedshi
 APP_SELLER_MIN_O30 = 20       # backtest (80 retests): 44-53% win vs 30% without; product-type sales showed no signal
@@ -119,7 +122,7 @@ def score_one(r, j):
     passed_before = r['item_passed'] > 0 and r['item_failed'] == 0
     o30 = r.get('item_app_orders_30d')
     app_seller = o30 is not None and o30 >= APP_SELLER_MIN_O30
-    s = (100 * (JUDGE_SHARE * jn + DATA_SHARE * (0.5 * pt + 0.5 * bu)) + (PASSED_BEFORE_BONUS if passed_before else 0)
+    s = (100 * (JUDGE_SHARE * jn + DATA_SHARE * (PTYPE_WEIGHT * pt + BUYER_WEIGHT * bu)) + (PASSED_BEFORE_BONUS if passed_before else 0)
          + (APP_SELLER_BONUS if app_seller else 0))
     s = int(round(min(100, max(0, s))))
     tier = next(t for t, cut in TIERS if s >= cut)

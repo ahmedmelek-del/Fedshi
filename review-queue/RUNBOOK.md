@@ -9,7 +9,7 @@ The results are saved in Supabase `review_scores`. Item Flow Tracker shows them 
 there to sort the queue and to measure agreement.
 
 Work from `review-queue/` in the `ahmedmelek-del/fedshi` repo. Run outputs (`data/`) are git-ignored; don't commit them.
-Suggested schedule: twice a day, about 10:00 and 17:00 Baghdad. About 67 new suggestions arrive per day.
+Schedule: hourly at :45 from 10:45 to 17:45 Baghdad, Saturday to Thursday (no Friday); suggestions mostly arrive 10 AM – 5 PM. About 67 new suggestions arrive per day.
 
 ## 0. Key
 Get the funnel key the same way as the product funnel's daily run (`product-funnel/poc/DAILY_RUN.md` step 0):
@@ -53,8 +53,8 @@ End with a short summary:
 ## Formula (v1)
 score = 100 × (0.75 × judge + 0.25 × data) + 10 if the same FED item passed a ghost test before + 8 if it already sold 20+ orders in its first 30 days on Fedshi (v1.1, via the `fed_app_link_best` view; capped at 100).
 - **judge** = 0.50 novelty + 0.25 wow + 0.25 video, scaled from 1–5 to 0–1.
-- **data** = the average of the product type's and the buyer's smoothed ghost-test win rates, each scaled from
-  20–45% to 0–1.
+- **data** = 80% the product type's and 20% the buyer's smoothed ghost-test win rate (v1.2: buyers raise almost
+  everything, so the buyer gets 5% of the whole score), each scaled from 20–45% to 0–1.
 - **Tiers:** A ≥ 55, B ≥ 40, C ≥ 28, D below 28.
 
 Backtest on 240 past suggestions (Sep 1 – Nov 10, 2026: 80 winners, 80 losers, 80 rejected by Ahmed):
