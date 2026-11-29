@@ -46,7 +46,7 @@ End with a short summary:
 - agreement so far from `stats`: for each tier, how many Ahmed approved or rejected, and how tested items did.
 
 ## Formula (v1)
-score = 100 × (0.75 × judge + 0.25 × data) + 10 if the same FED item passed a ghost test before (capped at 100).
+score = 100 × (0.75 × judge + 0.25 × data) + 10 if the same FED item passed a ghost test before + 8 if it already sold 20+ orders in its first 30 days on Fedshi (v1.1, via the `fed_app_link_best` view; capped at 100).
 - **judge** = 0.50 novelty + 0.25 wow + 0.25 video, scaled from 1–5 to 0–1.
 - **data** = the average of the product type's and the buyer's smoothed ghost-test win rates, each scaled from
   20–45% to 0–1.

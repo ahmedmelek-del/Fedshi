@@ -23,12 +23,14 @@ import urllib.request
 
 SUPABASE = 'https://rndbaaladvmgpbsecxba.supabase.co/rest/v1/rpc/'
 PUBLISHABLE_KEY = 'sb_publishable_LIxScKDbumZJE62PSvVC9A_LMl6Txut'  # public key, safe to keep in the repo
-MODEL_VERSION = 'v1-2026-11-26'
+MODEL_VERSION = 'v1.1-2026-11-29'
 
 # v1 weights, calibrated on a blind backtest of 240 suggestions (Sep-Nov 2026): judge AUC 0.66 vs everything.
 JUDGE_WEIGHTS = {'novelty': 0.50, 'wow': 0.25, 'video': 0.25}   # 1-5 scores from the judge
 JUDGE_SHARE, DATA_SHARE = 0.75, 0.25
 PASSED_BEFORE_BONUS = 10
+APP_SELLER_BONUS = 8          # same FED item already sold 20+ orders in its first 30 days on Fedshi
+APP_SELLER_MIN_O30 = 20       # backtest (80 retests): 44-53% win vs 30% without; product-type sales showed no signal
 TIERS = [('A', 55), ('B', 40), ('C', 28), ('D', 0)]                # score cut-offs (backtest quantiles 20/50/80%)
 BASE_WIN = 0.31                                                    # average ghost-test win rate
 PER_SHEET = 20
@@ -114,7 +116,10 @@ def score_one(r, j):
     pt = clip((r['ptype_win_rate'] - 0.2) / 0.25)
     bu = clip((r['buyer_win_rate'] - 0.2) / 0.25)
     passed_before = r['item_passed'] > 0 and r['item_failed'] == 0
-    s = 100 * (JUDGE_SHARE * jn + DATA_SHARE * (0.5 * pt + 0.5 * bu)) + (PASSED_BEFORE_BONUS if passed_before else 0)
+    o30 = r.get('item_app_orders_30d')
+    app_seller = o30 is not None and o30 >= APP_SELLER_MIN_O30
+    s = (100 * (JUDGE_SHARE * jn + DATA_SHARE * (0.5 * pt + 0.5 * bu)) + (PASSED_BEFORE_BONUS if passed_before else 0)
+         + (APP_SELLER_BONUS if app_seller else 0))
     s = int(round(min(100, max(0, s))))
     tier = next(t for t, cut in TIERS if s >= cut)
 
@@ -147,6 +152,10 @@ def score_one(r, j):
         reasons.append(f"Buyer's suggestions win {round(100 * r['buyer_win_rate'])}% of tests")
     if r['item_passed']:
         reasons.append(f"Same item passed {r['item_passed']} ghost test(s) before")
+    if app_seller:
+        reasons.append(f"Same item sold {o30} orders in its first month on Fedshi")
+    elif r.get('item_in_app'):
+        reasons.append('Same item is already on the Fedshi app' + (f" ({o30} orders in its first month)" if o30 is not None else ''))
     if r['item_failed']:
         reasons.append(f"Same item failed {r['item_failed']} ghost test(s) before (weak signal: retests still win about 1 in 4)")
     if j.get('x'):
@@ -156,7 +165,8 @@ def score_one(r, j):
             'judge': {k: j.get(k) for k in ('wow', 'video', 'novelty', 'mass', 'look', 'season', 'why', 'x')},
             'signals': {k: r[k] for k in ('ptype_win_rate', 'ptype_tests', 'buyer_win_rate', 'buyer_tests', 'item_passed',
                                           'item_failed', 'item_in_testing', 'item_prior_suggestions',
-                                          'item_open_suggestions', 'item_delivered', 'item_in_app')},
+                                          'item_open_suggestions', 'item_delivered', 'item_in_app',
+                                          'item_app_orders_30d', 'item_app_orders_lifetime') if k in r},
             'flags': flags, 'reasons': reasons[:6], 'angles': (j.get('angles') or [])[:3]}
 
 
