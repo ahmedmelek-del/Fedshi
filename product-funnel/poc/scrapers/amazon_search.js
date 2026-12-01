@@ -21,15 +21,23 @@ const RESULT = '[data-component-type="s-search-result"]';
   for (const q of queries) {
     for (let p = 1; p <= PAGES; p++) {
       const url = `https://${HOST}/s?k=${encodeURIComponent(q)}&page=${p}&language=en_AE`;
-      try {
-        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-        if (!(await page.$(RESULT))) {
-          // amazon.sa sometimes shows a "continue shopping" page first.
-          const btn = await page.$('button, input[type="submit"]');
-          if (btn) { await btn.click().catch(() => {}); await page.waitForTimeout(3000); }
-        }
-        await page.waitForSelector(RESULT, { timeout: 15000 });
-      } catch (e) { console.error(`no results: ${q} p${p}`); continue; }
+      // Amazon throttles bursts with a "Sorry, something went wrong" page: wait and try again (up to 2 retries).
+      let ok = false;
+      for (let attempt = 0; attempt < 3 && !ok; attempt++) {
+        if (attempt) await page.waitForTimeout(20000 * attempt);
+        try {
+          await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+          if (!(await page.$(RESULT))) {
+            // amazon.sa sometimes shows a "continue shopping" page first.
+            const btn = await page.$('button, input[type="submit"]');
+            if (btn) { await btn.click().catch(() => {}); await page.waitForTimeout(3000); }
+          }
+          await page.waitForSelector(RESULT, { timeout: 15000 });
+          ok = true;
+        } catch (e) { /* retry */ }
+      }
+      if (!ok) { console.error(`no results: ${q} p${p}`); continue; }
+      await page.waitForTimeout(1500);  // be gentle between searches
       const found = await page.$$eval(RESULT, els => els.map(el => {
         const text = el.innerText;
         const m = text.match(/(AED|SAR|\$)\s?([\d,]+(?:\.\d+)?)/);

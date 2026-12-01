@@ -29,6 +29,47 @@ LANES = [
      'device_words': r'\b(device|electric|rechargeable|cordless|usb|trimmer|shaver|epilator|dryer|straightener|curler|'
                      r'curling|comb|massager|brush|machine|led|clipper|callus|remover|drill|warmer|steamer|tool)\b',
      'note': 'Ahmed, 25 Nov: open beauty devices; no liquids or cosmetics.'},
+    # Ahmed, 1 Dec: four new trials. Quota 6 each so the core batch keeps most of the 50 places.
+    # Each relaxes the bulky word list for its own device words (a blood pressure "monitor", a closet "shelf",
+    # a car "seat" gap filler, a small "heater"); the judge still rejects anything over 2 kg with `bulky`.
+    {'id': 'health_devices', 'name': 'Medical and health devices (no liquids)', 'start': '2026-12-01', 'end': '2026-12-14',
+     'quota': 6, 'max_per_type': 2, 'min_reviews': 200,
+     # Ghost tests: medical devices passed 50% of 22 tests, the best category.
+     'queries': ['blood pressure monitor', 'pulse oximeter', 'infrared thermometer', 'neck massager electric',
+                 'knee massager heat', 'back pain relief device', 'tens unit muscle stimulator', 'eye massager heated',
+                 'foot massager electric', 'posture corrector smart', 'heating pad electric', 'nebulizer portable'],
+     'relax': ['bulky/heavy'],
+     'device_words': r'\b(monitor|thermometer|oximeter|massager|device|electric|rechargeable|portable|smart|heat|heating|tens)\b',
+     'note': 'Ahmed, 1 Dec: medical/health devices lane; no supplements, creams or liquids.'},
+    {'id': 'car_accessories', 'name': 'Car accessories', 'start': '2026-12-01', 'end': '2026-12-14',
+     'quota': 6, 'max_per_type': 2, 'min_reviews': 200,
+     # Ghost tests: car items passed 47%. Iraq is a big car market (heat, dust, long drives).
+     'queries': ['car seat gap filler', 'tire inflator portable', 'car vacuum cleaner cordless', 'car phone holder magnetic',
+                 'car trunk organizer', 'car sun shade windshield', 'car jump starter', 'car seat cushion cooling',
+                 'dash cam front and rear', 'car led interior lights', 'car cup holder expander', 'steering wheel lock'],
+     'relax': ['bulky/heavy', 'commodity (common in Iraq)'],
+     'device_words': r'\b(car|vehicle|auto|automotive|truck|suv|dashboard|windshield|steering|trunk)\b',
+     'note': 'Ahmed, 1 Dec: car accessories lane.'},
+    {'id': 'power_winter', 'name': 'Power cuts and winter', 'start': '2026-12-01', 'end': '2026-12-14',
+     'quota': 6, 'max_per_type': 2, 'min_reviews': 200,
+     # Iraq: daily power cuts, cold nights December to February.
+     'queries': ['rechargeable led lantern', 'emergency light bulb rechargeable', 'rechargeable hand warmer',
+                 'heated vest battery', 'electric blanket usb', 'portable power station small', 'solar power bank',
+                 'rechargeable desk fan', 'heated insoles rechargeable', 'usb heated gloves', 'mini space heater personal',
+                 'motion sensor light rechargeable'],
+     'relax': ['bulky/heavy', 'clothing/sized'],
+     'device_words': r'\b(rechargeable|battery|usb|heated|heating|heater|warmer|solar|led|electric|power)\b',
+     'note': 'Ahmed, 1 Dec: power cut and winter lane (heated wearables are judged as devices).'},
+    {'id': 'home_organisation', 'name': 'Home organisation', 'start': '2026-12-01', 'end': '2026-12-14',
+     'quota': 6, 'max_per_type': 2, 'min_reviews': 200,
+     # Strong before/after videos, packs flat and light. Ahmed added an extendable closet shelf on 30 Nov.
+     'queries': ['expandable closet shelf', 'under sink organizer expandable', 'spice rack organizer pull out',
+                 'drawer divider adjustable', 'shoe rack stackable', 'over door organizer', 'cable management box',
+                 'vacuum storage bags', 'hanger space saver', 'fridge organizer bins', 'wall mounted mop holder',
+                 'rotating makeup organizer'],
+     'relax': ['bulky/heavy', 'clothing/sized'],  # titles say "for clothes, shoes, hats"
+     'device_words': r'\b(organizer|organiser|rack|shelf|holder|storage|divider|hanger|bins?|caddy|stackable|expandable)\b',
+     'note': 'Ahmed, 1 Dec: home organisation lane.'},
 ]
 
 
@@ -51,15 +92,16 @@ def crawl():
         print('no running lane', file=sys.stderr)
         return
     os.makedirs('data/raw', exist_ok=True)
-    procs = []
-    for host, cc in (('www.amazon.ae', 'ae'), ('www.amazon.sa', 'sa')):
-        for l in ls:
+    jobs = [(host, cc, l) for host, cc in (('www.amazon.ae', 'ae'), ('www.amazon.sa', 'sa')) for l in ls]
+    for i in range(0, len(jobs), 2):  # at most 2 browsers at once (Amazon throttles bursts)
+        procs = []
+        for host, cc, l in jobs[i:i + 2]:
             env = {**os.environ, 'HOST': host, 'LANE': l['id']}
             log = open(f"data/raw/lane_{cc}_{l['id']}.log", 'w')
             procs.append(subprocess.Popen(['node', 'scrapers/amazon_search.js', f"data/raw/lane_{cc}_{l['id']}.json",
                                            *l['queries']], env=env, stderr=log))
-    for p in procs:
-        p.wait()
+        for p in procs:
+            p.wait()
 
 
 if __name__ == '__main__':
