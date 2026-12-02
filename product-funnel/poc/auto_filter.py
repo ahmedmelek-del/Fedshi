@@ -19,7 +19,8 @@ Commands (run from product-funnel/poc):
 
 Supabase calls go to the token-checked funnel functions (they open nothing else). The daily run reads the
 funnel key from Ahmed's private area of the review page database (ArtifactData get, collection
-data/users/me, doc funnel, field token) and passes it in the SOURCING_TOKEN environment variable.
+data/users/me, doc funnel) with out_dir ~/.fedshi, which saves it as KEY_FILE below; this script reads the key
+from that file itself, so the run never types, prints or passes it. (SOURCING_TOKEN still works for manual runs.)
 The key expires on the date in the same doc; a new one is issued with public.sourcing_issue_token().
 """
 import json
@@ -54,18 +55,39 @@ VETO = {'bulky': 'too big or heavy for air freight', 'kids_toy': 'kids toy, not 
 WEIGHTS = {'wow': 25, 'mass': 20, 'open': 20, 'video': 15}
 
 
+KEY_FILE = os.path.expanduser('~/.fedshi/data/users/me/funnel.json')  # written by ArtifactData get (out_dir ~/.fedshi)
+
+
+def funnel_key():
+    """The Supabase funnel key: from KEY_FILE (daily run) or SOURCING_TOKEN (manual runs). Never printed."""
+    if os.environ.get('SOURCING_TOKEN'):
+        return os.environ['SOURCING_TOKEN']
+    try:
+        return json.load(open(KEY_FILE)).get('token', '')
+    except (FileNotFoundError, ValueError):
+        return ''
+
+
 def rpc(name, payload):
     """POST to a funnel function; the payload goes through a file so it never hits the command line."""
-    token = os.environ.get('SOURCING_TOKEN', '')
+    token = funnel_key()
     if not token:
-        print(f'{name}: skipped, SOURCING_TOKEN is not set (no Supabase access this run)')
+        print(f'{name}: skipped, no funnel key in {KEY_FILE} (no Supabase access this run)')
         return None
     with open('data/.rpc_body.json', 'w') as f:
         json.dump(payload, f, ensure_ascii=False)
-    out = subprocess.run(['curl', '-s', '-S', '-f', '-m', '120', '-X', 'POST', SUPABASE + name,
-                          '-H', f'apikey: {PUBLISHABLE_KEY}', '-H', 'Content-Type: application/json',
-                          '-H', f'X-Sourcing-Token: {token}',
-                          '--data-binary', '@data/.rpc_body.json'], capture_output=True, text=True)
+    # The key header goes through a private file too, so it is not on the command line.
+    hdr = os.path.join(os.path.dirname(KEY_FILE), '.header')
+    fd = os.open(hdr, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as f:
+        f.write(f'X-Sourcing-Token: {token}\n')
+    try:
+        out = subprocess.run(['curl', '-s', '-S', '-f', '-m', '120', '-X', 'POST', SUPABASE + name,
+                              '-H', f'apikey: {PUBLISHABLE_KEY}', '-H', 'Content-Type: application/json',
+                              '-H', f'@{hdr}',
+                              '--data-binary', '@data/.rpc_body.json'], capture_output=True, text=True)
+    finally:
+        os.remove(hdr)
     if out.returncode:
         sys.exit(f'{name} failed: {out.stderr.strip()} (the run token may have expired; issue a new one)')
     return json.loads(out.stdout)

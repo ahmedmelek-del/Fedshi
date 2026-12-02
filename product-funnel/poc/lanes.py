@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 LANES = [
-    {'id': 'beauty_devices', 'name': 'Beauty devices (no liquids)', 'start': '2026-11-25', 'end': '2026-12-09',
+    {'id': 'beauty_devices', 'name': 'Beauty devices (no liquids)', 'start': '2026-11-25', 'end': '2026-12-01',  # ended early 2 Dec: 7 of 7 grooming devices skipped
      'quota': 10, 'max_per_type': 3, 'min_reviews': 200,  # lane searches are broad: only items with real demand
      # Ghost tests: hair and grooming devices passed 6 of 7 (heated comb, hair removal, nail clipper, callus
      # remover, scalp massager, curler attachment); face-lifting, derma pen and IPL devices failed.
@@ -29,11 +29,11 @@ LANES = [
      'device_words': r'\b(device|electric|rechargeable|cordless|usb|trimmer|shaver|epilator|dryer|straightener|curler|'
                      r'curling|comb|massager|brush|machine|led|clipper|callus|remover|drill|warmer|steamer|tool)\b',
      'note': 'Ahmed, 25 Nov: open beauty devices; no liquids or cosmetics.'},
-    # Ahmed, 1 Dec: four new trials. Quota 6 each so the core batch keeps most of the 50 places.
+    # Ahmed, 1 Dec: four new trials. Quota 5 each (Ahmed, 2 Dec) so the core batch keeps most of the 50 places.
     # Each relaxes the bulky word list for its own device words (a blood pressure "monitor", a closet "shelf",
     # a car "seat" gap filler, a small "heater"); the judge still rejects anything over 2 kg with `bulky`.
     {'id': 'health_devices', 'name': 'Medical and health devices (no liquids)', 'start': '2026-12-01', 'end': '2026-12-14',
-     'quota': 6, 'max_per_type': 2, 'min_reviews': 200,
+     'quota': 5, 'max_per_type': 2, 'min_reviews': 200,
      # Ghost tests: medical devices passed 50% of 22 tests, the best category.
      'queries': ['blood pressure monitor', 'pulse oximeter', 'infrared thermometer', 'neck massager electric',
                  'knee massager heat', 'back pain relief device', 'tens unit muscle stimulator', 'eye massager heated',
@@ -42,7 +42,7 @@ LANES = [
      'device_words': r'\b(monitor|thermometer|oximeter|massager|device|electric|rechargeable|portable|smart|heat|heating|tens)\b',
      'note': 'Ahmed, 1 Dec: medical/health devices lane; no supplements, creams or liquids.'},
     {'id': 'car_accessories', 'name': 'Car accessories', 'start': '2026-12-01', 'end': '2026-12-14',
-     'quota': 6, 'max_per_type': 2, 'min_reviews': 200,
+     'quota': 5, 'max_per_type': 2, 'min_reviews': 200,
      # Ghost tests: car items passed 47%. Iraq is a big car market (heat, dust, long drives).
      'queries': ['car seat gap filler', 'tire inflator portable', 'car vacuum cleaner cordless', 'car phone holder magnetic',
                  'car trunk organizer', 'car sun shade windshield', 'car jump starter', 'car seat cushion cooling',
@@ -51,7 +51,7 @@ LANES = [
      'device_words': r'\b(car|vehicle|auto|automotive|truck|suv|dashboard|windshield|steering|trunk)\b',
      'note': 'Ahmed, 1 Dec: car accessories lane.'},
     {'id': 'power_winter', 'name': 'Power cuts and winter', 'start': '2026-12-01', 'end': '2026-12-14',
-     'quota': 6, 'max_per_type': 2, 'min_reviews': 200,
+     'quota': 5, 'max_per_type': 2, 'min_reviews': 200,
      # Iraq: daily power cuts, cold nights December to February.
      'queries': ['rechargeable led lantern', 'emergency light bulb rechargeable', 'rechargeable hand warmer',
                  'heated vest battery', 'electric blanket usb', 'portable power station small', 'solar power bank',
@@ -61,7 +61,7 @@ LANES = [
      'device_words': r'\b(rechargeable|battery|usb|heated|heating|heater|warmer|solar|led|electric|power)\b',
      'note': 'Ahmed, 1 Dec: power cut and winter lane (heated wearables are judged as devices).'},
     {'id': 'home_organisation', 'name': 'Home organisation', 'start': '2026-12-01', 'end': '2026-12-14',
-     'quota': 6, 'max_per_type': 2, 'min_reviews': 200,
+     'quota': 5, 'max_per_type': 2, 'min_reviews': 200,
      # Strong before/after videos, packs flat and light. Ahmed added an extendable closet shelf on 30 Nov.
      'queries': ['expandable closet shelf', 'under sink organizer expandable', 'spice rack organizer pull out',
                  'drawer divider adjustable', 'shoe rack stackable', 'over door organizer', 'cable management box',

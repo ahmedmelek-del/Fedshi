@@ -19,8 +19,8 @@ HOST=www.amazon.sa LIST=bestsellers node $S data/raw/sa_bs.json 2>data/raw/sa_bs
 LIST=bestsellers node $S data/raw/us_bs.json 2>data/raw/us_bs.log &
 python3 seasons.py crawl &
 python3 lanes.py crawl &
-# TikTok Shop trends (FastMoss): only when the FastMoss login is on this machine (DAILY_RUN.md step 0 restores it).
-[ -f ~/.fastmoss-mcp/state.json ] && (cd scrapers && python3 fastmoss_source.py ../data/raw/tiktok.json 2>../data/raw/tiktok.log) &
+# TikTok Shop trends (FastMoss): paused since 2 Dec (credits used up). Runs only with FASTMOSS=on and the login restored.
+[ "${FASTMOSS:-off}" = on ] && [ -f ~/.fastmoss-mcp/state.json ] && (cd scrapers && python3 fastmoss_source.py ../data/raw/tiktok.json 2>../data/raw/tiktok.log) &
 wait
 tail -n1 data/raw/*.log
 python3 merge_sources.py data/raw/us_nr.json data/raw/ae_nr.json data/raw/sa_nr.json data/raw/ae_bs.json data/raw/sa_bs.json data/raw/us_bs.json data/raw/season_*.json data/raw/lane_*.json data/raw/tiktok.json \
