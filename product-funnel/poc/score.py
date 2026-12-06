@@ -6,6 +6,7 @@ All money is in IQD at 1,600 IQD/$. Assumptions are in ASSUMPTIONS and are print
 """
 import csv
 import json
+import re
 import os
 
 import seasons
@@ -100,7 +101,13 @@ def main():
 
         # 0–5 sub-scores
         margin_s = 0  # filled in once the buyer's quotation is known
-        proof_s = clamp((min(a['reviews'], 1000) / 1000) * 2.5 + (min(top_sold, 10000) / 10000) * 2.5, 0, 5)
+        # Facebook-ads rows (FreeSpyAds): proof is how many stores advertise it and how fast new ads launch.
+        fb = any(str(src).startswith('fb_ads') for src in (a.get('sources') or [a.get('source', '')]))
+        if fb:
+            demand = min(a.get('stores', 1), 40) / 40 * 1.5 + min(a.get('new7d', a['reviews']), 500) / 500 * 1.0
+        else:
+            demand = min(a['reviews'], 1000) / 1000 * 2.5
+        proof_s = clamp(demand + (min(top_sold, 10000) / 10000) * 2.5, 0, 5)
         subs = {'margin': margin_s, 'proof': proof_s, 'open': s['open'], 'mass': s['mass'], 'wow': s['wow'], 'video': s['video']}
         score = sum(WEIGHTS[k] * v / 5 for k, v in subs.items())
         if 'over 2 kg volume' in flags or any(f.startswith('season too') for f in flags):
@@ -112,13 +119,16 @@ def main():
             'ali_range_usd': ali_range(x), 'vol_kg': round(vol_kg, 2), 'bill_kg': round(bill_kg, 2),
             'freight_type': kind, 'freight_iqd': round(freight, -2),
             'max_cost_usd': 0, 'iraq_price_iqd': est_iraq_price(rng, freight),
-            'amazon_reviews': a['reviews'], 'ali_top_sold': top_sold,
+            'amazon_reviews': 0 if fb else a['reviews'], 'ali_top_sold': top_sold,
             'wow': s['wow'], 'mass': s['mass'], 'open': s['open'], 'video': s['video'],
-            'flags': ', '.join(flags), 'note': s['note'], 'amazon_url': a['url'],
+            'flags': ', '.join(flags), 'note': s['note'], 'amazon_url': '' if fb else a['url'],
             'asin': a.get('asin', ''), 'title': a.get('title', s['name']),
             'source': s.get('source') or a.get('source', 'amazon_new_releases'),
-            'source_url': s.get('source_url', ''), 'source_label': s.get('source_label') or a.get('source_label', ''),
-            'image_url': s.get('image_url', '') or a.get('image', ''), 'inbox_id': s.get('inbox_id', ''),
+            'source_url': s.get('source_url', '') or (a['url'] if fb else ''),
+            'source_label': s.get('source_label') or ' · '.join(x for x in (a.get('source_label', ''), a.get('signal', '') if fb else '') if x),
+            'image_url': (s.get('image_url', '') or a.get('image', '') or a.get('image_url', '')
+                          or (re.sub(r'_\.avif$', '', x['results'][0].get('image', '')) if x['results'] else '')),
+            'inbox_id': s.get('inbox_id', ''),
             'ali_url': (x['results'][0]['url'] if x['results'] else ''),
             'auto': s.get('auto', ''), 'auto_reason': s.get('auto_reason', ''),
         })

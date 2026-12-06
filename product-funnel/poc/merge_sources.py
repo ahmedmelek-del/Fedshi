@@ -18,6 +18,10 @@ LABEL = {
     'amazon_sa_season': 'Amazon Saudi seasonal search',
     'amazon_ae_lane': 'Amazon UAE (new-category trial)',
     'amazon_sa_lane': 'Amazon Saudi (new-category trial)',
+    'fb_ads_us': 'US Facebook ads (many stores)',
+    'fb_ads_newstore': 'New US store on Facebook ads',
+    'fb_ads_watch': 'New test by a watched store',
+    'ig_shops': 'Instagram shop',
 }
 
 merged = {}

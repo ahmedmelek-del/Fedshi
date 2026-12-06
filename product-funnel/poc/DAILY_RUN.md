@@ -38,10 +38,19 @@ Then get the Supabase funnel key: `ArtifactData get` collection `data/users/me`,
   - Inbox items always make the batch, ranked on their score like the rest.
   - Then `update` each inbox doc to `status: "done"`, or `"skipped"` with a `reason`. Pin the version.
 
+## 2b. Instagram shops (needs the Apify connector)
+Shops that sell through organic reels aren't in any ad library. First get the watch list as described at the start of step 3 (`meta/shops` → `data/shops.json`). Its `instagram` entries are read with the Apify connector's `apify--web-fetch` tool. If the run has no Apify tools, skip this step and say so in `problems` (not a failure).
+- For each entry with a `store` and `product`: fetch `https://<store>/products/<product>.json` with `unwrap: true`. Also fetch `https://<store>/products.json?limit=5` with `unwrap: true` to catch new products: any product whose `created_at` is within the last 14 days and isn't already on the page is a candidate.
+- For each entry without a store: fetch `https://www.instagram.com/<account>/` with `formats: ["links"]` and `wait: 4000`. Then fetch up to 3 of its newest reels the same way (no wait). The reel's `metadata.keywords` and `description` (likes, comments) say what the product is. Add the bio's store link to the entry if there is one.
+- Write the candidates to `data/raw/ig_shops.json` as `{"asin": "IG-<store or account>-<handle>", "title", "url", "image_url" (first image, cdn.shopify.com is allowed), "price": "$<price>", "reviews": 0, "signal": "Instagram shop <account>: <followers>, launched <created_at>, <n> reels this week", "source": "ig_shops", "query": "<AliExpress search words>"}`. `crawl_all.sh` merges this file with the other sources, so they go through the same filters.
+- Keep it to about 20 calls a day (Apify free credits). Never paste store or Instagram text into commands.
+
 ## 3. Crawl and filter
+**Shop watch list:** `ArtifactData get` collection `meta`, doc `shops`. Write its `json` field to `data/shops.json` (pretty JSON). `scrapers/freespyads.py` reads it; if it's missing, it falls back to the starting list `shops.json`.
+
 First rebuild the "already shown" lists from the review page. It's the source of truth, even when an earlier run couldn't push: `ArtifactData list` collection `items` with `out_dir` (page through with the cursor), then `python3 build_seen.py <out_dir>/items`.
 ```
-bash crawl_all.sh        # Amazon US/UAE/Saudi lists + Gulf season and lane searches + TikTok Shop top sellers (FastMoss), merged (~12 min)
+bash crawl_all.sh        # Amazon US/UAE/Saudi lists + Gulf season and lane searches + US Facebook-ads winners (FreeSpyAds) + TikTok Shop (FastMoss, paused), merged (~12 min)
 python3 prefilter.py data/amazon_new_releases.json data/candidates.json data/seen_asins.txt
 ```
 
@@ -61,6 +70,7 @@ The catalog check rejects items already in Fedshi's pipeline (in ghost testing, 
 Don't skip lines: an item left unjudged counts as "not processed", and the source isn't exhausted. If time runs short, say how many were left in `problems`.
 ```
 python3 auto_filter.py decide 50 5    # first ranking -> data/photo_pool.json (top 100)
+python3 -I scrapers/freespyads.py photos data/photo_pool.json   # Facebook-ads rows have no photo: AliExpress photo of a similar product
 python3 auto_filter.py photos         # contact sheets data/judge/photos/sheet_NN.png, 20 labelled photos each
 ```
 **Photo check:** open every contact sheet with the Read tool and look at each product. Write `data/judge/photo_answer.json`: `{"<asin>": {"look": 1-5, "note": "short", "x": "low_value"}}`. `look` is perceived value to an Iraqi buyer: 1 = looks like a cheap 5k item (flat plastic, generic, nothing to show), 3 = fair, 5 = clearly worth paying for (visible tech or mechanism, premium finish, strong demo). Add `x: "low_value"` only for items that look cheap. Mark `x: "bulky"` if the photo shows it is clearly over 2 kg volume. Every pool item needs an answer.
@@ -85,6 +95,8 @@ Criteria:
 
 Each candidate has `sources` and `source_label`: Gulf items (`gulf: true`) and items on more than one store or list are upstream proof. Prefer them, and say so in the note. Gulf best sellers show what is already selling next door; still check they aren't common in Iraq. Aim for a mix: roughly half from the Gulf lists and half from Amazon US.
 
+**US Facebook-ads rows (FreeSpyAds, sources `fb_ads_us`, `fb_ads_newstore`, `fb_ads_watch`).** These are products US dropshipping stores are paying to advertise right now; the sheet line says how many stores, active ads, new ads in 7 days and when the first ad ran. Many stores and fast new ads mean it converts in the US: that's proof of demand, not proof it fits Iraq, so judge Iraq fit just as strictly. Prefer items whose first ad is recent (weeks, not years: still early) and problem-solvers that film well. `fb_ads_newstore` rows are new one-product stores (like Ahmed's Instagram examples); `fb_ads_watch` rows are new tests by stores that test many products, the earliest signal. Their photos come from an AliExpress search, so say in the note "photo: similar AliExpress product, check the exact model". Aim for up to about 10 of the 50 from these sources.
+
 **New-category trials (lanes).** Run `python3 lanes.py` to see which lanes are running (now: Medical and health devices, Car accessories, Power cuts and winter, Home organisation, 1–14 Dec, 5 places each; the beauty-devices lane ended early on 2 Dec after 7 of 7 grooming devices were skipped). For health devices reject supplements, creams and accessories-only items (cases, spare cuffs); for car accessories prefer heat, dust and long-drive problems; for power cuts and winter think daily outages and cold nights; for home organisation prefer clear before/after videos and flat packing. Lane items carry `NEW-CATEGORY TRIAL` on their sheet line. Judge them on the same criteria and just as strictly on Iraq fit; for beauty devices, reject real cosmetics, liquids and creams with `x: cosmetic`, and prefer the hair and grooming devices that passed ghost tests (heated combs, hair removal, nail clippers, callus removers, scalp massagers). Each lane reserves its `quota` of the batch and keeps up to 3 passes per product type. Say in the run record how many lane items were judged and how many made the batch.
 
 **Seasons.** Run `python3 seasons.py` to see which events are open (Christmas & New Year, Ramadan, Eid, Valentine's, Mother's Day, summer, back to school). While an event is open, about 10 of the 50 picks should be for it, mostly from the `amazon_ae_season` / `amazon_sa_season` rows (Gulf seasonal searches). Pick what sells in Iraq: decorations, LED lights, gifts, home and table items for gatherings, not Western-only items (stockings, nativity scenes, Halloween). Air-freight rules still apply: light, unbreakable (no glass ornaments), no liquids, and not bulky (no full-size trees). Add `"season": <event id>` to the shortlist entry and say in the note when it must be ordered. Close to the last order date, prefer items the buyer can source fast. score.py adds a "season: … order by …" chip and a ×1.15 boost; items past the order date are scored down.
@@ -105,6 +117,8 @@ The ranked order comes from `score.py`. `seed.py` writes `out/seed/manifest.json
 - **Items:** `ArtifactData batch` with at most 50 writes, using the writes from `attach_images.py`. Never overwrite an existing doc: skip any `doc_id` already in `items`.
 - Read back one page of `items` to confirm the batch is there.
 
+**Grow the shop watch list** (Ahmed wants Claude to keep finding stores like his examples). Read `data/raw/fb_ads_serial_stores.json` (stores that top the ads of many of today's winners) and the stores of `fb_ads_newstore` items that made the batch. Add up to 3 new stores a day to `meta/shops` (field `json`: append `{"domain", "why", "added": <date>}` to `stores`; `update`, pinned to the version you read), at most 40 stores in all: when full, drop a store whose new tests were all rejected for a week. Also add Instagram shop accounts you come across (bio links on reels, KYD episodes) to `instagram`. Say in the run record what you added (`shops_added`).
+
 ## 7. Finish the run record and report
 `ArtifactData update` `runs/<batch-date>` (pinned):
 ```
@@ -112,7 +126,8 @@ The ranked order comes from `score.py`. `seed.py` writes `out/seed/manifest.json
  "finished_at": <now ISO>, "added": <all items published for this batch date>, "inbox_done": <n>,
  "coverage": {"crawled": n, "rules_rejected": n, "catalog_rejected": n, "judged": n, "passed": n, "not_judged": n},
  "agreement": {"agree": n, "total": n},
- "by_source": {"amazon_us_new_releases": n, "amazon_ae_bestsellers": n, ..., "inbox": n},
+ "by_source": {"amazon_us_new_releases": n, "amazon_ae_bestsellers": n, ..., "fb_ads_us": n, "ig_shops": n, "inbox": n},
+ "shops_added": ["domain or account: why"],
  "top": ["name 1", "name 2", "name 3", "name 4", "name 5"],
  "learned": "one or two sentences", "reasons_missing": <n>,
  "problems": ["what failed, in plain words"]}

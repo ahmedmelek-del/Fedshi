@@ -195,7 +195,7 @@ def sheets(size=150):
                             f"{r['product_type']}: {r['type_items']} items, {r['type_passed']}/{r['type_tests']} tests passed")
                 if r.get('lane'):
                     hint += f" | NEW-CATEGORY TRIAL: {lanes.by_id(r['lane'])['name']}"
-                f.write(f"{r['asin']} | {r['title'][:110]} | ${r.get('usd') or '?'} | {r.get('reviews') or 0} reviews"
+                f.write(f"{r['asin']} | {r['title'][:110]} | ${r.get('usd') or '?'} | {r.get('signal') or str(r.get('reviews') or 0) + ' reviews'}"
                         f"{' | season ' + r['season'] if r.get('season') else ''}{hint}\n")
     print(f'{len(q)} items in {(len(q) + size - 1) // size} sheets -> data/judge/')
 
