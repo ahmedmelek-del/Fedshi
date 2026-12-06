@@ -331,8 +331,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       el("div", { class: "links" },
         it.amazon_url ? el("a", { href: it.amazon_url, target: "_blank", rel: "noopener", text: "Amazon listing" }) : null,
         it.source_url ? el("a", { href: it.source_url, target: "_blank", rel: "noopener", text: "Where you found it" }) : null,
+        it.ad_url ? el("a", { href: it.ad_url, target: "_blank", rel: "noopener", text: "Watch the ads" }) : null,
         it.ali_url ? el("a", { href: it.ali_url, target: "_blank", rel: "noopener", text: "AliExpress match" }) : null,
-        el("span", { class: "decided", text: [it.source_label || "", it.amazon_reviews != null ? "Amazon reviews " + fmt(it.amazon_reviews) : "", it.ali_top_sold ? "AliExpress top " + fmt(it.ali_top_sold) + " sold" : ""].filter(Boolean).join(" · ") })
+        el("span", { class: "decided", text: [it.source_label || "", it.amazon_url && it.amazon_reviews != null ? "Amazon reviews " + fmt(it.amazon_reviews) : "", it.ali_top_sold ? "AliExpress top " + fmt(it.ali_top_sold) + " sold" : ""].filter(Boolean).join(" · ") })
       )
     );
     const actions = el("div", { class: "actions" });

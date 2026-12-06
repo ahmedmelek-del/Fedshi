@@ -47,7 +47,7 @@ for i, r in enumerate(rows, 1):
         'amazon_reviews': int(r['amazon_reviews'] or 0), 'ali_top_sold': int(r['ali_top_sold'] or 0),
         'amazon_url': r['amazon_url'], 'ali_url': r['ali_url'],
         'source': r.get('source') or 'amazon_new_releases', 'source_url': r.get('source_url', ''),
-        'source_label': r.get('source_label', ''), 'image_src': hi,
+        'source_label': r.get('source_label', ''), 'image_src': hi, 'ad_url': r.get('ad_url', ''),
         # Shadow mode: what the automatic filter decided, to compare with Ahmed's decision.
         'auto_decision': r.get('auto', ''), 'auto_reason': r.get('auto_reason', ''),
     }

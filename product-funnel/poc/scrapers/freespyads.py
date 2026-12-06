@@ -22,6 +22,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 BASE = 'https://freespyads.io'
@@ -116,6 +117,12 @@ def product_lists():
     return found
 
 
+def ad_library(q):
+    """Facebook Ad Library search for the product's live US ads (public, no login): the 'Watch the ads' link."""
+    return ('https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US'
+            '&search_type=keyword_unordered&q=' + urllib.parse.quote(q))
+
+
 def product_page(slug):
     """Median price, longest-running ad, top stores and one store product link."""
     t = get(f'/products/{slug}')
@@ -128,6 +135,8 @@ def product_page(slug):
     out['stores_top'] = re.findall(r'href="/stores/([^"]+)"', t)[:10]
     m = re.search(r'product-ads\?key=([^"&]+)', t)
     out['store_url'] = 'https://' + html.unescape(m.group(1)) if m else ''
+    m = re.search(r'href="(https://www\.facebook\.com/ads/library/[^"]+)"', t)
+    out['ad_url'] = html.unescape(m.group(1)) if m else ''
     return out
 
 
@@ -191,7 +200,7 @@ def tracked_stores():
                 'signal': (f"New test by watched store {domain} ({st.get('why', '')}): {num(c[2])} active ads, "
                            f"running {longest} days, {num(c[1])} other stores"),
                 'category': 'FB ads: watched store', 'query': name, 'source': 'fb_ads_watch',
-                'source_page': f'{BASE}/stores/{domain}',
+                'source_page': f'{BASE}/stores/{domain}', 'ad_url': ad_library(domain),
             })
         time.sleep(0.5)
     print(f"{len(rows)} new tests from {len(shops.get('stores', []))} watched stores", file=sys.stderr)
@@ -231,6 +240,7 @@ def crawl(out):
             'longest_ad_days': d.get('longest_days', 0), 'stores_top': d.get('stores_top', []),
             'signal': signal, 'category': f"FB ads: {p['niche']}", 'query': p['name'],
             'source': 'fb_ads_us', 'source_page': f"{BASE}/products/{p['slug']}",
+            'ad_url': d.get('ad_url') or ad_library(p['name']),
         })
     seen_names = {r['title'].lower() for r in rows}
     # Stores that advertise many of today's winners test products for a living: report them so the watch list grows.
@@ -251,6 +261,7 @@ def crawl(out):
             'signal': f"New store {s['domain']} started US Facebook ads on {s['first_ad']}: {s['ads']} active ads",
             'category': f"FB ads new store: {s['niche']}", 'query': s['name'],
             'source': 'fb_ads_newstore', 'source_page': f"{BASE}/stores/{s['domain']}",
+            'ad_url': ad_library(s['domain']),
         })
         seen_names.add(s['name'].lower())
     # Watched stores' new tests that aren't already on the lists above (fewest other stores first = earliest).

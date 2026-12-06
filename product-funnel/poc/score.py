@@ -88,6 +88,11 @@ def main():
             flags.append('over 2 kg volume')
         if s['battery']:
             flags.append('battery')
+        # US stores sell 110V / US-plug versions: Iraq is 220V with EU/UK sockets, so the buyer must ask for that version.
+        if (any(str(src).startswith(('fb_ads', 'ig_shops')) for src in (a.get('sources') or [a.get('source', '')]))
+                and re.search(r'\b(110v|120v|plug[- ]?in|wall (outlet|plug)|corded|ac power(ed)?|electric (heater|blanket|kettle|grill))\b',
+                              f"{s['name']} {a.get('title', '')}".lower())):
+            flags.append('ask for 220V EU/UK plug')
         rng = ali_range(x)
         # Seasonal items: a time-limited window, so open ones get a boost and must be ordered by the date shown.
         ev = next((e for e in seasons.EVENTS if e['id'] == (s.get('season') or a.get('season'))), None)
@@ -128,6 +133,7 @@ def main():
             'source_label': s.get('source_label') or ' · '.join(x for x in (a.get('source_label', ''), a.get('signal', '') if fb else '') if x),
             'image_url': (s.get('image_url', '') or a.get('image', '') or a.get('image_url', '')
                           or (re.sub(r'_\.avif$', '', x['results'][0].get('image', '')) if x['results'] else '')),
+            'ad_url': a.get('ad_url', ''),  # Facebook Ad Library search: watch the live ads
             'inbox_id': s.get('inbox_id', ''),
             'ali_url': (x['results'][0]['url'] if x['results'] else ''),
             'auto': s.get('auto', ''), 'auto_reason': s.get('auto_reason', ''),
