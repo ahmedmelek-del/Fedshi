@@ -7,12 +7,15 @@ A product many separate stores keep paying to advertise is usually selling. Two 
   fb_ads_watch     new tests (ads running 14 days or less) by the stores on our watch list, shops.json
 
 Usage:
-  python3 -I scrapers/freespyads.py crawl data/raw/fb_ads.json      # lists + product pages, about 4 minutes
+  python3 -I scrapers/freespyads.py crawl data/raw/fb_ads.json      # open dataset + product pages, about 6 minutes
   python3 -I scrapers/freespyads.py photos data/photo_pool.json     # AliExpress photo for pool rows without one
+  python3 -I scrapers/freespyads.py stores data/candidates.json data/judged.json <decisions out_dir>
+                                                                    # rank stores for the watch list
 Rows have the Amazon-scraper shape: asin "FS-<slug>", title, url (a store's product page), image_url (empty:
 FreeSpyAds shows no product photos; the photos step fills it), price "$<median>", reviews = active ads,
 signal (one line for the judge sheet), category, source.
 """
+import datetime as dt
 import html
 import json
 import re
@@ -29,7 +32,8 @@ NICHES = ['car-accessories', 'tools', 'home', 'kitchen', 'gadgets', 'health', 't
 SKIP_NICHE = re.compile(r'fashion|beauty|hair|pet|supplement|jewel|oral|personali', re.I)
 MIN_STORES = 5      # one store can be lucky; several stores paying for ads is a market signal
 MIN_NEW_7D = 30     # fresh ads this week: still scaling, not old ads left running
-MAX_PRODUCT_PAGES = 260
+EARLY_DAYS = 21     # products whose first ad is this recent are kept on a lower bar: the earliest signal
+MAX_PRODUCT_PAGES = 300
 
 
 def get(path, tries=4):
@@ -57,9 +61,36 @@ def num(s):
     return int(s) if s.isdigit() else 0
 
 
-def product_lists():
-    """Product rows from the winning list, the new-products list and the niche lists."""
+def product_dataset():
+    """Every tracked product from FreeSpyAds' open dataset (/data/products.csv, one download, updated daily):
+    product, url, niche, stores, active_ads, new_ads_7d, first_ad_seen, median_price_usd."""
+    import csv
+    import io
+    t = get('/data/products.csv')
+    if not t.startswith('product,'):
+        return {}
     found = {}
+    for r in csv.DictReader(io.StringIO(t)):
+        slug = r['url'].rstrip('/').rsplit('/', 1)[-1]
+        first = r.get('first_ad_seen') or ''
+        try:
+            first_txt = dt.date.fromisoformat(first).strftime('%B %-d, %Y')
+        except ValueError:
+            first_txt = first
+        found[slug] = {'slug': slug, 'name': r['product'], 'niche': r.get('niche') or '', 'lists': ['dataset'],
+                       'stores': num(r['stores']), 'ads': num(r['active_ads']), 'new7d': num(r['new_ads_7d']),
+                       'first_ad': first_txt, 'first_ad_iso': first,
+                       'median': float(r['median_price_usd']) if r.get('median_price_usd') else 0}
+    return found
+
+
+def product_lists():
+    """Product rows from the open dataset; if it can't be read, from the winning, new-product and niche lists."""
+    found = product_dataset()
+    if found:
+        print(f'{len(found)} products in the FreeSpyAds dataset', file=sys.stderr)
+        return found
+    print('dataset unavailable: reading the list pages instead', file=sys.stderr)
     pages = ['/winning-products', '/new-products'] + [f'/winning-products/{n}' for n in NICHES]
     for page in pages:
         t = get(page)
@@ -173,22 +204,30 @@ WATCH_PER_STORE = 12
 def crawl(out):
     rows = []
     found = product_lists()
-    keep = [p for p in found.values()
-            if p.get('stores', 0) >= MIN_STORES and p.get('new7d', 0) >= MIN_NEW_7D and not SKIP_NICHE.search(p['niche'])]
+    today = dt.date.today()
+
+    def early(p):
+        try:
+            return (today - dt.date.fromisoformat(p.get('first_ad_iso', ''))).days <= EARLY_DAYS
+        except ValueError:
+            return False
+    keep = [p for p in found.values() if not SKIP_NICHE.search(p['niche']) and (
+        (p.get('stores', 0) >= MIN_STORES and p.get('new7d', 0) >= MIN_NEW_7D)
+        or (early(p) and p.get('stores', 0) >= 3 and p.get('new7d', 0) >= 10))]
     keep.sort(key=lambda p: -p['new7d'])
     for i, p in enumerate(keep):
         d = {}
         if i < MAX_PRODUCT_PAGES:  # the fastest-scaling ones get their product page (price, store link)
             d = product_page(p['slug'])
             time.sleep(0.3)
-        med = d.get('median', 0)
-        signal = (f"US Facebook ads: {p['stores']} stores, {p['ads']:,} active ads, +{p['new7d']:,} new in 7 days, "
+        med = d.get('median') or p.get('median', 0)
+        signal = (f"US Facebook ads{' (NEW: first ad in the last 3 weeks)' if early(p) else ''}: {p['stores']} stores, {p['ads']:,} active ads, +{p['new7d']:,} new in 7 days, "
                   f"first ad {p['first_ad']}, longest ad {d.get('longest_days', 0)} days")
         rows.append({
             'asin': 'FS-' + p['slug'][:80], 'title': p['name'][:1].upper() + p['name'][1:],
             'url': d.get('store_url') or f"{BASE}/products/{p['slug']}", 'image_url': '',
             'price': f'${med:.2f}' if med else '', 'reviews': p['ads'], 'rating': None,
-            'stores': p['stores'], 'new7d': p['new7d'], 'first_ad': p['first_ad'],
+            'stores': p['stores'], 'new7d': p['new7d'], 'first_ad': p['first_ad'], 'early': early(p),
             'longest_ad_days': d.get('longest_days', 0), 'stores_top': d.get('stores_top', []),
             'signal': signal, 'category': f"FB ads: {p['niche']}", 'query': p['name'],
             'source': 'fb_ads_us', 'source_page': f"{BASE}/products/{p['slug']}",
@@ -258,5 +297,75 @@ def photos(pool_path, cand_path='data/candidates.json'):
     print(f'photos for {len(img)} of {len(need)} FreeSpyAds rows', file=sys.stderr)
 
 
+def stores(cand_path='data/candidates.json', judged_path='data/judged.json', decisions_dir='', out='data/store_rank.json'):
+    """Rank the stores behind today's Facebook-ads products by how well their products fit Fedshi, so the watch list
+    keeps the stores worth following. Per product a store advertises (top 10 stores of each product page, or the
+    store itself for new-store and watched-store rows):
+      +1 it passed the hard rules (it is in candidates.json)
+      +2 the judge kept it with every score 3 or more, -0.5 the judge rejected it (an x code)
+      +5 Ahmed requested it on the review page, -1 he skipped it (decisions_dir = the out_dir of the decisions list)
+    Writes data/store_rank.json and prints the top stores not yet on the watch list."""
+    import glob
+    import os
+    from collections import defaultdict
+    cands = json.load(open(cand_path))
+    try:
+        judged = json.load(open(judged_path))
+    except (FileNotFoundError, ValueError):
+        judged = {}
+    decided = {}
+    for f in glob.glob(os.path.join(decisions_dir, '**', '*.json'), recursive=True) if decisions_dir else []:
+        try:
+            d = json.load(open(f))
+        except ValueError:
+            continue
+        d = d.get('data', d)
+        decided[os.path.basename(f)[:-5]] = d.get('status', '')
+    score, why = defaultdict(float), defaultdict(list)
+    for r in cands:
+        asin = str(r.get('asin', ''))
+        if not asin.startswith('FS-'):
+            continue
+        doms = r.get('stores_top') or ([r['store']] if r.get('store') else [])
+        j = judged.get(asin) or {}
+        pts = 1.0
+        if j:
+            if j.get('x'):
+                pts -= 0.5
+            elif min(j.get(k, 0) for k in ('wow', 'mass', 'open', 'video')) >= 3:
+                pts += 2
+        st = decided.get(re.sub(r'[^a-z0-9_\-.]', '-', asin.lower())[:120], '')
+        if st in ('requested', 'approved', 'request'):
+            pts += 5
+        elif st in ('rejected', 'skipped'):
+            pts -= 1
+        for k, dom in enumerate(doms):
+            w = pts * (1.0 if k < 3 else 0.6)  # the top advertisers of a product count more
+            score[dom] += w
+            why[dom].append(r['title'])
+    try:
+        watched = {x['domain'] for x in json.load(open('data/shops.json' if os.path.exists('data/shops.json') else 'shops.json'))['stores']}
+    except (FileNotFoundError, ValueError, KeyError):
+        watched = set()
+    rank = [{'domain': d, 'score': round(v, 1), 'products': len(why[d]), 'examples': why[d][:6], 'watched': d in watched}
+            for d, v in sorted(score.items(), key=lambda kv: -kv[1])]
+    json.dump(rank, open(out, 'w'), ensure_ascii=False, indent=1)
+    # Only stores whose FreeSpyAds page loads can be watched (the very biggest advertisers' pages time out).
+    new = []
+    for r in [r for r in rank if not r['watched']][:25]:
+        r['page_ok'] = '<tr>' in get(f"/stores/{r['domain']}", tries=1)
+        time.sleep(0.5)
+        if r['page_ok']:
+            new.append(r)
+        if len(new) >= 10:
+            break
+    json.dump(rank, open(out, 'w'), ensure_ascii=False, indent=1)
+    print(f'{len(rank)} stores ranked -> {out}. Best stores not yet watched (page loads; add these to meta/shops):',
+          file=sys.stderr)
+    for r in new:
+        print(f"  {r['score']:6.1f}  {r['domain']:28} {r['products']:3} products, e.g. {', '.join(r['examples'][:3])}",
+              file=sys.stderr)
+
+
 if __name__ == '__main__':
-    {'crawl': crawl, 'photos': photos}[sys.argv[1]](*sys.argv[2:])
+    {'crawl': crawl, 'photos': photos, 'stores': stores}[sys.argv[1]](*sys.argv[2:])

@@ -1,30 +1,156 @@
 {
- "_about": "Shops we watch for new products. 'stores' are read daily from FreeSpyAds store pages (their new tests: ads running 14 days or less). 'instagram' are shops that sell through organic reels (not in FreeSpyAds); they need the Apify connector (see DAILY_RUN.md). Claude adds stores here; serial testers come from data/raw/fb_ads_serial_stores.json each run.",
+ "_about": "Shops we watch for new products. 'stores' are read daily from their FreeSpyAds store pages (new tests: ads running 14 days or less). 'instagram' shops sell through organic reels; the daily run reads their Shopify stores directly (the store host must be on the environment's network allowlist). This file is the starting list: the live list is the review page's meta/shops doc, which the daily run grows from scrapers/freespyads.py stores.",
  "updated": "2026-12-06",
  "stores": [
-  {"domain": "sakerplus.com", "why": "serial tester: top advertiser on many winning products"},
-  {"domain": "warmsoftnook.com", "why": "serial tester: top advertiser on 48 winning products"},
-  {"domain": "rivlume.com", "why": "serial tester: top advertiser on 39 winning products"},
-  {"domain": "vibenestgoods.com", "why": "serial tester: top advertiser on 25 winning products"},
-  {"domain": "eigoods.com", "why": "serial tester: top advertiser on 20 winning products"},
-  {"domain": "gentlume.com", "why": "serial tester: top advertiser on 12 winning products"},
-  {"domain": "alessntials.com", "why": "serial tester: top advertiser on 12 winning products"},
-  {"domain": "aluckgoodshop.com", "why": "car sun visor extender, 216 ads; tests gadgets and Christmas lights"},
-  {"domain": "enclosurea.com", "why": "car sun visor extender; general gadget store"},
-  {"domain": "joytutus.com", "why": "car accessories tester since July"},
-  {"domain": "chalveroshop.com", "why": "new store (Dec): solar camping lantern power bank"},
-  {"domain": "chalveroworld.com", "why": "new store (Dec): solar Christmas garden lights"},
-  {"domain": "euphiehandmade.com", "why": "new store (Dec): magnetic levitation models"},
-  {"domain": "sgfachar.com", "why": "new store (Dec): kitchen gadgets (onion chopper)"},
-  {"domain": "philosophyh.com", "why": "new store (Dec): car and battery gadgets"},
-  {"domain": "theanglersociety.com", "why": "new store (Dec): fishing line spooler"},
-  {"domain": "wawairt.com", "why": "new store (Dec): one-handed 3-in-1 welder"}
+  {
+   "domain": "sakerplus.com",
+   "why": "serial tester: top advertiser on many winning products"
+  },
+  {
+   "domain": "warmsoftnook.com",
+   "why": "serial tester: top advertiser on 48 winning products"
+  },
+  {
+   "domain": "rivlume.com",
+   "why": "serial tester: top advertiser on 39 winning products"
+  },
+  {
+   "domain": "vibenestgoods.com",
+   "why": "serial tester: top advertiser on 25 winning products"
+  },
+  {
+   "domain": "eigoods.com",
+   "why": "serial tester: top advertiser on 20 winning products"
+  },
+  {
+   "domain": "gentlume.com",
+   "why": "serial tester: top advertiser on 12 winning products"
+  },
+  {
+   "domain": "alessntials.com",
+   "why": "serial tester: top advertiser on 12 winning products"
+  },
+  {
+   "domain": "aluckgoodshop.com",
+   "why": "car sun visor extender, 216 ads; tests gadgets and Christmas lights"
+  },
+  {
+   "domain": "enclosurea.com",
+   "why": "car sun visor extender; general gadget store"
+  },
+  {
+   "domain": "joytutus.com",
+   "why": "car accessories tester since July"
+  },
+  {
+   "domain": "chalveroshop.com",
+   "why": "new store (Dec): solar camping lantern power bank"
+  },
+  {
+   "domain": "chalveroworld.com",
+   "why": "new store (Dec): solar Christmas garden lights"
+  },
+  {
+   "domain": "euphiehandmade.com",
+   "why": "new store (Dec): magnetic levitation models"
+  },
+  {
+   "domain": "sgfachar.com",
+   "why": "new store (Dec): kitchen gadgets (onion chopper)"
+  },
+  {
+   "domain": "philosophyh.com",
+   "why": "new store (Dec): car and battery gadgets"
+  },
+  {
+   "domain": "theanglersociety.com",
+   "why": "new store (Dec): fishing line spooler"
+  },
+  {
+   "domain": "wawairt.com",
+   "why": "new store (Dec): one-handed 3-in-1 welder"
+  },
+  {
+   "domain": "novtris.com",
+   "why": "store ranking 6 Dec: advertises 87 of today's fitting products, e.g. Power bank, Christmas projection night light, Zoomable white laser flashlight",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "booksoftmind.com",
+   "why": "store ranking 6 Dec: advertises 71 of today's fitting products, e.g. Usb flash drive, Plug and play endoscope camera, Windshield cleaning tool",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "zenblux.com",
+   "why": "store ranking 6 Dec: advertises 44 of today's fitting products, e.g. Windshield cleaning tool, Angle grinder polishing pad, Magnetic building set",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "megamaree.com",
+   "why": "store ranking 6 Dec: advertises 37 of today's fitting products, e.g. Power bank, Christmas projection night light, Zoomable white laser flashlight",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "perpetualing.com",
+   "why": "store ranking 6 Dec: advertises 19 of today's fitting products, e.g. Angle grinder polishing pad, Portable bluetooth speaker, Painter masking tape applicator",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "wisebookvibe.com",
+   "why": "store ranking 6 Dec: advertises 18 of today's fitting products, e.g. Usb flash drive, Christmas diamond painting kit, Hd star projector",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "mindpagewise.com",
+   "why": "store ranking 6 Dec: advertises 14 of today's fitting products, e.g. Inductance tester, Reusable elastic bowl covers, Adjustable jar opener",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "mindsparkl.com",
+   "why": "store ranking 6 Dec: advertises 13 of today's fitting products, e.g. Zoomable white laser flashlight, Christmas diamond painting kit, Painter masking tape applicator",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "botheloquent.com",
+   "why": "store ranking 6 Dec: advertises 13 of today's fitting products, e.g. Zoomable white laser flashlight, Rechargeable emergency light bulb, Solar christmas tree path lights",
+   "added": "2026-12-06"
+  },
+  {
+   "domain": "probablei.com",
+   "why": "store ranking 6 Dec: advertises 12 of today's fitting products, e.g. Progressive reading glasses, Foldable solar panel, Handheld raw egg cracker",
+   "added": "2026-12-06"
+  }
  ],
  "instagram": [
-  {"account": "the.goal.glow", "store": "getgoalglow.shop", "product": "goalglow-soccer-projector", "why": "Ahmed's example: soccer projector, launched 28 Nov"},
-  {"account": "alurea_vital", "store": "www.alureavital.com", "product": "alurea", "why": "Ahmed's example: heated compression massage glove"},
-  {"account": "lumoraa10", "store": "bedpillow.store", "product": "bed-pillow", "why": "Ahmed's example: bed backrest pillow"},
-  {"account": "harrytasse", "store": "", "product": "", "why": "Ahmed's example: themed Christmas mug (no store link)"},
-  {"account": "kydyuzhini", "store": "", "product": "", "why": "Ahmed's example: 'Trash or Gold' viral product reviews, 13M followers"}
+  {
+   "account": "the.goal.glow",
+   "store": "getgoalglow.shop",
+   "product": "goalglow-soccer-projector",
+   "why": "Ahmed's example: soccer projector, launched 28 Nov"
+  },
+  {
+   "account": "alurea_vital",
+   "store": "www.alureavital.com",
+   "product": "alurea",
+   "why": "Ahmed's example: heated compression massage glove"
+  },
+  {
+   "account": "lumoraa10",
+   "store": "bedpillow.store",
+   "product": "bed-pillow",
+   "why": "Ahmed's example: bed backrest pillow"
+  },
+  {
+   "account": "harrytasse",
+   "store": "",
+   "product": "",
+   "why": "Ahmed's example: themed Christmas mug (no store link)"
+  },
+  {
+   "account": "kydyuzhini",
+   "store": "",
+   "product": "",
+   "why": "Ahmed's example: 'Trash or Gold' viral product reviews, 13M followers"
+  }
  ]
 }
