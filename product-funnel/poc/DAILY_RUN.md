@@ -38,15 +38,11 @@ Then get the Supabase funnel key: `ArtifactData get` collection `data/users/me`,
   - Inbox items always make the batch, ranked on their score like the rest.
   - Then `update` each inbox doc to `status: "done"`, or `"skipped"` with a `reason`. Pin the version.
 
-## 2b. Instagram shops (needs the Apify connector)
-Shops that sell through organic reels aren't in any ad library. First get the watch list as described at the start of step 3 (`meta/shops` → `data/shops.json`). Its `instagram` entries are read with the Apify connector's `apify--web-fetch` tool. If the run has no Apify tools, skip this step and say so in `problems` (not a failure).
-- For each entry with a `store` and `product`: fetch `https://<store>/products/<product>.json` with `unwrap: true`. Also fetch `https://<store>/products.json?limit=5` with `unwrap: true` to catch new products: any product whose `created_at` is within the last 14 days and isn't already on the page is a candidate.
-- For each entry without a store: fetch `https://www.instagram.com/<account>/` with `formats: ["links"]` and `wait: 4000`. Then fetch up to 3 of its newest reels the same way (no wait). The reel's `metadata.keywords` and `description` (likes, comments) say what the product is. Add the bio's store link to the entry if there is one.
-- Write the candidates to `data/raw/ig_shops.json` as `{"asin": "IG-<store or account>-<handle>", "title", "url", "image_url" (first image, cdn.shopify.com is allowed), "price": "$<price>", "reviews": 0, "signal": "Instagram shop <account>: <followers>, launched <created_at>, <n> reels this week", "source": "ig_shops", "query": "<AliExpress search words>"}`. `crawl_all.sh` merges this file with the other sources, so they go through the same filters.
-- Keep it to about 20 calls a day (Apify free credits). Never paste store or Instagram text into commands.
+## 2b. Instagram shops
+Shops that sell through organic reels (like Ahmed's examples) aren't in any ad library. `crawl_all.sh` reads the watch list's `instagram` shops straight from their Shopify stores (`scrapers/ig_shops.py`: the main product plus anything added in the last 30 days, source `ig_shops`). A store whose host isn't on the network allowlist yet shows as failed in `data/raw/ig_shops.log`: say so in `problems` ("ask Claude to allow <store>"), not a failure of the run. Scheduled runs can't use the Apify connector, so Instagram accounts themselves are found and checked in Claude's own sessions; when you see a promising Instagram shop (a reel or bio link on a product page), add it to `meta/shops` `instagram` with `"store": ""` and mention it in `shops_added`.
 
 ## 3. Crawl and filter
-**Shop watch list:** `ArtifactData get` collection `meta`, doc `shops`. Write its `json` field to `data/shops.json` (pretty JSON). `scrapers/freespyads.py` reads it; if it's missing, it falls back to the starting list `shops.json`.
+**Shop watch list:** `ArtifactData get` collection `meta`, doc `shops`. Write its `json` field to `data/shops.json` (pretty JSON). `scrapers/freespyads.py` and `scrapers/ig_shops.py` read it; if it's missing, they fall back to the starting list `shops.json`.
 
 First rebuild the "already shown" lists from the review page. It's the source of truth, even when an earlier run couldn't push: `ArtifactData list` collection `items` with `out_dir` (page through with the cursor), then `python3 build_seen.py <out_dir>/items`.
 ```
@@ -94,6 +90,8 @@ Criteria:
 **Where items come from is global** (Ahmed, 26 Nov): an item can be trending in MENA, Asia, the US or Europe. What matters is that it fits the criteria and would sell to Iraqi COD buyers, not where the trend started.
 
 Each candidate has `sources` and `source_label`: Gulf items (`gulf: true`) and items on more than one store or list are upstream proof. Prefer them, and say so in the note. Gulf best sellers show what is already selling next door; still check they aren't common in Iraq. Aim for a mix: roughly half from the Gulf lists and half from Amazon US.
+
+**Instagram-shop rows (`ig_shops`)** carry the store price and the date the product was added; a new product in a shop that already found a winner is an early signal. Judge them like the rest.
 
 **US Facebook-ads rows (FreeSpyAds, sources `fb_ads_us`, `fb_ads_newstore`, `fb_ads_watch`).** These are products US dropshipping stores are paying to advertise right now; the sheet line says how many stores, active ads, new ads in 7 days and when the first ad ran. Many stores and fast new ads mean it converts in the US: that's proof of demand, not proof it fits Iraq, so judge Iraq fit just as strictly. Prefer items whose first ad is recent (weeks, not years: still early) and problem-solvers that film well. `fb_ads_newstore` rows are new one-product stores (like Ahmed's Instagram examples); `fb_ads_watch` rows are new tests by stores that test many products, the earliest signal. Their photos come from an AliExpress search, so say in the note "photo: similar AliExpress product, check the exact model". Aim for up to about 10 of the 50 from these sources.
 
