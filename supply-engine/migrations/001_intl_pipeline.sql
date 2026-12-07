@@ -21,7 +21,7 @@ insert into public.intl_settings (key, value, note) values
   ('sea_landed_factor',       1.50,   'Fallback sea landed = FOB x fx x this, until weight/CBM are known (11 Nov estimate)'),
   ('air_volumetric_divisor',  5000,   'Air billed kg = max(kg, LxWxH cm / this)'),
   ('min_multiple',            3,      'Test price floor = this x landed'),
-  ('reseller_profit_min',     10000,  'Minimum reseller profit per order, IQD'),
+  ('reseller_profit_min',     14000,  'Minimum reseller commission per order, IQD (Ahmed, 7 Dec 2026)'),
   ('fedshi_margin',           0.30,   'Fedshi margin as a share of customer price'),
   ('price_round',             1000,   'Test prices are rounded up to this many IQD'),
   ('delivery_rate',           0.70,   'Placed orders that get delivered (COD)'),
@@ -351,7 +351,14 @@ returns numeric language sql immutable as $$
   select _price - _landed - coalesce(_commission, 0) - coalesce(_delivery, 0)
 $$;
 
--- T = net profit per order (USD) x delivery rate / ROAS floor.
+-- Reseller profit per order: customer price - Fedshi wholesale (landed + 30% of price) - delivery paid by the seller.
+-- The price gate keeps it at least reseller_profit_min (14K). This is what a seller can spend on ads, so T is built on it.
+create or replace function public.intl_reseller_profit_iqd(_price numeric, _landed numeric, _delivery numeric default 0)
+returns numeric language sql stable set search_path = public as $$
+  select _price * (1 - intl_s('fedshi_margin')) - _landed - coalesce(_delivery, 0)
+$$;
+
+-- T = profit per order (USD) x delivery rate / ROAS floor.
 create or replace function public.intl_t_usd(_profit_iqd numeric, _lane text default null) returns numeric
 language sql stable set search_path = public as $$
   select round(_profit_iqd / intl_s('fx_iqd_per_usd') * intl_ls(_lane, 'delivery_rate') / intl_ls(_lane, 'roas_floor'), 2)

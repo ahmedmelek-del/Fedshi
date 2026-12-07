@@ -11,18 +11,20 @@ select pg_temp.eq('volumetric kg wins', intl_air_kg(0.3, array[30, 20, 10]::nume
 select pg_temp.eq('battery rate', intl_freight_iqd('air', 1, null, 'battery'), 20000::numeric);
 select pg_temp.eq('sea no CBM: 1.50 factor', intl_landed_iqd(10, null, 'sea'), 24000.00::numeric);
 select pg_temp.eq('sea with CBM', intl_landed_iqd(10, intl_freight_iqd('sea', null, 0.01), 'sea'), 16800 + 5000::numeric);
--- Doc: a 5K-landed item at 3x leaves the reseller too little, so it needs 4x+
-select pg_temp.eq('cheap item: (5000+10000)/0.7 rounded up', intl_test_price(5000), 22000::numeric);
+-- A 5K-landed item at 3x leaves the reseller too little, so it needs 5x+
+select pg_temp.eq('cheap item: (5000+14000)/0.7 rounded up', intl_test_price(5000), 28000::numeric);
 select pg_temp.eq('expensive item clears at 3x', intl_test_price(30000), 90000::numeric);
-select pg_temp.eq('max landed at 35K is price/3', round(intl_max_landed(35000)), 11667::numeric);
-select pg_temp.eq('target FOB at 35K, 8250 air freight', intl_target_fob(35000, 8250), round((35000 / 3.0 - 8250) / 1680, 2));
+select pg_temp.eq('max landed at 35K: the 14K commission binds', intl_max_landed(35000), 10500::numeric);
+select pg_temp.eq('max landed at 90K is price/3', intl_max_landed(90000), 30000::numeric);
+select pg_temp.eq('target FOB at 35K, 8250 air freight', intl_target_fob(35000, 8250), round((10500 - 8250) / 1680.0, 2));
 select pg_temp.eq('target FOB at 20K is negative (no room)', intl_target_fob(20000, 8250) < 0, true);
 select pg_temp.eq('gate: price below test price fails', (intl_price_gate(5, 'air', 0.5, null, 'normal', null, 20000) ->> 'ok')::boolean, false);
-select pg_temp.eq('gate: no customer price passes with test price', (intl_price_gate(2, 'air', 0.5, null) ->> 'test_price_iqd')::numeric, 35000::numeric);
+select pg_temp.eq('gate: no customer price passes with test price', (intl_price_gate(2, 'air', 0.5, null) ->> 'test_price_iqd')::numeric, 37000::numeric);
 
 -- T: doc example price 35K, landed 10K, commission 2K, delivery 5K -> profit 18K -> T ~ $5
 select pg_temp.eq('profit', intl_profit_iqd(35000, 10000, 2000, 5000), 18000::numeric);
 select pg_temp.eq('T', intl_t_usd(18000), 5.25);
+select pg_temp.eq('reseller profit at 35K, landed 10K', intl_reseller_profit_iqd(35000, 10000), 14500::numeric);
 
 -- Air test, T = $5 -> max spend $50; checkpoints at 12.5 / 25 / 37.5
 select pg_temp.eq('air: no orders at $12.5 stops', intl_test_verdict('air', 5, '[{"spend":12.5,"orders":0}]') ->> 'verdict', 'stop');

@@ -10,7 +10,8 @@
 
 insert into public.intl_settings (key, value, note) values
   ('cny_per_usd',            6.65, 'CNY per USD (30 Nov 2026, XE 6.654); the sourcer refreshes it weekly'),
-  ('cn_fob_uplift',          0.20, 'STARTING VALUE: 1688 price -> partner FOB. Market reports 15-40%; intl_fob_calibration replaces it with the real gap once quotes arrive'),
+  ('cn_fob_uplift',         -0.02, 'Partner FOB vs 1688 price for the gate: the partner buys 2-10% below 1688 (Ahmed); the gate uses the safe end'),
+  ('cn_fob_target_discount', 0.10, 'FOB we ask the partner for: 1688 price less this (the good end of 2-10%)'),
   ('max_kg_air',             1.9,  'Intake: max billed kg a unit for air lanes (normal, medical)'),
   ('max_kg_air_battery',     0.8,  'Intake: max billed kg a unit for air battery lanes'),
   ('max_cbm_unit',           0.09, 'Intake: max CBM a unit for sea lanes'),
@@ -18,8 +19,7 @@ insert into public.intl_settings (key, value, note) values
   ('ahead_bonus',            15,   'Sourcing priority: points added to a not-yet-in-Iraq find (half for early in Iraq)'),
   ('offers_per_intake',      5,    'China offers the sourcer keeps per intake row'),
   ('min_offer_match',        0.6,  'Offer must match the intake product at least this well (0-1) to be priced'),
-  ('test_commission_iqd',    2000, 'ASSUMPTION: reseller commission per order used for T on tests (doc example)'),
-  ('test_delivery_iqd',      5000, 'ASSUMPTION: delivery cost per order used for T on tests (doc example)'),
+  ('test_delivery_iqd',      0,    'ASSUMPTION: delivery the seller pays per order (0 = customer pays delivery); comes off the reseller profit for T'),
   ('max_test_reject_ratio',  1.25, 'After a pass: test-order rejection may be at most this x the lane''s rejection'),
   ('min_resolved_orders',    8,    'Rejection check runs once this many test orders are delivered or rejected'),
   ('auto_apply_verdicts',    0,    '0 = verdicts are suggested and a person confirms; 1 = pass/stop applied automatically')
@@ -183,6 +183,15 @@ returns numeric language sql stable set search_path = public as $$
     else _cny / intl_s('cny_per_usd') end, 2)
 $$;
 
+-- The FOB to ask the partner for: 1688 price less the target discount; USD quotes as they are.
+create or replace function public.intl_offer_ask_fob(_cny numeric, _usd numeric default null, _source text default '1688')
+returns numeric language sql stable set search_path = public as $$
+  select round(case
+    when _usd is not null then _usd
+    when _source = '1688' then _cny / intl_s('cny_per_usd') * (1 - intl_s('cn_fob_target_discount'))
+    else _cny / intl_s('cny_per_usd') end, 2)
+$$;
+
 -- Lane rules for an intake row: returns null when it fits, else the reason.
 create or replace function public.intl_intake_rule(_lane text, _title text, _kg numeric, _dims numeric[])
 returns text language plpgsql stable set search_path = public as $$
@@ -272,8 +281,9 @@ begin
           best.fob_est_usd, case when best.source in ('1688', 'alibaba', 'partner') then best.source else 'manual' end,
           coalesce(best.unit_kg, i.est_kg), coalesce(best.dims_cm, i.est_dims_cm),
           price, case when i.competitor_price_iqd is not null then 'market_check' else 'test' end,
-          intl_s('test_commission_iqd'), intl_s('test_delivery_iqd'),
-          least(best.fob_est_usd, (best.gate ->> 'target_fob_usd')::numeric), i.id, best.id, i.matched_fid, i.why)
+          0, intl_s('test_delivery_iqd'),
+          least(intl_offer_ask_fob(best.unit_price_cny, best.unit_price_usd, best.source), (best.gate ->> 'target_fob_usd')::numeric),
+          i.id, best.id, i.matched_fid, i.why)
   on conflict (ref) do update set offer_id = excluded.offer_id, fob_ref_usd = excluded.fob_ref_usd
   returning id into pid;
   update intl_intake set status = 'queued', pipeline_id = pid, updated_at = now() where id = _intake_id;
@@ -304,7 +314,7 @@ begin
                 case when array_length(p.dims_cm, 1) = 3 then p.dims_cm[1] * p.dims_cm[2] * p.dims_cm[3] / 1e6 end,
                 p.freight_class, p.dims_cm), p.mode);
   price  := coalesce(_price_iqd, p.customer_price_iqd, intl_test_price(landed));
-  profit := intl_profit_iqd(price, landed, p.commission_iqd, p.delivery_cost_iqd);
+  profit := intl_reseller_profit_iqd(price, landed, p.delivery_cost_iqd);   -- what a seller can spend on ads
   insert into intl_tests (pipeline_id, mode, price_iqd, landed_iqd, profit_iqd, t_usd, tester)
   values (p.id, case p.mode when 'sea' then 'sea' else 'air' end, price, round(landed), profit,
           intl_t_usd(profit, p.lane_id), _tester)
@@ -429,7 +439,7 @@ select p.batch, row_number() over (partition by p.batch order by p.lane_id, p.re
 from public.intl_pipeline p left join public.intl_offers o on o.id = p.offer_id
 where p.stage in ('quote_requested', 'awaiting_quote_approval') and p.batch is not null;
 
--- How far partner quotes sit above the 1688 price. Once there are enough quotes, set cn_fob_uplift to the median.
+-- Partner quotes vs the 1688 price (target: 2-10% below). Once there are ~10 quotes, set cn_fob_uplift to the median.
 create or replace view public.intl_fob_calibration with (security_invoker = true) as
 with q as (
   select p.ref, p.lane_id, o.unit_price_cny, q.fob_usd,

@@ -40,7 +40,8 @@ select pg_temp.eq('lead markets stored', (select lead_markets from intl_intake w
 select pg_temp.eq('sourcer picks up the next row', (select count(*) from intl_agent_next_to_source(10)), 1::bigint);
 
 -- China offers: A fits, B is a different product, C is too expensive
-select pg_temp.eq('1688 FOB estimate: 25 CNY at 6.65 + 20%', intl_offer_fob(25), 4.51);
+select pg_temp.eq('gate FOB: 25 CNY at 6.65, 2% below 1688', intl_offer_fob(25), 3.68);
+select pg_temp.eq('ask FOB: 10% below 1688', intl_offer_ask_fob(25), 3.38);
 select pg_temp.eq('offers: A queued for test approval',
   (intl_agent_add_offers((select id from intl_intake where title_en = 'Mini projector'), '[
     {"source": "1688", "offer_url": "https://detail.1688.com/offer/A.html", "unit_price_cny": 25, "unit_kg": 0.3,
@@ -55,14 +56,14 @@ select pg_temp.eq('offer B fails on match', (select gate ->> 'reason' from intl_
 select pg_temp.eq('offer C fails on price', (select (gate ->> 'ok')::boolean from intl_offers where offer_url like '%/C.html'), false);
 select pg_temp.eq('pipeline row waits for gate 1',
   (select stage from intl_pipeline where name_en = 'Mini projector'), 'awaiting_test_approval');
-select pg_temp.eq('asks for the China price, not the max FOB',
-  (select target_fob_usd from intl_pipeline where name_en = 'Mini projector'), 4.51);
+select pg_temp.eq('asks for 10% under 1688, not the max FOB',
+  (select target_fob_usd from intl_pipeline where name_en = 'Mini projector'), 3.38);
 
 -- Gate 1 and the test
 select pg_temp.eq('approve opens the test',
   intl_approve_test((select id from intl_pipeline where name_en = 'Mini projector'), 'Ahmed', 'tester-1') is not null, true);
-select pg_temp.eq('test T with the electronics delivery rate',
-  (select t.t_usd from intl_tests t join intl_pipeline p on p.id = t.pipeline_id where p.name_en = 'Mini projector'), 7.12);
+select pg_temp.eq('T from reseller profit (45K x 0.7 - landed) and electronics delivery rate',
+  (select t.t_usd from intl_tests t join intl_pipeline p on p.id = t.pipeline_id where p.name_en = 'Mini projector'), 5.63);
 
 select intl_agent_test_day(t.id, d.day, d.spend, d.orders)
 from intl_tests t join intl_pipeline p on p.id = t.pipeline_id,
@@ -81,7 +82,7 @@ select pg_temp.eq('passed with confirm CPO', (select stage || ' ' || confirm_cpo
 
 -- PR list
 select pg_temp.eq('sized from the test CPO: 800 by air',
-  (select qty || ' ' || mode || ' ' || line_usd from intl_pr_ready where name_en = 'Mini projector'), '800 air 3608.00');
+  (select qty || ' ' || mode || ' ' || line_usd from intl_pr_ready where name_en = 'Mini projector'), '800 air 2704.00');
 select pg_temp.eq('rejection not known yet',
   (select 'rejection_unknown' = any (flags) from intl_pr_ready where name_en = 'Mini projector'), true);
 select intl_agent_test_outcome(t.id, 6, 5) from intl_tests t join intl_pipeline p on p.id = t.pipeline_id
@@ -93,7 +94,7 @@ select pg_temp.eq('raise the partner request',
   intl_raise_pr('PR-TEST', array[(select ref from intl_pipeline where name_en = 'Mini projector')], 'Ahmed'), 1);
 select pg_temp.eq('partner sheet line with the China reference',
   (select qty || ' ' || target_fob_usd || ' ' || china_reference from intl_pr_sheet where batch = 'PR-TEST'),
-  '800 4.51 https://detail.1688.com/offer/A.html');
+  '800 3.38 https://detail.1688.com/offer/A.html');
 select pg_temp.eq('every stage logged',
   (select string_agg(to_stage, '>' order by l.id) from intl_stage_log l join intl_pipeline p on p.id = l.pipeline_id
    where p.name_en = 'Mini projector'), 'awaiting_test_approval>testing>passed>quote_requested');

@@ -33,10 +33,10 @@ Every stage change is logged in `intl_stage_log` (who, why, when).
 | --- | --- |
 | `intl_freight_iqd(mode, kg, cbm, class, dims)` | Freight per unit: air per billed kg (normal / battery / medical), sea per CBM |
 | `intl_landed_iqd(fob, freight, mode)` | FOB × 1,600 × 1.05 + freight; sea without CBM falls back to FOB × 1,600 × 1.50 |
-| `intl_test_price(landed)` | max(3 × landed, (landed + 10K reseller profit) ÷ 0.70), rounded up to 1,000 |
+| `intl_test_price(landed)` | max(3 × landed, (landed + 14K reseller commission) ÷ 0.70), rounded up to 1,000 |
 | `intl_target_fob(price, freight, mode)` | Highest FOB that keeps 3–4× at the price that sold |
 | `intl_price_gate(...)` | All of the above as one record for a candidate |
-| `intl_profit_iqd`, `intl_t_usd` | Net profit per order and T (max cost per order) |
+| `intl_reseller_profit_iqd`, `intl_t_usd` | Reseller profit per order (price × 0.70 − landed − delivery) and T = that × lane delivery rate ÷ 1.5 |
 | `intl_test_verdict(mode, T, days)` / `(test_id)` | Daily keep / stop / pass with the reason and the next day's budget, for the air (3-day) and sea (3 + 4 day) protocols |
 | `intl_daily_speed`, `intl_size(mode, speed, fob, qty)` | Quantity = speed × window to day 150, rounded to 100; flags lines under $3K and quantities past day 150 / 180 |
 | `intl_markdown(days_since_landing, ...)` | Markdown step: full → −15% → 2× landed → floor |
@@ -48,7 +48,18 @@ apt-get install -y postgresql && service postgresql start
 bash supply-engine/tests/run.sh
 ```
 
+## Pricing model (Ahmed, 7 Dec 2026)
+
+- Fedshi keeps at least 30% of the customer price on top of landed cost. The reseller keeps at least 14,000 IQD an order.
+- T, the most a test can pay for an order, is built on the reseller's profit, because that is what a seller can spend on ads.
+- The partner buys 2–10% below the 1688 price.
+  - The gate prices offers at 1688 − 2% (the safe end).
+  - We ask the partner for 1688 − 10%.
+- Consequence: an item needs a price of roughly (landed + 14K) ÷ 0.7. Below about 30K IQD only very cheap items work,
+  so the model leans toward higher-value items.
+
 ## Assumptions to replace
+- `test_delivery_iqd` (0): assumes the customer pays delivery. If the seller pays, set it, and T drops by that ÷ 1600 × 0.7 ÷ 1.5.
 
 - `scale_daily_spend_usd` (60): planned daily ad spend after landing, used to size tested items. Not in the plan yet.
 - Sea landed uses the 1.50 factor until each item has weight and CBM (the partner quote sheet asks for carton size and weight).
