@@ -1,6 +1,6 @@
 # Supply engine agents
 
-Four agents feed one pipeline. Each is a brief that a scheduled Claude run follows. They write through the
+Five agents feed one pipeline. Each is a brief that a scheduled Claude run follows. They write through the
 `intl_agent_*` functions only (`python3 agents/intl_rpc.py <function> <payload>`), with the same run token as the
 daily scout. They never change a stage past a human gate.
 
