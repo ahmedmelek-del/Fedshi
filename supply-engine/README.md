@@ -20,8 +20,10 @@ Every stage change is logged in `intl_stage_log` (who, why, when).
 
 | Path | What |
 | --- | --- |
-| `migrations/001_intl_pipeline.sql` | Tables (`intl_settings`, `intl_pipeline`, `intl_stage_log`, `intl_quotes`, `intl_tests`, `intl_test_days`) and the rule functions |
-| `tests/` | Local Postgres tests for every rule (`bash tests/run.sh`) |
+| `migrations/001_intl_pipeline.sql` | Tables (`intl_settings`, `intl_lanes`, `intl_pipeline`, `intl_stage_log`, `intl_quotes`, `intl_tests`, `intl_test_days`) and the rule functions (lane-aware) |
+| `migrations/002_lanes_intake_offers.sql` | 20 lanes (category × shipping type), agent intake, China offers priced per lane, test approval and verdict flow, PR list (`intl_pr_ready`), partner sheet (`intl_pr_sheet`), agent RPCs |
+| `agents/` | Briefs for the lane scouts, China sourcer, test monitor and PR builder, and the RPC client they share |
+| `tests/` | Local Postgres tests for every rule and the end-to-end flow (`bash tests/run.sh`) |
 | `rescreen.py` | Runs a partner request sheet through the rules and writes a decision per line plus seed rows |
 | `data/pr-2026-12-06.csv` | The 38-line request sent to the partner on 6 Dec (FOB China, planned PO ~Feb 2027) |
 

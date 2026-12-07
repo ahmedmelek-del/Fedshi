@@ -64,6 +64,32 @@ language sql stable set search_path = public as $$
 $$;
 
 -- ---------------------------------------------------------------------------
+-- Lanes: one per category x shipping type. Each lane has its own scout agent, intake rules
+-- and test criteria; a criterion missing from the lane falls back to intl_settings.
+-- Lanes are seeded in 002.
+-- ---------------------------------------------------------------------------
+create table if not exists public.intl_lanes (
+  id            text primary key,                 -- e.g. 'electronics:air_battery'
+  category_ar   text not null,                    -- CategoryName in the assortment export
+  category_en   text not null,
+  mode          text not null check (mode in ('air', 'sea')),
+  freight_class text not null default 'normal' check (freight_class in ('normal', 'battery', 'medical')),
+  agent         text not null,                    -- scout agent that feeds the lane
+  active        boolean not null default true,
+  weekly_quota  integer not null default 10,      -- intake rows the agent should add a week
+  criteria      jsonb not null default '{}',      -- test criteria overrides: {"delivery_rate": 0.62, ...}
+  intake_rules  jsonb not null default '{}',      -- {"max_kg": 1, "max_cbm_unit": 0.02, "exclude": [...]}
+  seeds         jsonb not null default '{}',      -- {"keywords_en": [...], "keywords_cn": [...], "sources": [...]}
+  note          text
+);
+
+-- A rule number for a lane: the lane's override, else the global setting.
+create or replace function public.intl_ls(_lane text, _key text) returns numeric
+language sql stable set search_path = public as $$
+  select coalesce((select (criteria ->> _key)::numeric from public.intl_lanes where id = _lane), intl_s(_key))
+$$;
+
+-- ---------------------------------------------------------------------------
 -- Pipeline: one row per item, whichever funnel it came from.
 -- ---------------------------------------------------------------------------
 create table if not exists public.intl_pipeline (
@@ -73,6 +99,7 @@ create table if not exists public.intl_pipeline (
   name_ar            text,
   image_url          text,
   category           text,
+  lane_id            text references public.intl_lanes (id),
   funnel             text not null check (funnel in ('new_winner', 'graduation', 'partner_catalogue', 'white_label', 'legacy_list')),
   stage              text not null default 'candidate' check (stage in (
                        'candidate',               -- found, not yet priced
@@ -324,17 +351,18 @@ returns numeric language sql immutable as $$
 $$;
 
 -- T = net profit per order (USD) x delivery rate / ROAS floor.
-create or replace function public.intl_t_usd(_profit_iqd numeric) returns numeric
+create or replace function public.intl_t_usd(_profit_iqd numeric, _lane text default null) returns numeric
 language sql stable set search_path = public as $$
-  select round(_profit_iqd / intl_s('fx_iqd_per_usd') * intl_s('delivery_rate') / intl_s('roas_floor'), 2)
+  select round(_profit_iqd / intl_s('fx_iqd_per_usd') * intl_ls(_lane, 'delivery_rate') / intl_ls(_lane, 'roas_floor'), 2)
 $$;
 
 -- Verdict from the daily numbers so far.
 -- _days: jsonb array in date order, each {"spend": usd, "orders": n}. A partial current day may be included.
 -- Returns {verdict: keep | stop | pass, reason, stage, totals, next_budget_usd, ...}.
+-- _lane: the item's lane; its criteria override the global settings.
 -- Net ROAS = orders x profit_usd x delivery / spend, and T = profit_usd x delivery / floor,
 -- so ROAS >= floor is the same as CPO <= T.
-create or replace function public.intl_test_verdict(_mode text, _t_usd numeric, _days jsonb)
+create or replace function public.intl_test_verdict(_mode text, _t_usd numeric, _days jsonb, _lane text default null)
 returns jsonb language plpgsql stable set search_path = public as $$
 declare
   n        int := coalesce(jsonb_array_length(_days), 0);
@@ -343,12 +371,12 @@ declare
   spend    numeric := 0;
   orders   int := 0;
   i        int;
-  air_max  numeric := least(intl_s('air_max_t_mult') * _t_usd, intl_s('air_max_usd'));
-  sea_max  numeric := least(intl_s('sea_max_t_mult') * _t_usd, intl_s('sea_max_usd'));
+  air_max  numeric := least(intl_ls(_lane, 'air_max_t_mult') * _t_usd, intl_ls(_lane, 'air_max_usd'));
+  sea_max  numeric := least(intl_ls(_lane, 'sea_max_t_mult') * _t_usd, intl_ls(_lane, 'sea_max_usd'));
   mx       numeric;
   cpo      numeric;
   roas     numeric;
-  screen_n int := intl_s('sea_screen_days')::int;
+  screen_n int := intl_ls(_lane, 'sea_screen_days')::int;
   s_spend  numeric := 0; s_ord int := 0;
   l2_spend numeric; l2_ord int;
   f3_spend numeric; f3_ord int; l3_spend numeric; l3_ord int;
@@ -368,11 +396,11 @@ begin
     if ord[i] > 0 then days_with_orders := days_with_orders + 1; end if;
   end loop;
   cpo  := case when orders > 0 then spend / orders end;
-  roas := case when spend > 0 then orders * _t_usd * intl_s('roas_floor') / spend end;
+  roas := case when spend > 0 then orders * _t_usd * intl_ls(_lane, 'roas_floor') / spend end;
 
   if _mode = 'air' then
     mx := air_max; stage := 'air';
-    if orders >= intl_s('air_pass_orders') and cpo <= _t_usd then
+    if orders >= intl_ls(_lane, 'air_pass_orders') and cpo <= _t_usd then
       v := 'pass'; why := format('%s orders at CPO $%s <= T $%s', orders, round(cpo, 2), _t_usd);
     elsif orders >= 5 and cpo > _t_usd then
       v := 'stop'; why := format('CPO $%s above T $%s with %s orders', round(cpo, 2), _t_usd, orders);
@@ -384,10 +412,10 @@ begin
       v := 'stop'; why := format('no orders at 25%% of max spend ($%s)', round(0.25 * mx, 2));
     elsif spend >= mx then
       v := 'stop'; why := format('max spend $%s reached with %s orders', round(mx, 2), orders);
-    elsif n >= intl_s('air_max_days') then
-      v := 'stop'; why := format('%s days without %s orders', n, intl_s('air_pass_orders'));
+    elsif n >= intl_ls(_lane, 'air_max_days') then
+      v := 'stop'; why := format('%s days without %s orders', n, intl_ls(_lane, 'air_pass_orders'));
     end if;
-    nb := case when v = 'keep' then least(intl_s('air_daily_usd'), mx - spend) end;
+    nb := case when v = 'keep' then least(intl_ls(_lane, 'air_daily_usd'), mx - spend) end;
 
   elsif _mode = 'sea' then
     mx := sea_max;
@@ -404,8 +432,8 @@ begin
         v := 'stop'; why := format('screen: %s orders at $%s, need 3', orders, round(0.50 * air_max, 2));
       elsif spend >= 0.25 * air_max and orders < 1 then
         v := 'stop'; why := format('screen: no orders at $%s', round(0.25 * air_max, 2));
-      elsif (spend >= intl_s('sea_screen_spend_usd') or n = screen_n) and orders < intl_s('sea_screen_orders') then
-        v := 'stop'; why := format('screen: %s orders by $%s, need %s to continue', orders, round(spend, 2), intl_s('sea_screen_orders'));
+      elsif (spend >= intl_ls(_lane, 'sea_screen_spend_usd') or n = screen_n) and orders < intl_ls(_lane, 'sea_screen_orders') then
+        v := 'stop'; why := format('screen: %s orders by $%s, need %s to continue', orders, round(spend, 2), intl_ls(_lane, 'sea_screen_orders'));
       elsif n = screen_n then
         why := format('screen passed with %s orders (CPO $%s): start confirm', orders, round(cpo, 2));
       end if;
@@ -417,19 +445,19 @@ begin
       if ord[n] = 0 and ord[n - 1] = 0 then
         v := 'stop'; why := 'confirm: 2 days in a row with no orders';
       elsif l2_ord > 0 and s_ord > 0
-            and l2_spend / l2_ord > intl_s('sea_confirm_cpo_ratio') * (s_spend / s_ord) then
+            and l2_spend / l2_ord > intl_ls(_lane, 'sea_confirm_cpo_ratio') * (s_spend / s_ord) then
         v := 'stop'; why := format('confirm: last 2 days CPO $%s > %sx screen CPO $%s',
-                                   round(l2_spend / l2_ord, 2), intl_s('sea_confirm_cpo_ratio'), round(s_spend / s_ord, 2));
-      elsif n >= intl_s('sea_days') then
+                                   round(l2_spend / l2_ord, 2), intl_ls(_lane, 'sea_confirm_cpo_ratio'), round(s_spend / s_ord, 2));
+      elsif n >= intl_ls(_lane, 'sea_days') then
         f3_spend := sp[1] + sp[2] + sp[3];          f3_ord := ord[1] + ord[2] + ord[3];
         l3_spend := sp[n] + sp[n - 1] + sp[n - 2];  l3_ord := ord[n] + ord[n - 1] + ord[n - 2];
-        if orders < intl_s('sea_pass_orders') then
-          v := 'stop'; why := format('%s pooled orders, need %s', orders, intl_s('sea_pass_orders'));
+        if orders < intl_ls(_lane, 'sea_pass_orders') then
+          v := 'stop'; why := format('%s pooled orders, need %s', orders, intl_ls(_lane, 'sea_pass_orders'));
         elsif cpo > _t_usd then
           v := 'stop'; why := format('CPO $%s above T $%s', round(cpo, 2), _t_usd);
-        elsif days_with_orders < intl_s('sea_order_days') then
-          v := 'stop'; why := format('orders on %s of %s days, need %s', days_with_orders, n, intl_s('sea_order_days'));
-        elsif l3_ord = 0 or (l3_spend / l3_ord) > intl_s('sea_fade_ratio') * (f3_spend / f3_ord) then
+        elsif days_with_orders < intl_ls(_lane, 'sea_order_days') then
+          v := 'stop'; why := format('orders on %s of %s days, need %s', days_with_orders, n, intl_ls(_lane, 'sea_order_days'));
+        elsif l3_ord = 0 or (l3_spend / l3_ord) > intl_ls(_lane, 'sea_fade_ratio') * (f3_spend / f3_ord) then
           v := 'stop'; why := format('demand fading: last-3-day CPO %s vs first-3-day CPO $%s',
                                      case when l3_ord = 0 then 'n/a (no orders)' else '$' || round(l3_spend / l3_ord, 2) end,
                                      round(f3_spend / f3_ord, 2));
@@ -438,18 +466,18 @@ begin
                                      orders, n, round(cpo, 2), days_with_orders);
         end if;
       elsif spend >= mx then
-        v := 'stop'; why := format('max spend $%s reached before day %s', round(mx, 2), intl_s('sea_days'));
+        v := 'stop'; why := format('max spend $%s reached before day %s', round(mx, 2), intl_ls(_lane, 'sea_days'));
       end if;
     end if;
 
     -- Next day's budget: $20 for the screen, then +50% a day while yesterday's CPO is on target.
     if v = 'keep' then
       if n < screen_n then
-        nb := intl_s('sea_daily_start_usd');
+        nb := intl_ls(_lane, 'sea_daily_start_usd');
       else
         nb := case when ord[n] > 0 and sp[n] / ord[n] <= _t_usd
-                   then sp[n] * intl_s('sea_budget_step') else sp[n] end;
-        nb := least(greatest(nb, intl_s('sea_daily_start_usd')), intl_s('sea_daily_max_usd'), mx - spend);
+                   then sp[n] * intl_ls(_lane, 'sea_budget_step') else sp[n] end;
+        nb := least(greatest(nb, intl_ls(_lane, 'sea_daily_start_usd')), intl_ls(_lane, 'sea_daily_max_usd'), mx - spend);
       end if;
     end if;
   else
@@ -460,7 +488,7 @@ begin
     'verdict', v, 'reason', why, 'stage', stage, 'days', n,
     'spend_usd', round(spend, 2), 'orders', orders,
     'cpo_usd', round(cpo, 2), 'net_roas', round(roas, 2),
-    't_usd', _t_usd, 'max_spend_usd', round(mx, 2),
+    't_usd', _t_usd, 'lane', _lane, 'max_spend_usd', round(mx, 2),
     'next_budget_usd', round(nb, 2));
 end $$;
 
@@ -469,8 +497,9 @@ create or replace function public.intl_test_verdict(_test_id uuid) returns jsonb
 language sql stable set search_path = public as $$
   select intl_test_verdict(t.mode, t.t_usd,
            coalesce((select jsonb_agg(jsonb_build_object('spend', d.spend_usd, 'orders', d.orders) order by d.day)
-                     from intl_test_days d where d.test_id = t.id), '[]'::jsonb))
-  from intl_tests t where t.id = _test_id
+                     from intl_test_days d where d.test_id = t.id), '[]'::jsonb),
+           p.lane_id)
+  from intl_tests t join intl_pipeline p on p.id = t.pipeline_id where t.id = _test_id
 $$;
 
 -- ---------------------------------------------------------------------------
@@ -480,12 +509,12 @@ $$;
 -- Expected net daily sales after landing.
 -- Proven: own history x 2. Tested: planned spend / (confirm CPO x 1.3) x delivery rate.
 create or replace function public.intl_daily_speed(_net_daily_hist numeric, _confirm_cpo_usd numeric,
-                                                   _planned_spend_usd numeric default null)
+                                                   _planned_spend_usd numeric default null, _lane text default null)
 returns numeric language sql stable set search_path = public as $$
   select case
     when _net_daily_hist is not null then _net_daily_hist * intl_s('proven_speed_mult')
     when _confirm_cpo_usd > 0 then coalesce(_planned_spend_usd, intl_s('scale_daily_spend_usd'))
-                                   / (_confirm_cpo_usd * intl_s('cpo_buffer')) * intl_s('delivery_rate')
+                                   / (_confirm_cpo_usd * intl_s('cpo_buffer')) * intl_ls(_lane, 'delivery_rate')
   end
 $$;
 
@@ -536,6 +565,7 @@ $$;
 -- Access: RLS on, admins read and write from the app; agents go through token RPCs (next migration).
 -- ---------------------------------------------------------------------------
 alter table public.intl_settings  enable row level security;
+alter table public.intl_lanes     enable row level security;
 alter table public.intl_pipeline  enable row level security;
 alter table public.intl_stage_log enable row level security;
 alter table public.intl_quotes    enable row level security;
@@ -545,7 +575,7 @@ alter table public.intl_test_days enable row level security;
 do $$
 declare t text;
 begin
-  foreach t in array array['intl_settings', 'intl_pipeline', 'intl_stage_log', 'intl_quotes', 'intl_tests', 'intl_test_days'] loop
+  foreach t in array array['intl_settings', 'intl_lanes', 'intl_pipeline', 'intl_stage_log', 'intl_quotes', 'intl_tests', 'intl_test_days'] loop
     execute format('drop policy if exists %1$s_admin on public.%1$s', t);
     execute format('create policy %1$s_admin on public.%1$s for all to authenticated
                     using (public.has_role(auth.uid(), ''admin'')) with check (public.has_role(auth.uid(), ''admin''))', t);

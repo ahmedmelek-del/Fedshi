@@ -1,5 +1,8 @@
 -- Local stand-ins for what Supabase already has, so the migrations run on plain Postgres.
 do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
+end $$;
+do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
 end $$;
 create schema if not exists auth;
