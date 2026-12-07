@@ -25,11 +25,11 @@ For each lane, look for products that match its category and fit its shipping ty
 
 Fit the shipping type:
 
-- **Air lanes:** small and light. Respect `max_kg` (billed weight, so allow for packed size: L×W×H ÷ 5000).
+- **Air lanes:** small and light. Respect `max_kg`: 1.9 kg billed, or 0.8 kg with a battery. Billed weight counts packed size, L×W×H ÷ 5000.
   - Battery lanes: built-in lithium only.
   - Normal air: nothing with a battery, liquid, spray, powder or magnet.
-- **Sea lanes:** steady, non-seasonal demand that sells for 45+ days, under `max_cbm_unit` a unit.
-  Bulky and heavy items belong here.
+- **Sea lanes:** steady, non-seasonal demand that lasts the whole selling window, under `max_cbm_unit` a unit: 0.09 CBM, or 0.25 in bulky lanes.
+  Bulky, heavy and high-value items belong here.
 
 Skip:
 
@@ -38,6 +38,9 @@ Skip:
 - cosmetics and regulated items;
 - sized clothing;
 - anything that only fits one device model.
+
+Also record how far each find has reached Iraq: `market_stage` (`not_in_iraq`, `early_iraq` or `crowded_iraq`) and `iraq_sellers`.
+Finds that are early in Iraq are sourced first. For finds from outside Iraq, see [trend-radar.md](trend-radar.md).
 
 ## Submit
 

@@ -70,6 +70,7 @@ $$;
 -- ---------------------------------------------------------------------------
 create table if not exists public.intl_lanes (
   id            text primary key,                 -- e.g. 'electronics:air_battery'
+  kind          text not null default 'core' check (kind in ('core', 'expansion', 'open')),
   category_ar   text not null,                    -- CategoryName in the assortment export
   category_en   text not null,
   mode          text not null check (mode in ('air', 'sea')),

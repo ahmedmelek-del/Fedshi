@@ -9,8 +9,13 @@
 -- New objects only. Agents call the intl_agent_* functions with the x-sourcing-token header (same as the scout).
 
 insert into public.intl_settings (key, value, note) values
-  ('cny_per_usd',            7.10, 'ASSUMPTION: CNY per USD for China offer prices; update weekly'),
-  ('cn_fob_uplift',          0.10, 'ASSUMPTION: 1688 domestic price -> FOB (export packing, inland, invoice)'),
+  ('cny_per_usd',            6.65, 'CNY per USD (30 Nov 2026, XE 6.654); the sourcer refreshes it weekly'),
+  ('cn_fob_uplift',          0.20, 'STARTING VALUE: 1688 price -> partner FOB. Market reports 15-40%; intl_fob_calibration replaces it with the real gap once quotes arrive'),
+  ('max_kg_air',             1.9,  'Intake: max billed kg a unit for air lanes (normal, medical)'),
+  ('max_kg_air_battery',     0.8,  'Intake: max billed kg a unit for air battery lanes'),
+  ('max_cbm_unit',           0.09, 'Intake: max CBM a unit for sea lanes'),
+  ('max_cbm_unit_bulky',     0.25, 'Intake: max CBM a unit for bulky sea lanes (furniture, large appliances, ...)'),
+  ('ahead_bonus',            15,   'Sourcing priority: points added to a not-yet-in-Iraq find (half for early in Iraq)'),
   ('offers_per_intake',      5,    'China offers the sourcer keeps per intake row'),
   ('min_offer_match',        0.6,  'Offer must match the intake product at least this well (0-1) to be priced'),
   ('test_commission_iqd',    2000, 'ASSUMPTION: reseller commission per order used for T on tests (doc example)'),
@@ -21,47 +26,67 @@ insert into public.intl_settings (key, value, note) values
 on conflict (key) do nothing;
 
 -- ---------------------------------------------------------------------------
--- Lanes. delivery_rate = 1 - 30-day rejection rate of the category (assortment export, 7 Dec 2026).
--- Shipping type decides the protocol: air lanes run the 3-day air test, sea lanes the 7-day sea test.
+-- Lanes: category x shipping type.
+--   core      = a Fedshi category; delivery_rate = 1 - its 30-day rejection rate (assortment export, 7 Dec 2026)
+--   expansion = a category Fedshi does not sell yet (delivery rate: the global 0.70 until it has history)
+--   open      = anything new that fits no lane, mostly from the trend radar
+-- Bulky lanes (high-value, large items) are sea only, up to 0.25 CBM a unit.
 -- ---------------------------------------------------------------------------
-with l(cat_ar, cat_en, slug, dr, modes, kw_en, kw_cn) as (values
-  ('منوعات',                  'Miscellaneous',          'misc',               0.76, array['air', 'sea'],          array['gadget', 'home organizer', 'viral product'],          array['家居神器', '收纳', '创意小商品']),
-  ('اجهزة المنزل',            'Home appliances',        'home_appliances',    0.71, array['air', 'sea'],          array['steam cleaner', 'heater', 'vacuum'],                  array['小家电', '挂烫机', '取暖器']),
-  ('أجهزة طبية',              'Medical devices',        'medical',            0.63, array['air_medical', 'sea'],  array['massager', 'posture corrector', 'blood pressure'],    array['按摩器', '护腰', '血压计']),
-  ('أثاث منزلي',              'Home furniture',         'furniture',          0.74, array['sea'],                 array['shoe rack', 'folding table', 'storage cabinet'],      array['鞋架', '折叠桌', '收纳柜']),
-  ('الكترونيات و اكسسوارات',  'Electronics',            'electronics',        0.70, array['air_battery', 'sea'],  array['wireless earbuds', 'smart watch', 'projector'],       array['蓝牙耳机', '智能手表', '投影仪']),
-  ('أجهزة العناية الشخصية',   'Personal care devices',  'personal_care',      0.72, array['air_battery', 'sea'],  array['hair dryer brush', 'shaver', 'epilator'],             array['吹风梳', '剃须刀', '脱毛器']),
-  ('أجهزة رياضية',            'Sports equipment',       'sports',             0.76, array['air', 'sea'],          array['resistance bands', 'ab roller', 'massage gun'],       array['拉力带', '健腹轮', '筋膜枪']),
-  ('عدد وادوات',              'Tools',                  'tools',              0.78, array['air', 'sea'],          array['cordless drill', 'tool set', 'laser level'],          array['电钻', '工具套装', '水平仪']),
-  ('مستلزمات السيارة',        'Car accessories',        'car',                0.61, array['air', 'sea'],          array['car vacuum', 'phone holder', 'seat cushion'],         array['车载吸尘器', '车载支架', '汽车坐垫']),
-  ('ادوات المطبخ',            'Kitchen tools',          'kitchen_tools',      0.76, array['air', 'sea'],          array['vegetable chopper', 'knife set', 'oil sprayer'],      array['切菜器', '刀具套装', '油壶']),
-  ('اجهزة المطبخ',            'Kitchen appliances',     'kitchen_appliances', 0.78, array['sea'],                 array['air fryer', 'blender', 'electric kettle'],            array['空气炸锅', '破壁机', '电水壶'])
+with l(kind, cat_ar, cat_en, slug, dr, modes, bulky, kw_en, kw_cn) as (values
+  ('core', 'منوعات',                 'Miscellaneous',          'misc',               0.76, array['air', 'sea'],         false, array['gadget', 'home organizer', 'viral product'],         array['家居神器', '收纳', '创意小商品']),
+  ('core', 'اجهزة المنزل',           'Home appliances',        'home_appliances',    0.71, array['air', 'sea'],         false, array['steam cleaner', 'heater', 'vacuum'],                 array['小家电', '挂烫机', '取暖器']),
+  ('core', 'أجهزة طبية',             'Medical devices',        'medical',            0.63, array['air_medical', 'sea'], false, array['massager', 'posture corrector', 'blood pressure'],   array['按摩器', '护腰', '血压计']),
+  ('core', 'أثاث منزلي',             'Home furniture',         'furniture',          0.74, array['sea'],                true,  array['shoe rack', 'folding table', 'storage cabinet'],     array['鞋架', '折叠桌', '收纳柜']),
+  ('core', 'الكترونيات و اكسسوارات', 'Electronics',            'electronics',        0.70, array['air_battery', 'sea'], false, array['wireless earbuds', 'smart watch', 'projector'],      array['蓝牙耳机', '智能手表', '投影仪']),
+  ('core', 'أجهزة العناية الشخصية',  'Personal care devices',  'personal_care',      0.72, array['air_battery', 'sea'], false, array['hair dryer brush', 'shaver', 'epilator'],            array['吹风梳', '剃须刀', '脱毛器']),
+  ('core', 'أجهزة رياضية',           'Sports equipment',       'sports',             0.76, array['air', 'sea'],         false, array['resistance bands', 'ab roller', 'massage gun'],      array['拉力带', '健腹轮', '筋膜枪']),
+  ('core', 'عدد وادوات',             'Tools',                  'tools',              0.78, array['air', 'sea'],         false, array['cordless drill', 'tool set', 'laser level'],         array['电钻', '工具套装', '水平仪']),
+  ('core', 'مستلزمات السيارة',       'Car accessories',        'car',                0.61, array['air', 'sea'],         false, array['car vacuum', 'phone holder', 'seat cushion'],        array['车载吸尘器', '车载支架', '汽车坐垫']),
+  ('core', 'ادوات المطبخ',           'Kitchen tools',          'kitchen_tools',      0.76, array['air', 'sea'],         false, array['vegetable chopper', 'knife set', 'oil sprayer'],     array['切菜器', '刀具套装', '油壶']),
+  ('core', 'اجهزة المطبخ',           'Kitchen appliances',     'kitchen_appliances', 0.78, array['sea'],                false, array['air fryer', 'blender', 'electric kettle'],           array['空气炸锅', '破壁机', '电水壶']),
+  ('expansion', 'طاقة شمسية وبدائل الكهرباء', 'Solar & power backup',  'solar',         null, array['air_battery', 'sea'], true,  array['solar light', 'portable power station', 'solar fan'], array['太阳能灯', '户外电源', '太阳能风扇']),
+  ('expansion', 'تبريد',                      'Cooling',               'cooling',       null, array['air_battery', 'sea'], true,  array['air cooler', 'neck fan', 'misting fan'],              array['冷风机', '挂脖风扇', '喷雾风扇']),
+  ('expansion', 'إنارة وإضاءة',               'Lighting',              'lighting',      null, array['air', 'sea'],         false, array['led strip', 'motion sensor light', 'chandelier'],     array['灯带', '感应灯', '吊灯']),
+  ('expansion', 'مستلزمات الحيوانات',         'Pet supplies',          'pets',          null, array['air', 'sea'],         false, array['cat litter box', 'pet feeder', 'bird cage'],          array['猫砂盆', '自动喂食器', '鸟笼']),
+  ('expansion', 'مستلزمات الأم والطفل',       'Baby & mother',         'baby',          null, array['air', 'sea'],         false, array['baby carrier', 'bottle warmer', 'stroller'],          array['婴儿背带', '暖奶器', '婴儿推车']),
+  ('expansion', 'رحلات وحدائق',               'Outdoor, camping & garden', 'outdoor',   null, array['air', 'sea'],         true,  array['camping tent', 'garden hose', 'bbq grill'],           array['帐篷', '花园水管', '烧烤架']),
+  ('expansion', 'المنزل الذكي والكاميرات',    'Smart home & security', 'smart_home',    null, array['air_battery', 'sea'], false, array['wifi camera', 'smart lock', 'video doorbell'],        array['监控摄像头', '智能门锁', '可视门铃']),
+  ('expansion', 'تحسين المنزل والحمام',       'Home improvement & bath', 'home_improvement', null, array['air', 'sea'],    false, array['shower head', 'faucet', 'wall shelf'],                array['花洒', '水龙头', '置物架']),
+  ('expansion', 'أجهزة كبيرة',                'Large appliances',      'big_appliances', null, array['sea'],               true,  array['water dispenser', 'mini washing machine', 'electric oven'], array['饮水机', '迷你洗衣机', '电烤箱']),
+  ('expansion', 'معدات رياضية كبيرة',         'Large fitness equipment', 'fitness_big', null, array['sea'],                true,  array['treadmill', 'exercise bike', 'weight bench'],         array['跑步机', '动感单车', '哑铃凳']),
+  ('open', 'جديد (خارج الفئات)',              'Open: new categories',  'open',          null, array['air', 'sea'],         false, array[]::text[],                                             array[]::text[])
 ), x as (
   select l.*, m from l, unnest(l.modes) m
 )
-insert into public.intl_lanes (id, category_ar, category_en, mode, freight_class, agent, weekly_quota, criteria, intake_rules, seeds, note)
-select slug || ':' || m, cat_ar, cat_en,
+insert into public.intl_lanes (id, kind, category_ar, category_en, mode, freight_class, agent, weekly_quota, criteria, intake_rules, seeds, note)
+select slug || ':' || m, kind, cat_ar, cat_en,
        case when m like 'air%' then 'air' else 'sea' end,
        case m when 'air_battery' then 'battery' when 'air_medical' then 'medical' else 'normal' end,
-       'scout-' || slug || '-' || m,
-       case when slug = 'misc' then 20 else 10 end,
-       jsonb_build_object('delivery_rate', dr),
+       case kind when 'open' then 'trend-radar' else 'scout-' || slug || '-' || m end,
+       case when slug in ('misc', 'open') then 20 when kind = 'expansion' then 5 else 10 end,
+       case when dr is not null then jsonb_build_object('delivery_rate', dr) else '{}'::jsonb end,
        case
-         when m = 'sea' and slug = 'furniture' then '{"max_cbm_unit": 0.25}'::jsonb
-         when m = 'sea' then '{"max_cbm_unit": 0.03}'::jsonb
-         when m = 'air_battery' then '{"max_kg": 0.8, "exclude": ["liquid", "spray", "aerosol", "powder"], "note": "lithium cells only, under 100 Wh"}'::jsonb
-         else '{"max_kg": 1.0, "exclude": ["liquid", "spray", "aerosol", "powder", "magnet", "battery"]}'::jsonb
+         when m = 'sea' and bulky then jsonb_build_object('max_cbm_unit', intl_s('max_cbm_unit_bulky'), 'bulky', true)
+         when m = 'sea' then jsonb_build_object('max_cbm_unit', intl_s('max_cbm_unit'))
+         when m = 'air_battery' then jsonb_build_object('max_kg', intl_s('max_kg_air_battery'),
+                                       'exclude', array['liquid', 'spray', 'aerosol', 'powder'],
+                                       'note', 'built-in lithium only, under 100 Wh; bigger batteries go by sea')
+         else jsonb_build_object('max_kg', intl_s('max_kg_air'),
+                                 'exclude', array['liquid', 'spray', 'aerosol', 'powder', 'magnet', 'battery'])
        end,
        jsonb_build_object('keywords_en', kw_en, 'keywords_cn', kw_cn,
-                          'sources', array['meta_ad_library', 'tiktok', 'competitor_store', 'amazon', '1688_hot']),
-       case when m = 'sea' then 'Sea: 7-day test, needs steady demand for ~45 days of selling'
+                          'sources', case kind when 'open'
+                            then array['douyin', '1688_hot', 'tiktok_shop', 'amazon_movers', 'gulf_ads', 'aliexpress']
+                            else array['meta_ad_library', 'gulf_ads', 'tiktok', 'competitor_store', 'amazon', '1688_hot'] end),
+       case when m = 'sea' and bulky then 'Sea, bulky: high-value large items; 7-day test'
+            when m = 'sea' then 'Sea: 7-day test, needs steady demand for the whole selling window'
             else 'Air: 3-day test, small first batch, re-order by sea once it sells' end
 from x
 on conflict (id) do nothing;
 
 -- Effective criteria per lane (lane override, else the global setting), for the lane page.
 create or replace view public.intl_lane_criteria with (security_invoker = true) as
-select l.id as lane_id, l.category_en, l.mode, l.freight_class, l.agent, l.weekly_quota,
+select l.id as lane_id, l.kind, l.category_en, l.mode, l.freight_class, l.agent, l.weekly_quota,
        case l.mode when 'air'
          then jsonb_build_object('protocol', 'air 3 days',
                 'daily_usd', intl_ls(l.id, 'air_daily_usd'), 'max_usd', intl_ls(l.id, 'air_max_usd'),
@@ -85,8 +110,13 @@ create table if not exists public.intl_intake (
   id                   uuid primary key default gen_random_uuid(),
   lane_id              text not null references public.intl_lanes (id),
   agent                text not null,
-  source               text not null check (source in ('meta_ad_library', 'tiktok', 'amazon', 'aliexpress', 'competitor_store',
-                                                       '1688_hot', 'local_winner', 'partner', 'manual')),
+  source               text not null check (source in ('meta_ad_library', 'gulf_ads', 'tiktok', 'tiktok_shop', 'douyin', 'amazon',
+                                                       'amazon_movers', 'aliexpress', 'competitor_store', '1688_hot',
+                                                       'local_winner', 'partner', 'manual')),
+  -- Ahead of the market: where the product is already proven, and how far it has reached Iraq.
+  market_stage         text check (market_stage in ('not_in_iraq', 'early_iraq', 'crowded_iraq')),
+  lead_markets         text[],           -- e.g. {CN, US, SA}: where it already sells
+  iraq_sellers         integer,          -- Iraqi pages/stores seen selling it
   source_url           text,
   title_en             text not null,
   title_ar             text,
@@ -399,6 +429,22 @@ select p.batch, row_number() over (partition by p.batch order by p.lane_id, p.re
 from public.intl_pipeline p left join public.intl_offers o on o.id = p.offer_id
 where p.stage in ('quote_requested', 'awaiting_quote_approval') and p.batch is not null;
 
+-- How far partner quotes sit above the 1688 price. Once there are enough quotes, set cn_fob_uplift to the median.
+create or replace view public.intl_fob_calibration with (security_invoker = true) as
+with q as (
+  select p.ref, p.lane_id, o.unit_price_cny, q.fob_usd,
+         q.fob_usd / (o.unit_price_cny / intl_s('cny_per_usd')) - 1 as uplift
+  from public.intl_quotes q
+  join public.intl_pipeline p on p.id = q.pipeline_id
+  join public.intl_offers o on o.id = p.offer_id
+  where o.source = '1688' and o.unit_price_cny > 0
+)
+select count(*) as quotes,
+       round(percentile_cont(0.5) within group (order by uplift)::numeric, 3) as median_uplift,
+       round(min(uplift)::numeric, 3) as min_uplift, round(max(uplift)::numeric, 3) as max_uplift,
+       intl_s('cn_fob_uplift') as current_setting
+from q;
+
 -- ---------------------------------------------------------------------------
 -- Agent RPCs (x-sourcing-token header, same token as the daily scout).
 -- ---------------------------------------------------------------------------
@@ -435,10 +481,14 @@ begin
                  then array(select jsonb_array_elements_text(r -> 'est_dims_cm')::numeric) end;
     why_not := intl_intake_rule(_lane, r ->> 'title_en', (r ->> 'est_kg')::numeric, dims);
     insert into intl_intake (lane_id, agent, source, source_url, title_en, title_ar, image_url, competitor_price_iqd,
-                             signal, est_kg, est_dims_cm, why, score, dedupe_key, matched_fid, status, reject_reason)
+                             signal, est_kg, est_dims_cm, why, score, dedupe_key, matched_fid,
+                             market_stage, lead_markets, iraq_sellers, status, reject_reason)
     values (_lane, _agent, r ->> 'source', r ->> 'source_url', r ->> 'title_en', r ->> 'title_ar', r ->> 'image_url',
             (r ->> 'competitor_price_iqd')::numeric, coalesce(r -> 'signal', '{}'), (r ->> 'est_kg')::numeric, dims,
             r ->> 'why', (r ->> 'score')::numeric, k, r ->> 'matched_fid',
+            r ->> 'market_stage', case when jsonb_typeof(r -> 'lead_markets') = 'array'
+                                       then array(select jsonb_array_elements_text(r -> 'lead_markets')) end,
+            (r ->> 'iraq_sellers')::int,
             case when why_not is null then 'new' else 'rejected' end, why_not);
     if why_not is null then added := added + 1; else rej := rej + 1; end if;
   end loop;
@@ -452,7 +502,11 @@ begin
   perform _sourcing_check();
   return query
   update intl_intake i set status = 'sourcing', updated_at = now()
-   where i.id in (select id from intl_intake where status = 'new' order by score desc nulls last, created_at limit _limit)
+   where i.id in (select id from intl_intake where status = 'new'
+                   order by coalesce(score, 0) + case market_stage when 'not_in_iraq' then intl_s('ahead_bonus')
+                                                                   when 'early_iraq' then intl_s('ahead_bonus') / 2 else 0 end desc,
+                            created_at
+                   limit _limit)
   returning i.*;
 end $$;
 
