@@ -286,18 +286,30 @@ def photos(pool_path, cand_path='data/candidates.json'):
     if not need:
         print('no FreeSpyAds rows without a photo', file=sys.stderr)
         return
-    tmp = 'data/fs_photo_queries.json'
-    json.dump([{'id': r['asin'], 'query': r.get('query') or r['title']} for r in need], open(tmp, 'w'))
-    subprocess.run(['node', 'scrapers/aliexpress_search.js', tmp, 'data/fs_photo_ali.json'], check=False)
-    try:
-        ali = json.load(open('data/fs_photo_ali.json'))
-    except (FileNotFoundError, ValueError):
-        ali = {}
+    # Long US product names often find nothing on AliExpress (7 Dec: 4 of 35 cards had no photo), so misses are
+    # searched again with shorter words: the first 3 content words, then the last 2.
+    filler = set('manual automatic electric portable mini smart new upgraded rechargeable and with for the of a an '
+                 'in to 2pcs set pack premium professional'.split())
+
+    def words(r):
+        return [w for w in re.findall(r'[a-z0-9]+', (r.get('query') or r['title']).lower()) if w not in filler]
+    tries = [lambda r: r.get('query') or r['title'], lambda r: ' '.join(words(r)[:3]), lambda r: ' '.join(words(r)[-2:])]
     img = {}
-    for k, v in ali.items():
-        res = [x for x in v.get('results', []) if x.get('image')]
-        if res:
-            img[k] = re.sub(r'_\.avif$', '', res[0]['image'])
+    for n, q in enumerate(tries):
+        todo = [r for r in need if r['asin'] not in img and q(r).strip()]
+        if not todo:
+            break
+        tmp, res_path = f'data/fs_photo_queries_{n}.json', f'data/fs_photo_ali_{n}.json'
+        json.dump([{'id': r['asin'], 'query': q(r)} for r in todo], open(tmp, 'w'))
+        subprocess.run(['node', 'scrapers/aliexpress_search.js', tmp, res_path], check=False)
+        try:
+            ali = json.load(open(res_path))
+        except (FileNotFoundError, ValueError):
+            ali = {}
+        for k, v in ali.items():
+            res = [x for x in v.get('results', []) if x.get('image')]
+            if res:
+                img[k] = re.sub(r'_\.avif$', '', res[0]['image'])
     for path, rows in ((pool_path, pool), (cand_path, None)):
         rows = rows if rows is not None else json.load(open(path))
         for r in rows:
