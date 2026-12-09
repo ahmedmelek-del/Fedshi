@@ -36,7 +36,11 @@ Then get the Supabase funnel key: `ArtifactData get` collection `data/users/me`,
   - TikTok, Instagram, Adspyre and Tradelle usually need a login. If so, use the note and the uploaded photo (`image.id` / `image.url` are already artifact assets).
   - Add each usable item to `shortlist.json` with `"idx": null`, `"source": "inbox"`, `"source_url"`, `"source_label": "You added"`, `"inbox_id"`, `"usd"` (US shelf-price guess), and the usual judged fields.
   - Inbox items always make the batch, ranked on their score like the rest.
+  - **Exception: AdSpyre items** (`by == "adspyre"`, added by the AdSpyre pull in `ADSPYRE.md`). Use `source: "adspyre_<country lowercase>"`, `source_label: "AdSpyre <country>"`, the `adspyre` fields in the signal (competitors, ads, days, label), and `adspyre.thumb` as a photo fallback. They are **not** auto-pass: judge them like pool items, under the quality floor. Mark the ones that fail as `skipped` with the reason.
   - Then `update` each inbox doc to `status: "done"`, or `"skipped"` with a `reason`. Pin the version.
+
+## 2a. Iraq ads list (AdSpyre)
+`ArtifactData get` collection `meta`, doc `iraq_ads`, if it exists, and write its `json` field to `data/iraq_ads.json`. It lists products competitors already advertise in Iraq. When judging, an item that is the same product as a row with 2+ competitors gets `x: "saturated"` ("already advertised in Iraq by N competitors (AdSpyre)"). Count these in the run record as `adspyre_saturated`.
 
 ## 2b. Instagram shops
 Shops that sell through organic reels (like Ahmed's examples) aren't in any ad library. `crawl_all.sh` reads the watch list's `instagram` shops straight from their Shopify stores (`scrapers/ig_shops.py`: the main product plus anything added in the last 30 days, source `ig_shops`). A store whose host isn't on the network allowlist yet shows as failed in `data/raw/ig_shops.log`: say so in `problems` ("ask Claude to allow <store>"), not a failure of the run. Scheduled runs can't use the Apify connector, so Instagram accounts themselves are found and checked in Claude's own sessions; when you see a promising Instagram shop (a reel or bio link on a product page), add it to `meta/shops` `instagram` with `"store": ""` and mention it in `shops_added`.
