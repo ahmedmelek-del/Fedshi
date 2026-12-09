@@ -32,7 +32,7 @@ LANES = [
     # Ahmed, 1 Dec: four new trials. Quota 5 each (Ahmed, 2 Dec) so the core batch keeps most of the 50 places.
     # Each relaxes the bulky word list for its own device words (a blood pressure "monitor", a closet "shelf",
     # a car "seat" gap filler, a small "heater"); the judge still rejects anything over 2 kg with `bulky`.
-    {'id': 'health_devices', 'name': 'Medical and health devices (no liquids)', 'start': '2026-12-01', 'end': '2026-12-14',
+    {'id': 'health_devices', 'name': 'Medical and health devices (no liquids)', 'start': '2026-12-01', 'end': '2026-12-08',  # ended early 9 Dec (Ahmed): 20 of 133 requested, weakest source
      'quota': 5, 'max_per_type': 2, 'min_reviews': 200,
      # Ghost tests: medical devices passed 50% of 22 tests, the best category.
      'queries': ['blood pressure monitor', 'pulse oximeter', 'infrared thermometer', 'neck massager electric',
@@ -41,7 +41,7 @@ LANES = [
      'relax': ['bulky/heavy'],
      'device_words': r'\b(monitor|thermometer|oximeter|massager|device|electric|rechargeable|portable|smart|heat|heating|tens)\b',
      'note': 'Ahmed, 1 Dec: medical/health devices lane; no supplements, creams or liquids.'},
-    {'id': 'car_accessories', 'name': 'Car accessories', 'start': '2026-12-01', 'end': '2026-12-14',
+    {'id': 'car_accessories', 'name': 'Car accessories', 'start': '2026-12-01', 'end': '2026-12-08',  # ended early 9 Dec (Ahmed): 20 of 133 requested, weakest source
      'quota': 5, 'max_per_type': 2, 'min_reviews': 200,
      # Ghost tests: car items passed 47%. Iraq is a big car market (heat, dust, long drives).
      'queries': ['car seat gap filler', 'tire inflator portable', 'car vacuum cleaner cordless', 'car phone holder magnetic',
@@ -50,7 +50,7 @@ LANES = [
      'relax': ['bulky/heavy', 'commodity (common in Iraq)'],
      'device_words': r'\b(car|vehicle|auto|automotive|truck|suv|dashboard|windshield|steering|trunk)\b',
      'note': 'Ahmed, 1 Dec: car accessories lane.'},
-    {'id': 'power_winter', 'name': 'Power cuts and winter', 'start': '2026-12-01', 'end': '2026-12-14',
+    {'id': 'power_winter', 'name': 'Power cuts and winter', 'start': '2026-12-01', 'end': '2026-12-08',  # ended early 9 Dec (Ahmed): 20 of 133 requested, weakest source
      'quota': 5, 'max_per_type': 2, 'min_reviews': 200,
      # Iraq: daily power cuts, cold nights December to February.
      'queries': ['rechargeable led lantern', 'emergency light bulb rechargeable', 'rechargeable hand warmer',
@@ -60,7 +60,7 @@ LANES = [
      'relax': ['bulky/heavy', 'clothing/sized'],
      'device_words': r'\b(rechargeable|battery|usb|heated|heating|heater|warmer|solar|led|electric|power)\b',
      'note': 'Ahmed, 1 Dec: power cut and winter lane (heated wearables are judged as devices).'},
-    {'id': 'home_organisation', 'name': 'Home organisation', 'start': '2026-12-01', 'end': '2026-12-14',
+    {'id': 'home_organisation', 'name': 'Home organisation', 'start': '2026-12-01', 'end': '2026-12-08',  # ended early 9 Dec (Ahmed): 20 of 133 requested, weakest source
      'quota': 5, 'max_per_type': 2, 'min_reviews': 200,
      # Strong before/after videos, packs flat and light. Ahmed added an extendable closet shelf on 30 Nov.
      'queries': ['expandable closet shelf', 'under sink organizer expandable', 'spice rack organizer pull out',

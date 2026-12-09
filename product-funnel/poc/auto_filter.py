@@ -42,7 +42,8 @@ FAILED_TYPE_TESTS = 3    # a type with at least this many tests and no pass is r
 SATURATED_SELLERS = 8    # same product already sold by this many Iraqi sellers/pages -> rejected as saturated
 PASS_MIN = 3             # a score below this costs ranking points and becomes the reason if the item misses the cut
 WEAK_PENALTY = 8         # ranking points lost per judge score below PASS_MIN
-MIN_BATCH = 30           # the batch is always filled to at least this many (ranking, not a pass bar)
+MIN_BATCH = 0            # Ahmed, 9 Dec: fewer but better. No filling to a count on weak days
+MUST_PASS = ('wow', 'mass', 'open')  # quality floor: these three at 3+ (his top skip reasons: saturated, niche, no wow)
 PHOTO_POOL = 100         # this many top-ranked items get the photo check
 JUDGE_REASON = [('open', 'saturated', 'already common in Iraq'),
                 ('wow', 'no_wow', 'no wow or problem solved'),
@@ -261,6 +262,10 @@ def decide(n=50, sample=5):
         if len(best.get(t, [])) >= (lane['max_per_type'] if lane else 1):
             r.update(auto_decision='reject', reason_code='duplicate',
                      reason=f"Same product type as a better pick ({best[t][0]}). " + r['reason'])
+        elif r.get('source') != 'inbox' and any(r['scores'][k] < PASS_MIN for k in MUST_PASS):
+            weak = [k for k in MUST_PASS if r['scores'][k] < PASS_MIN]
+            r.update(auto_decision='reject', reason_code='below_floor',
+                     reason=f"Below the quality floor ({', '.join(f'{k} {r['scores'][k]}/5' for k in weak)}). " + r['reason'])
         else:
             best.setdefault(t, []).append(r['title'][:40])
             eligible.append(r)
