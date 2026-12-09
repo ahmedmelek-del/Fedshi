@@ -53,7 +53,8 @@ VETO = {'bulky': 'too big or heavy for air freight', 'kids_toy': 'kids toy, not 
         'low_value': 'low perceived value', 'shown': 'already shown on the page',
         'consumable': 'consumable or refill', 'sized': 'sized item', 'not_product': 'not a physical product',
         'cosmetic': 'cosmetic or regulated', 'device_specific': 'fits only one device or model',
-        'culture': 'not for Iraq (culture, law, climate or US-only use)'}
+        'culture': 'not for Iraq (culture, law, climate or US-only use)',
+        'saturated': 'already common in Iraq (Miswag)'}
 WEIGHTS = {'wow': 25, 'mass': 20, 'open': 20, 'video': 15}
 
 
@@ -226,6 +227,10 @@ def decide(n=50, sample=5):
     queue = json.load(open('data/judge_queue.json'))
     judged = json.load(open('data/judged.json'))
     photo = _photo_answers()
+    try:  # Miswag check (scrapers/iraq_market.py), run on the photo pool after the first ranking
+        iraq = json.load(open('data/iraq_market.json'))
+    except (FileNotFoundError, ValueError):
+        iraq = {}
     out, missing = [], 0
     for r in queue:
         j = judged.get(r['asin'])
@@ -242,7 +247,15 @@ def decide(n=50, sample=5):
                  - WEAK_PENALTY * len(low))
         if ph.get('look'):  # perceived value from the photo, 1-5: -10 .. +10
             score += (int(ph['look']) - 3) * 5
-        why = (j.get('why') or '') + (f" Photo: {ph['note']}" if ph.get('note') else '')
+        iq = iraq.get(r['asin'])
+        if iq and r.get('source') != 'inbox':
+            if iq['sellers'] >= 4 or iq['matches'] >= 8:
+                veto = veto or 'saturated'
+            elif iq['sellers'] >= 2:
+                score -= 8 * (iq['sellers'] - 1)
+        why = ((j.get('why') or '') + (f" Photo: {ph['note']}" if ph.get('note') else '')
+               + (f" Miswag: {iq['matches']} listings from {iq['sellers']} sellers"
+                  + (f", from {iq['min_iqd']:,} IQD" if iq.get('min_iqd') else '') + '.' if iq else ''))
         row = {**r, 'product_type': j.get('type') or r.get('product_type'), 'scores': scores, 'score': round(score),
                'photo_look': ph.get('look'), 'weak': [k for k, _, _ in low]}
         if veto:
