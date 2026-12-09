@@ -89,7 +89,7 @@ def main():
         if s['battery']:
             flags.append('battery')
         # US stores sell 110V / US-plug versions: Iraq is 220V with EU/UK sockets, so the buyer must ask for that version.
-        if (any(str(src).startswith(('fb_ads', 'ig_shops')) for src in (a.get('sources') or [a.get('source', '')]))
+        if (any(str(src).startswith(('fb_ads', 'ig_shops', 'similar_fb')) for src in (a.get('sources') or [a.get('source', '')]))
                 and re.search(r'\b(110v|120v|plug[- ]?in|wall (outlet|plug)|corded|ac power(ed)?|electric (heater|blanket|kettle|grill))\b',
                               f"{s['name']} {a.get('title', '')}".lower())):
             flags.append('ask for 220V EU/UK plug')
@@ -107,7 +107,7 @@ def main():
         # 0–5 sub-scores
         margin_s = 0  # filled in once the buyer's quotation is known
         # Facebook-ads rows (FreeSpyAds): proof is how many stores advertise it and how fast new ads launch.
-        fb = any(str(src).startswith('fb_ads') for src in (a.get('sources') or [a.get('source', '')]))
+        fb = any(str(src).startswith(('fb_ads', 'similar_fb')) for src in (a.get('sources') or [a.get('source', '')]))
         if fb:
             demand = min(a.get('stores', 1), 40) / 40 * 1.5 + min(a.get('new7d', a['reviews']), 500) / 500 * 1.0
         else:

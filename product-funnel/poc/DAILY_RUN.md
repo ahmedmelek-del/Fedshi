@@ -46,7 +46,7 @@ Shops that sell through organic reels (like Ahmed's examples) aren't in any ad l
 
 First rebuild the "already shown" lists from the review page. It's the source of truth, even when an earlier run couldn't push: `ArtifactData list` collection `items` with `out_dir` (page through with the cursor), then `python3 build_seen.py <out_dir>/items`.
 ```
-bash crawl_all.sh        # Amazon US/UAE/Saudi lists + Gulf season and lane searches + US Facebook-ads products (FreeSpyAds open dataset, new stores, watched stores) + Instagram shops + TikTok Shop (FastMoss, paused), merged (~12 min)
+DUMP=<out_dir of the items and decisions lists from step 1> bash crawl_all.sh        # (DUMP feeds "more like this")  Amazon US/UAE/Saudi lists + Gulf season and lane searches + US Facebook-ads products (FreeSpyAds open dataset, new stores, watched stores) + Instagram shops + TikTok Shop (FastMoss, paused), merged (~12 min)
 python3 prefilter.py data/amazon_new_releases.json data/candidates.json data/seen_asins.txt
 ```
 
@@ -102,6 +102,8 @@ Each candidate has `sources` and `source_label`: Gulf items (`gulf: true`) and i
 - **US habits and units:** reject items built around US-only habits or infrastructure (tailgating, mailbox, RV and camper, US license plates, US bed or tool sizes like SAE sockets only, US recipe tools like bacon or turkey roasting). Prefer items for daily Iraqi problems: dust, heat, power cuts, water pressure, small kitchens, cars in the sun, big families, guests.
 - **Price sense:** the US store price is not the Iraq price. A $40 US gadget must still look worth 3x its China landed cost to an Iraqi buyer; if it only works at US prices, give it a low `mass`.
 - **Proof:** US ads prove the product converts in the US, not in Iraq. Give `open` 4-5 only if it's not already sold by Iraqi pages (check `data/competitors.txt`).
+
+**More like this (sources `similar_fb`, `amazon_ae_similar`, `amazon_sa_similar`; Ahmed, 9 Dec).** Look-alikes of items Ahmed requested in the last 3 weeks: FreeSpyAds products with similar names and Amazon UAE/Saudi search results for the requested item's main words. The sheet line starts with `LIKE "<requested item>"`. Pass one only if it adds something new to the request (a different mechanism, use or a clearly better version), not the same product again (that is `shown`), and only on the same quality floor. Aim for about 10 of the batch from these when they are good.
 
 **New-category trials (lanes).** None are running: Ahmed ended all four (health, car, power/winter, home organisation) on 9 Dec after 20 of 133 lane items were requested, the weakest source. Good items of those kinds still come through the normal sources and the quality floor. Start a new lane only when Ahmed asks; `python3 lanes.py` lists them.
 

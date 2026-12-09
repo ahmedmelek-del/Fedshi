@@ -64,7 +64,7 @@ const RESULT = '[data-component-type="s-search-result"]';
           asin: r.asin, title: r.title, url: `https://${HOST}/dp/${r.asin}`, image_url: r.image,
           price: usd ? `$${usd}` : '', price_local: r.amount != null ? `${r.currency} ${r.amount}` : '',
           rating: r.rating, reviews, bought: r.bought, query: q, season: SEASON, lane: LANE,
-          category: `search: ${q}`, source: LANE ? `amazon_${CC}_lane` : `amazon_${CC}_season`,
+          category: `search: ${q}`, source: process.env.SOURCE || (LANE ? `amazon_${CC}_lane` : `amazon_${CC}_season`),
         });
       }
       console.error(`${q} p${p}: ${found.length}`);
