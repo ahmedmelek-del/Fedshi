@@ -65,7 +65,7 @@ async function scrapePage(page) {
     locale: 'en-US',
   });
   const lang = GULF ? 'language=en_AE&' : '';
-  for (const cat of CATS) {
+  const crawlCat = async (cat) => {
     const seen = new Set();
     for (const pg of [1, 2]) {
       const page = await ctx.newPage();
@@ -87,6 +87,15 @@ async function scrapePage(page) {
       await page.close();
     }
     console.error(HOST, LIST, cat, seen.size);
+    return seen.size;
+  };
+  const empty = [];
+  for (const cat of CATS) if (!(await crawlCat(cat))) empty.push(cat);
+  // Amazon throttles bursts (9 Dec: six US lists came back empty): retry empty categories once, after a pause.
+  for (const cat of empty) {
+    await new Promise(r => setTimeout(r, 20000));
+    console.error(HOST, LIST, cat, 'retry');
+    await crawlCat(cat);
   }
   await browser.close();
   fs.writeFileSync(process.argv[2] || 'data/amazon_new_releases.json', JSON.stringify(out, null, 1));

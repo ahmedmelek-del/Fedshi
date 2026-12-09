@@ -177,10 +177,22 @@ def tracked_stores():
             break
         except (FileNotFoundError, ValueError):
             continue
-    rows = []
+    rows, failed = [], []
+    pages = {}
+    for st in shops.get('stores', []):
+        pages[st['domain']] = get(f"/stores/{st['domain']}", tries=2)
+        if not pages[st['domain']]:
+            failed.append(st['domain'])
+        time.sleep(0.5)
+    if failed:  # 7 Dec: 4 store pages failed with 503 under load. Retry them once after a pause.
+        time.sleep(30)
+        for domain in failed:
+            pages[domain] = get(f'/stores/{domain}', tries=3)
+            time.sleep(1)
+        print(f"store pages retried: {sum(1 for d in failed if pages[d])} of {len(failed)} loaded", file=sys.stderr)
     for st in shops.get('stores', []):
         domain = st['domain']
-        t = get(f'/stores/{domain}', tries=2)
+        t = pages.get(domain) or ''
         for row in re.findall(r'<tr>.*?</tr>', t, re.S):
             c = cells(row)
             link = re.search(r'class="sp-open" href="([^"]+)"', row)
@@ -202,7 +214,6 @@ def tracked_stores():
                 'category': 'FB ads: watched store', 'query': name, 'source': 'fb_ads_watch',
                 'source_page': f'{BASE}/stores/{domain}', 'ad_url': ad_library(domain),
             })
-        time.sleep(0.5)
     print(f"{len(rows)} new tests from {len(shops.get('stores', []))} watched stores", file=sys.stderr)
     return rows
 

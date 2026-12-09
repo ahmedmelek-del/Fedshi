@@ -18,7 +18,7 @@ function parseSold(s) {
     locale: 'en-US',
   });
   const out = {};
-  for (const it of items) {
+  const search = async (it) => {
     const page = await ctx.newPage();
     const q = it.query;
     try {
@@ -45,7 +45,14 @@ function parseSold(s) {
       console.error(it.id, q, results.length);
     } catch (e) { console.error(it.id, 'ERR', e.message.split('\n')[0]); out[it.id] = { query: q, results: [] }; }
     await page.close();
-  }
+    await new Promise(r => setTimeout(r, 1500));  // pace requests: AliExpress rate-limits bursts
+    return out[it.id].results.length;
+  };
+  const empty = [];
+  for (const it of items) if (!(await search(it))) empty.push(it);
+  // 8 Dec: rate limiting left 17 of 35 cards without a price. Retry empty searches once after a cool-down.
+  if (empty.length) await new Promise(r => setTimeout(r, 30000));
+  for (const it of empty) { console.error(it.id, 'retry'); await search(it); }
   await browser.close();
   fs.writeFileSync(process.argv[3], JSON.stringify(out, null, 1));
 })();
