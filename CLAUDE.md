@@ -26,7 +26,7 @@ Ahmed then requests the ones he likes from China sourcing.
 - **Sources:**
   - `scrapers/freespyads.py`: freespyads.io, free US Facebook-ads data. Its open CSV is `/data/products.csv`. Commands: `crawl`, `photos`, `stores`.
   - `scrapers/ig_shops.py`: reads watched Instagram shops' Shopify `/products.json` directly.
-  - AdSpyre (adspyre.ai, Ahmed's paid Competitor plan, no export): read in Ahmed's Chrome by a local session on his PC, following `product-funnel/poc/ADSPYRE.md`. Gulf winners go to `inbox` (`by: "adspyre"`, judged under the floor); Iraq ads become the saturation list `meta/iraq_ads`.
+  - AdSpyre (adspyre.ai, Ahmed's paid Competitor plan, no export): read in Ahmed's Chrome by a local session on his PC, following `product-funnel/poc/ADSPYRE.md`. Gulf winners go to `inbox` (`by: "adspyre"`; Ahmed, 10 Dec: they always pass and are auto-requested unless they can't go by air: over 2 kg, liquids, loose batteries); Iraq ads become the saturation list `meta/iraq_ads`.
   - `shops.json`: the starting watch list. The live list is the review page's `meta/shops` doc.
 - **Other files:**
   - `seasons.py`: Iraq season windows (Christmas, Valentine, Ramadan, Eids, summer, school).
