@@ -28,9 +28,12 @@ python3 -I scrapers/ig_shops.py data/raw/ig_shops.json 2>data/raw/ig_shops.log &
 [ -n "${DUMP:-}" ] && python3 -I scrapers/similar.py "$DUMP" data/raw/similar.json 2>data/raw/similar.log &
 # TikTok Shop trends (FastMoss): paused since 2 Dec (credits used up). Runs only with FASTMOSS=on and the login restored.
 # TikTok Shop (EchoTik connector): the run saves its call_api responses in data/raw/echotik/ before this script (DAILY_RUN.md).
-ls data/raw/echotik/* >/dev/null 2>&1 && python3 -I scrapers/echotik_source.py data/raw/echotik data/raw/tiktok.json 2>data/raw/tiktok.log &
+# Without saved answers, it calls EchoTik's API and Apify directly (keys are network secrets on the environment).
+(ls data/raw/echotik/* >/dev/null 2>&1 || python3 -I scrapers/echotik_source.py api data/raw/echotik 2>data/raw/echotik_api.log
+ python3 -I scrapers/echotik_source.py data/raw/echotik data/raw/tiktok.json 2>data/raw/tiktok.log) &
+python3 -I scrapers/echotik_source.py apify data/raw/tiktok_apify.json 2>data/raw/tiktok_apify.log &
 [ "${FASTMOSS:-off}" = on ] && [ -f ~/.fastmoss-mcp/state.json ] && (cd scrapers && python3 fastmoss_source.py ../data/raw/tiktok.json 2>../data/raw/tiktok.log) &
 wait
 tail -n1 data/raw/*.log
-python3 merge_sources.py data/raw/us_nr.json data/raw/ae_nr.json data/raw/sa_nr.json data/raw/ae_bs.json data/raw/sa_bs.json data/raw/us_bs.json data/raw/season_*.json data/raw/lane_*.json data/raw/fb_ads.json data/raw/ig_shops.json data/raw/similar.json data/raw/tiktok.json \
+python3 merge_sources.py data/raw/us_nr.json data/raw/ae_nr.json data/raw/sa_nr.json data/raw/ae_bs.json data/raw/sa_bs.json data/raw/us_bs.json data/raw/season_*.json data/raw/lane_*.json data/raw/fb_ads.json data/raw/ig_shops.json data/raw/similar.json data/raw/tiktok.json data/raw/tiktok_apify.json \
   > data/amazon_new_releases.json

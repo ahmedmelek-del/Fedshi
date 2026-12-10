@@ -103,8 +103,77 @@ def main(folder, out):
           file=sys.stderr)
 
 
+def api(folder):
+    """Fetch the planned queries straight from EchoTik's API (open.echotik.live). The EchoTik username and password
+    are a network secret on the Fedshi environment: the proxy adds them, so nothing here holds a key."""
+    import time
+    import urllib.parse
+    import urllib.request
+    os.makedirs(folder, exist_ok=True)
+    fails = 0
+    for i, q in enumerate(calls()):
+        url = 'https://open.echotik.live/api/v3/echotik/product/list?' + urllib.parse.urlencode(q)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'Accept': 'application/json'}), timeout=60) as r:
+                d = json.load(r)
+        except Exception as e:
+            fails += 1
+            print(f'EchoTik API call {i + 1}: {str(e)[:120]}', file=sys.stderr)
+            if fails >= 3:
+                print('EchoTik API: 3 failures, stopping (no key saved on the environment, or quota used up)', file=sys.stderr)
+                return
+            continue
+        if d.get('code') not in (0, None):
+            print(f"EchoTik API call {i + 1}: {d.get('message')}", file=sys.stderr)
+            if any(w in str(d.get('message')).lower() for w in ('quota', 'credit', 'balance', 'limit')):
+                return
+            continue
+        json.dump({'data': d}, open(os.path.join(folder, f'api_{i:02d}.json'), 'w'))
+        time.sleep(0.5)
+
+
+APIFY_ACTOR = 'lergassy~tiktok-shop-top-products-scraper'
+APIFY_CATS = ['Home Supplies', 'Kitchenware', 'Household Appliances', 'Phones & Electronics', 'Tools & Hardware',
+              'Automotive & Motorcycle', 'Sports & Outdoor', 'Home Improvement']
+
+
+def apify(out):
+    """TikTok Shop top products via the Apify actor (rising US sellers). The Apify token is a network secret for
+    api.apify.com on the Fedshi environment; the proxy adds it. Free plan: about 20 rows from each of the first 2 inputs."""
+    import urllib.request
+    body = {'categories': APIFY_CATS, 'country': 'US', 'period': 'last7Day', 'sortBy': 'revenueGrowth',
+            'maxResultsPerSource': 25, 'maxPrice': 60, 'productPageFields': True}
+    url = f'https://api.apify.com/v2/acts/{APIFY_ACTOR}/run-sync-get-dataset-items?timeout=280'
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method='POST',
+                                 headers={'Content-Type': 'application/json', 'Authorization': 'Bearer dummy'})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            items = json.load(r)
+    except Exception as e:
+        print(f'Apify TikTok: {str(e)[:160]}', file=sys.stderr)
+        items = []
+    rows = []
+    for p in items:
+        if p.get('type') != 'product' or not p.get('productId'):
+            continue
+        rows.append({
+            'asin': f"TT{p['productId']}", 'title': p.get('title') or '', 'url': p.get('url') or '',
+            'image_url': p.get('imageUrl') or ((p.get('imageUrls') or [''])[0]),
+            'price': f"${p['avgSellingPrice']}" if p.get('avgSellingPrice') else '', 'price_local': '',
+            'reviews': int(p.get('soldCount') or p.get('unitsSold') or 0), 'sold_period': int(p.get('unitsSold') or 0),
+            'growth_pct': p.get('revenueGrowthPercent'), 'category': ' > '.join(p.get('categoryNames') or []),
+            'source': 'tiktok_us_top', 'region': 'US', 'launch_date': p.get('launchDate'), 'via': 'apify',
+        })
+    json.dump(rows, open(out, 'w'), indent=1, ensure_ascii=False)
+    print(f'Apify TikTok: {len(rows)} products', file=sys.stderr)
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['plan']:
         print(json.dumps(calls(), indent=1))
+    elif sys.argv[1:2] == ['api']:
+        api(sys.argv[2])
+    elif sys.argv[1:2] == ['apify']:
+        apify(sys.argv[2])
     else:
         main(*sys.argv[1:3])
