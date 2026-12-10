@@ -18,7 +18,7 @@ One run per day. If the first pass finds fewer than 50 good items, don't add wea
 
 Then get the Supabase funnel key: `ArtifactData get` collection `data/users/me`, doc `funnel`, with `out_dir` = `/root/.fedshi` (Ahmed's private area; only he and runs acting as him can read it). That saves it as `/root/.fedshi/data/users/me/funnel.json`, and `auto_filter.py` reads the key from that file by itself. Don't open, print, copy or export the key, and don't set SOURCING_TOKEN: nothing in a command should contain it. It opens only the funnel functions. If it's missing or past its `expires` date, carry on without the Supabase steps and put "Supabase key missing or expired: ask Claude for a new one" in `problems`. At the very end of the run (step 8), delete it: `rm -rf /root/.fedshi`. Then refresh the catalog snapshot: `python3 auto_filter.py catalog`.
 
-**FastMoss (TikTok Shop) is paused** (Ahmed, 2 Dec: trial credits used up). Don't restore its login and don't report it as a failure. `crawl_all.sh` skips it unless `FASTMOSS=on` is set; when Ahmed buys a plan, restore the login from `data/users/me` doc `fastmoss` into `~/.fastmoss-mcp/state.json` (chmod 600, never printed) and run the crawl with `FASTMOSS=on`.
+**FastMoss is paused** (Ahmed, 2 Dec: trial credits used up); TikTok Shop now comes from EchoTik (step 2c). Don't restore its login and don't report it as a failure. `crawl_all.sh` skips it unless `FASTMOSS=on` is set; when Ahmed buys a plan, restore the login from `data/users/me` doc `fastmoss` into `~/.fastmoss-mcp/state.json` (chmod 600, never printed) and run the crawl with `FASTMOSS=on`.
 
 ## 1. Learn from yesterday's decisions
 - `ArtifactData list` the `decisions` collection and the `items` collection (page through with the cursor).
@@ -45,6 +45,14 @@ Then get the Supabase funnel key: `ArtifactData get` collection `data/users/me`,
 **Check the AdSpyre pull ran:** `ArtifactData get` `meta/adspyre_last`. Put `adspyre: {"last_pull": <at>, "sent_to_inbox": n}` in the run record. If it's missing or its `at` is more than 30 hours old, add to `problems`: "AdSpyre pull didn't run since <date>: check the scheduled task on your PC (PC on, Chrome signed in to AdSpyre)".
 `ArtifactData get` collection `meta`, doc `iraq_ads`, if it exists, and write its `json` field to `data/iraq_ads.json`. It lists products competitors already advertise in Iraq. When judging, an item that is the same product as a row with 2+ competitors gets `x: "saturated"` ("already advertised in Iraq by N competitors (AdSpyre)"). Count these in the run record as `adspyre_saturated`.
 
+## 2c. TikTok Shop (EchoTik connector)
+Ahmed connected EchoTik on 10 Dec (claude.ai connector "EchoTik MCP", tools `call_api`, `get_api`, `discover_apis`). TikTok Shop is the best-testing source (3 of 3 tests won), so treat these items as strong.
+1. `python3 scrapers/echotik_source.py plan` prints 30 queries (US rising top sellers, US and UK new hits from the last 30 days, in 10 categories that suit Iraq: home, kitchen, appliances, electronics, office, sports, toys, tools, home improvement, car).
+2. For each query call the connector's `call_api` with `path` `/api/v3/echotik/product/list` and that `query`. Each answer is large, so the tool saves it to a file and gives you its path: copy that file into `data/raw/echotik/` (`mkdir -p` first, one file per call). If an answer is small and shown inline, save its JSON yourself. Don't read the product data into the conversation.
+3. Stop early if a call says the quota or credits are used up, or if 3 calls in a row fail; put "EchoTik: <message>" in `problems`. Record `echotik: {"calls", "products"}` in the run record (the product count is printed by the crawl step).
+4. If the EchoTik tools aren't available in this run, write "EchoTik connector not available in the scheduled task" in `problems` and carry on.
+`crawl_all.sh` converts the saved answers into `data/raw/tiktok.json` (sources `tiktok_us_top`, `tiktok_us_new`, `tiktok_gb_new`). Photos come from TikTok's own image links (`original_cover_url`); the EchoTik `cover_url` copies need a login and don't load.
+
 ## 2b. Instagram shops
 Shops that sell through organic reels (like Ahmed's examples) aren't in any ad library. `crawl_all.sh` reads the watch list's `instagram` shops straight from their Shopify stores (`scrapers/ig_shops.py`: the main product plus anything added in the last 30 days, source `ig_shops`). A store whose host isn't on the network allowlist yet shows as failed in `data/raw/ig_shops.log`: say so in `problems` ("ask Claude to allow <store>"), not a failure of the run. Scheduled runs can't use the Apify connector, so Instagram accounts themselves are found and checked in Claude's own sessions; when you see a promising Instagram shop (a reel or bio link on a product page), add it to `meta/shops` `instagram` with `"store": ""` and mention it in `shops_added`.
 
@@ -53,7 +61,7 @@ Shops that sell through organic reels (like Ahmed's examples) aren't in any ad l
 
 First rebuild the "already shown" lists from the review page. It's the source of truth, even when an earlier run couldn't push: `ArtifactData list` collection `items` with `out_dir` (page through with the cursor), then `python3 build_seen.py <out_dir>/items`.
 ```
-DUMP=<out_dir of the items and decisions lists from step 1> bash crawl_all.sh        # (DUMP feeds "more like this")  Amazon US/UAE/Saudi lists + Gulf season and lane searches + US Facebook-ads products (FreeSpyAds open dataset, new stores, watched stores) + Instagram shops + TikTok Shop (FastMoss, paused), merged (~12 min)
+DUMP=<out_dir of the items and decisions lists from step 1> bash crawl_all.sh        # (DUMP feeds "more like this")  Amazon US/UAE/Saudi lists + Gulf season and lane searches + US Facebook-ads products (FreeSpyAds open dataset, new stores, watched stores) + Instagram shops + TikTok Shop (EchoTik answers saved in step 2c), merged (~12 min)
 python3 prefilter.py data/amazon_new_releases.json data/candidates.json data/seen_asins.txt
 ```
 

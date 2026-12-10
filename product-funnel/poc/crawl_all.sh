@@ -27,6 +27,8 @@ python3 -I scrapers/ig_shops.py data/raw/ig_shops.json 2>data/raw/ig_shops.log &
 # More like this: look-alikes of items Ahmed requested in the last 3 weeks (needs the step-1 dump in DUMP).
 [ -n "${DUMP:-}" ] && python3 -I scrapers/similar.py "$DUMP" data/raw/similar.json 2>data/raw/similar.log &
 # TikTok Shop trends (FastMoss): paused since 2 Dec (credits used up). Runs only with FASTMOSS=on and the login restored.
+# TikTok Shop (EchoTik connector): the run saves its call_api responses in data/raw/echotik/ before this script (DAILY_RUN.md).
+ls data/raw/echotik/* >/dev/null 2>&1 && python3 -I scrapers/echotik_source.py data/raw/echotik data/raw/tiktok.json 2>data/raw/tiktok.log &
 [ "${FASTMOSS:-off}" = on ] && [ -f ~/.fastmoss-mcp/state.json ] && (cd scrapers && python3 fastmoss_source.py ../data/raw/tiktok.json 2>../data/raw/tiktok.log) &
 wait
 tail -n1 data/raw/*.log
