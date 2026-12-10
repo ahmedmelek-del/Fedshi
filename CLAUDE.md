@@ -36,7 +36,7 @@ Ahmed then requests the ones he likes from China sourcing.
   - Database collections: `items` (cards), `decisions` (Ahmed's approve/skip/later with reasons, doc id = item id), `runs` (one record per daily run), `inbox` (items Ahmed adds by hand), `meta/taste`, `meta/shops`.
   - Read the artifact before republishing it. Update it at the same URL.
 - **Scheduled task:** `trig_01LuKSvjx2b6JbhZ647BAbhS` runs the daily run at 5:31 Baghdad time and follows `DAILY_RUN.md`.
-  - Scheduled tasks can't carry connectors, so the run can't use Apify. Store hosts it reads must be on the environment's network allowlist.
+  - Scheduled tasks can't carry connectors, so the run can't use Apify. The Fedshi environment has open web access (Ahmed, 10 Dec), so any store or image host can be read.
 - **Commercial Platform:** the Supabase project `rndbaaladvmgpbsecxba`.
   - Approved items are sent from the review page as International Requests (`item_requests`).
   - `sourcing_candidates` holds every crawled item with its filter decision.

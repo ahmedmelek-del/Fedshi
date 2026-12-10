@@ -289,6 +289,49 @@ def crawl(out):
           f'{len(ns)} new stores -> {len(rows)} rows in {out}', file=sys.stderr)
 
 
+def store_photo(r):
+    """The real product photo from a US store that advertises it (Shopify): the row's own store link, else a
+    product search on the row's store and the product page's top stores. Needs open web access (10 Dec)."""
+    want = [w for w in re.findall(r'[a-z0-9]+', (r.get('query') or r['title']).lower()) if len(w) > 2]
+
+    def match(title):  # 60% of the name's words, compared on their first 5 letters (organiser = organizer)
+        t = {w[:5] for w in re.findall(r'[a-z0-9]+', title.lower())}
+        return want and sum(w[:5] in t for w in want) / len(want) >= 0.6
+
+    def first_image(p):
+        img = p.get('image') or (p.get('featured_image') or {}).get('url') or ''
+        if not img and p.get('images'):
+            img = p['images'][0] if isinstance(p['images'][0], str) else p['images'][0].get('src', '')
+        return ('https:' + img) if img.startswith('//') else img
+    url = r.get('url') or ''
+    if '/products/' in url and 'freespyads.io' not in url:
+        try:
+            p = json.loads(get(url.split('?')[0] + '.json', tries=2) or '{}').get('product') or {}
+            if first_image(p):
+                return first_image(p), url
+        except ValueError:
+            pass
+    stores = ([r['store']] if r.get('store') else []) + list(r.get('stores_top') or [])
+    if not stores and r.get('source_page'):
+        stores = product_page(r['source_page'].rstrip('/').split('/')[-1]).get('stores_top', [])
+    q = urllib.parse.quote(' '.join(want[:5]))
+    for st in stores[:8]:
+        try:
+            res = json.loads(get(f'https://{st}/search/suggest.json?q={q}&resources%5Btype%5D=product&resources%5Blimit%5D=3', tries=1) or '{}')
+            prods = res['resources']['results']['products']
+        except (ValueError, KeyError, TypeError):
+            try:  # no search endpoint: read the store's whole catalogue (small dropshipping stores)
+                prods = json.loads(get(f'https://{st}/products.json?limit=250', tries=1) or '{}').get('products', [])
+                for p in prods:
+                    p['url'] = '/products/' + p.get('handle', '')
+            except ValueError:
+                continue
+        for p in prods:
+            if match(p.get('title', '')) and first_image(p):
+                return first_image(p), f"https://{st}{p.get('url', '').split('?')[0]}"
+    return '', ''
+
+
 def photos(pool_path, cand_path='data/candidates.json'):
     """FreeSpyAds has no product photos: take the top AliExpress result's photo for pool rows without one,
     and write it into the photo pool and the candidates file."""
@@ -297,6 +340,13 @@ def photos(pool_path, cand_path='data/candidates.json'):
     if not need:
         print('no FreeSpyAds rows without a photo', file=sys.stderr)
         return
+    # First the real photo from a store that sells it (exact product); AliExpress look-alikes only for the rest.
+    img, src = {}, {}
+    for r in need:
+        im, at = store_photo(r)
+        if im:
+            img[r['asin']], src[r['asin']] = im, f'the US store selling it ({at})'
+    print(f'store photos for {len(img)} of {len(need)} FreeSpyAds rows', file=sys.stderr)
     # Long US product names often find nothing on AliExpress (7 Dec: 4 of 35 cards had no photo), so misses are
     # searched again with shorter words: the first 3 content words, then the last 2.
     filler = set('manual automatic electric portable mini smart new upgraded rechargeable and with for the of a an '
@@ -305,7 +355,6 @@ def photos(pool_path, cand_path='data/candidates.json'):
     def words(r):
         return [w for w in re.findall(r'[a-z0-9]+', (r.get('query') or r['title']).lower()) if w not in filler]
     tries = [lambda r: r.get('query') or r['title'], lambda r: ' '.join(words(r)[:3]), lambda r: ' '.join(words(r)[-2:])]
-    img = {}
     for n, q in enumerate(tries):
         todo = [r for r in need if r['asin'] not in img and q(r).strip()]
         if not todo:
@@ -320,13 +369,13 @@ def photos(pool_path, cand_path='data/candidates.json'):
         for k, v in ali.items():
             res = [x for x in v.get('results', []) if x.get('image')]
             if res:
-                img[k] = re.sub(r'_\.avif$', '', res[0]['image'])
+                img.setdefault(k, re.sub(r'_\.avif$', '', res[0]['image']))
     for path, rows in ((pool_path, pool), (cand_path, None)):
         rows = rows if rows is not None else json.load(open(path))
         for r in rows:
             if r.get('asin') in img and not r.get('image_url'):
                 r['image_url'] = img[r['asin']]
-                r['image_from'] = 'AliExpress search (similar product)'
+                r['image_from'] = src.get(r['asin'], 'AliExpress search (similar product)')
         json.dump(rows, open(path, 'w'), ensure_ascii=False)
     print(f'photos for {len(img)} of {len(need)} FreeSpyAds rows', file=sys.stderr)
 

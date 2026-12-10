@@ -71,7 +71,7 @@ Don't skip lines: an item left unjudged counts as "not processed", and the sourc
 ```
 rm -f data/iraq_market.json           # yesterday's Miswag results must not leak into today's first ranking
 python3 auto_filter.py decide 50 5    # first ranking -> data/photo_pool.json (top 100)
-python3 -I scrapers/freespyads.py photos data/photo_pool.json   # Facebook-ads rows have no photo: AliExpress photo of a similar product
+python3 -I scrapers/freespyads.py photos data/photo_pool.json   # Facebook-ads rows: the real photo from a US store selling it (Shopify search), else an AliExpress look-alike
 python3 -I scrapers/iraq_market.py data/photo_pool.json       # Miswag search per item: 4+ sellers = saturated (rejected), 2-3 = ranking penalty
 python3 auto_filter.py photos         # contact sheets data/judge/photos/sheet_NN.png, 20 labelled photos each
 ```
@@ -130,7 +130,8 @@ The ranked order comes from `score.py`. `seed.py` writes `out/seed/manifest.json
 ## 6. Publish to the review page
 - **Photos:** `Artifact` publish with `url` = the review page, `asset: true`, `file_paths` = the manifest photos (at most 25 per call; paths relative to `product-funnel/poc`). Save the returned `{photo path: asset id}` map as `out/seed/assets.json`, then run `python3 attach_images.py out/seed/assets.json`. It writes `image`/`image_id` into the item files and prints the batch writes; use absolute `file_path`s. For inbox items that already have an uploaded photo, reuse its id.
 - **Instagram links:** `node scrapers/link_preview.js '[{"id","url"}]' data/inbox_previews.json` reads the public caption and image. Download the image with `curl -H "Referer: https://www.instagram.com/"`. Its server varies (`scontent-<region>.cdninstagram.com`; iad3, iad6, lga3 and ord5 hosts are allowed since 10 Dec). If `link_preview.js` finds no image, fetch the reel page with `curl -A "facebookexternalhit/1.1"` and use its `og:image`. If the host is still refused or the reel needs a login, use the uploaded screenshot, and name the refused host in `problems` ("ask Claude to allow <host>").
-- **FreeSpyAds cards without a correct AliExpress photo:** if the selling store's host is on the allowlist, take the main image from `https://<store>/products.json`; never use the FreeSpyAds `og/` image (it's a stats banner, not the product).
+- **Network:** the Fedshi environment has open web access since 10 Dec (Ahmed's choice), so store, Instagram and Miswag image hosts all load. A host refusal now means the site itself blocked it, not the allowlist.
+- **FreeSpyAds cards without a correct photo:** `photos` already tries the selling stores first (`image_from` says which store). If a card still has none, try `https://<store>/products.json` of the next stores on its FreeSpyAds page by hand; never use the FreeSpyAds `og/` image (it's a stats banner, not the product).
 - **Items:** `ArtifactData batch` with at most 50 writes, using the writes from `attach_images.py`. Never overwrite an existing doc: skip any `doc_id` already in `items`.
 - Read back one page of `items` to confirm the batch is there.
 
