@@ -20,13 +20,13 @@ Once a day, any time before 5:00 Baghdad, so the next daily run picks it up. Eve
    - Trending Products for Iraq: all unlocked rows.
    - For each, keep: product name, category, sub-category, competitors, ads, days running, label (Winner / Evergreen / Testing …), Meta ad ID, Facebook Ad Library link, thumbnail link.
 3. **UAE, then Saudi:** the same two views.
-4. **Apply the Fedshi product rules** to the Gulf items and the early Iraq items. Drop:
+4. **Apply only the air-shipping rule** (Ahmed, 10 Dec: send everything else; the cloud run judges and shows them all). Drop only items over about 2 kg volume weight, liquids/gels/aerosols/powders, or loose lithium battery packs. The list below is for information only; don't drop for it:
    - clothing or sized items, cosmetics, creams, serums, perfumes, supplements or other liquids
    - fragile items (glass, ceramics), pets, kids' toys that aren't clearly trending
    - anything over about 2 kg volume weight (L×W×H/5000), furniture
    - weapons, alcohol/pork/gambling/adult items, non-Islamic religious items
    - items also on the Iraq list with 2+ competitors (already common in Iraq)
-5. **Skip duplicates:** `ArtifactData query` the `inbox` collection (last 30 days) and skip any item whose `adspyre.ad_id` or product name is already there. Also skip names already on the page (`items`, a quick name search).
+5. **Skip exact duplicates only:** `ArtifactData query` the `inbox` collection (last 30 days) and skip an item only if its `adspyre.ad_id` is already there. Don't skip for a similar name on the page.
 6. **Write the inbox items** with one `ArtifactData batch` (at most 40 a day, the strongest first: more competitors + longer running + Winner labels). Each doc:
    ```json
    {"url": "<Facebook Ad Library link, or the product's store link if shown>",
