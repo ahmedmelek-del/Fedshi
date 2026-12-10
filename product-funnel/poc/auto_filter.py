@@ -421,11 +421,11 @@ def human(items_dir, decisions_dir):
         d = d.get('data') or d
         doc = os.path.basename(p)[:-5]
         status = d.get('status') or d.get('decision')
-        if not status:
+        if not status or d.get('by') == 'auto':  # auto-requests are the filter's picks, not Ahmed's (until he changes them)
             continue
         rows.append({'external_id': doc.upper(), 'decision': status, 'reasons': d.get('reasons') or [],
                      'decided_at': d.get('at') or d.get('decided_at'),
-                     'item_request_id': (d.get('sent') or {}).get('id'), 'shown_on': batch_of.get(doc)})
+                     'item_request_id': (d.get('sent') or {}).get('request_id') or (d.get('sent') or {}).get('id'), 'shown_on': batch_of.get(doc)})
     r = rpc('sourcing_decide', {'rows': rows}) if rows else None
     n = r['updated'] if r else 0
     print(f'human decisions: {len(rows)} read, {n} matched in sourcing_candidates')
@@ -478,8 +478,30 @@ def request(items_dir='out/seed/items', out='out/seed/requests.json'):
           f'{"; ".join(skipped)}); decision writes in {out}')
 
 
+def outcomes(out='data/outcomes.json'):
+    """What happened to every funnel request downstream (buyer suggestions, ghost tests, purchase orders):
+    the strongest signal there is. Saves the list and prints win rates by source."""
+    d = rpc('sourcing_outcomes', {})
+    if d is None:
+        return
+    json.dump(d, open(out, 'w'), ensure_ascii=False, indent=1)
+    done = [o for o in d if o['outcome'] in ('win', 'passed_test', 'test_failed')]
+    by = {}
+    for o in done:
+        src = re.sub(r'_(top|new_releases|bestsellers|lane|season|similar)$', '', o['source'] or '?')
+        w = by.setdefault(src, [0, 0])
+        w[0] += o['outcome'] != 'test_failed'
+        w[1] += 1
+    print(f"outcomes: {len(d)} requests, {len(done)} tested: "
+          f"{sum(o['outcome'] != 'test_failed' for o in done)} won or passed, {sum(o['outcome'] == 'test_failed' for o in done)} failed")
+    for src, (w, n) in sorted(by.items(), key=lambda x: -x[1][1]):
+        print(f'  {src}: {w} of {n} tested won')
+    print('  wins: ' + '; '.join(f"{o['name']} ({o['orders']} orders, ROAS {o['roas']})" for o in done if o['outcome'] != 'test_failed'))
+    print('  fails: ' + '; '.join(f"{o['name']} ({o['orders']} orders, ROAS {o['roas']})" for o in done if o['outcome'] == 'test_failed'))
+
+
 if __name__ == '__main__':
     cmd, *args = sys.argv[1:] or ['help']
     {'catalog': catalog, 'match': match, 'sheets': sheets, 'decide': decide, 'photos': photos, 'log': log, 'human': human,
-     'stats': stats, 'request': request}.get(
+     'stats': stats, 'request': request, 'outcomes': outcomes}.get(
         cmd, lambda *a: print(__doc__))(*args)

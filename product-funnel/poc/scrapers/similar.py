@@ -48,7 +48,15 @@ def liked_items(dump):
     items, dec = load(dump, 'items'), load(dump, 'decisions')
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=LIKED_DAYS)).isoformat()
     liked = [items[k] | {'id': k} for k, d in dec.items()
-             if d.get('status') == 'approved' and (d.get('at') or '') >= since and k in items]
+             if d.get('status') == 'approved' and d.get('by') != 'auto' and (d.get('at') or '') >= since and k in items]
+    # Real winners (ghost test passed or purchase order raised; data/outcomes.json from auto_filter.py outcomes) are
+    # the best seeds of all, whatever their age: they go first.
+    try:
+        wins = [o['item'] for o in json.load(open('data/outcomes.json')) if o.get('outcome') in ('win', 'passed_test')]
+    except (FileNotFoundError, ValueError):
+        wins = []
+    have = {it['id'] for it in liked}
+    liked = [items[k] | {'id': k} for k in wins if k in items and k not in have] + liked
     shown = {re.sub(r'[^a-z0-9]+', ' ', (it.get('name') or '').lower()).strip() for it in items.values()}
     return liked, shown
 

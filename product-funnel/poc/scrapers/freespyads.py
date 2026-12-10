@@ -403,7 +403,8 @@ def stores(cand_path='data/candidates.json', judged_path='data/judged.json', dec
         except ValueError:
             continue
         d = d.get('data', d)
-        decided[os.path.basename(f)[:-5]] = d.get('status', '')
+        if d.get('by') != 'auto':  # auto-requests (10 Dec) are the filter's own picks, not Ahmed's
+            decided[os.path.basename(f)[:-5]] = d.get('status', '')
     score, why = defaultdict(float), defaultdict(list)
     for r in cands:
         asin = str(r.get('asin', ''))
