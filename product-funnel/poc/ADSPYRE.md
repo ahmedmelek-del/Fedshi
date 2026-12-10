@@ -40,6 +40,7 @@ Once a day, any time before 5:00 Baghdad, so the next daily run picks it up. Eve
    `{"updated": "<date>", "items": [{"product": "...", "category": "...", "competitors": n, "ads": n, "days": n, "label": "..."}]}`.
    Merge with the existing list: keep old rows seen in the last 60 days, update rows you saw again.
 8. Save the raw CSVs in `adspyre/<date>/` on the PC (for Ahmed's records).
+8b. **Leave a run record** so the cloud daily run can check the pull happened: `ArtifactData set` collection `meta`, doc `adspyre_last` (create it, or `update` pinned to the version you read): `{"at": "<now ISO>", "read": {"IQ": n, "AE": n, "SA": n}, "sent_to_inbox": n, "iraq_list": n, "problems": ["..."]}`. Write it even when the pull failed (with the reason in `problems`).
 9. Tell Ahmed in a few plain lines: how many ads read per country, how many sent to the inbox, the top 5, and anything that broke.
 
 ## Rules
