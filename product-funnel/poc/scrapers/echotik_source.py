@@ -132,17 +132,22 @@ def api(folder):
         time.sleep(0.5)
 
 
-APIFY_ACTOR = 'lergassy~tiktok-shop-top-products-scraper'
-APIFY_CATS = ['Home Supplies', 'Kitchenware', 'Household Appliances', 'Phones & Electronics', 'Tools & Hardware',
-              'Automotive & Motorcycle', 'Sports & Outdoor', 'Home Improvement']
+APIFY_ACTOR = 'harshmaur~tiktok-shop-scraper'  # $0.002 per product; ~80 a day stays inside Apify's free $5 a month
+APIFY_QUERIES = [  # rotated: 8 a day, 10 products each, TikTok Shop US search
+    'car gadget', 'kitchen gadget', 'phone accessories', 'led light', 'cleaning tool', 'home organizer', 'projector',
+    'power bank', 'tool set', 'bike accessories', 'smart home', 'massage gun', 'camping gear', 'desk gadget',
+    'bathroom gadget', 'travel gadget', 'fan portable', 'magnetic', 'storage rack', 'christmas lights',
+    'garden tool', 'electric', 'wireless', 'mini', 'gaming accessories', 'car cleaning', 'sports gadget', 'water bottle',
+    'laptop stand', 'security camera', 'screwdriver', 'cooking tool']
 
 
-def apify(out):
-    """TikTok Shop top products via the Apify actor (rising US sellers). The Apify token is a network secret for
-    api.apify.com on the Fedshi environment; the proxy adds it. Free plan: about 20 rows from each of the first 2 inputs."""
+def apify(out, per_day=8):
+    """TikTok Shop US best sellers via the Apify actor above (keyword search). The Apify token is a network secret
+    for api.apify.com on the Fedshi environment; the proxy adds it, so nothing here holds a key."""
     import urllib.request
-    body = {'categories': APIFY_CATS, 'country': 'US', 'period': 'last7Day', 'sortBy': 'revenueGrowth',
-            'maxResultsPerSource': 25, 'maxPrice': 60, 'productPageFields': True}
+    day = dt.date.today().toordinal()
+    qs = [APIFY_QUERIES[(day * per_day + k) % len(APIFY_QUERIES)] for k in range(per_day)]
+    body = {'searchQueries': qs, 'market': 'us', 'maxProductsPerSource': 10}
     url = f'https://api.apify.com/v2/acts/{APIFY_ACTOR}/run-sync-get-dataset-items?timeout=280'
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method='POST',
                                  headers={'Content-Type': 'application/json', 'Authorization': 'Bearer dummy'})
@@ -152,20 +157,24 @@ def apify(out):
     except Exception as e:
         print(f'Apify TikTok: {str(e)[:160]}', file=sys.stderr)
         items = []
-    rows = []
-    for p in items:
-        if p.get('type') != 'product' or not p.get('productId'):
+    rows = {}
+    for p in items if isinstance(items, list) else []:
+        if not p.get('productId') or not p.get('title'):
             continue
-        rows.append({
-            'asin': f"TT{p['productId']}", 'title': p.get('title') or '', 'url': p.get('url') or '',
-            'image_url': p.get('imageUrl') or ((p.get('imageUrls') or [''])[0]),
-            'price': f"${p['avgSellingPrice']}" if p.get('avgSellingPrice') else '', 'price_local': '',
-            'reviews': int(p.get('soldCount') or p.get('unitsSold') or 0), 'sold_period': int(p.get('unitsSold') or 0),
-            'growth_pct': p.get('revenueGrowthPercent'), 'category': ' > '.join(p.get('categoryNames') or []),
-            'source': 'tiktok_us_top', 'region': 'US', 'launch_date': p.get('launchDate'), 'via': 'apify',
+        imgs = p.get('images') or []
+        img = imgs[0] if imgs else ''
+        img = img.get('url', '') if isinstance(img, dict) else img
+        cats = p.get('categories') or []
+        cats = [c.get('name', '') if isinstance(c, dict) else str(c) for c in cats]
+        rows.setdefault(p['productId'], {
+            'asin': f"TT{p['productId']}", 'title': p['title'], 'url': p.get('url') or '', 'image_url': img,
+            'price': f"${p['price']}" if p.get('price') else '', 'price_local': p.get('priceText') or '',
+            'reviews': int(p.get('soldCount') or 0), 'sold_period': None, 'rating': p.get('rating'),
+            'growth_pct': None, 'category': ' > '.join(c for c in cats if c),
+            'source': 'tiktok_us_top', 'region': 'US', 'launch_date': None, 'via': 'apify', 'query': p.get('source'),
         })
-    json.dump(rows, open(out, 'w'), indent=1, ensure_ascii=False)
-    print(f'Apify TikTok: {len(rows)} products', file=sys.stderr)
+    json.dump(list(rows.values()), open(out, 'w'), indent=1, ensure_ascii=False)
+    print(f"Apify TikTok: {len(rows)} products from searches: {', '.join(qs)}", file=sys.stderr)
 
 
 if __name__ == '__main__':
