@@ -23,6 +23,7 @@ data/users/me, doc funnel) with out_dir ~/.fedshi, which saves it as KEY_FILE be
 from that file itself, so the run never types, prints or passes it. (SOURCING_TOKEN still works for manual runs.)
 The key expires on the date in the same doc; a new one is issued with public.sourcing_issue_token().
 """
+import datetime as dt
 import json
 import os
 import random
@@ -436,8 +437,49 @@ def stats():
         print(json.dumps(r))
 
 
+def request(items_dir='out/seed/items', out='out/seed/requests.json'):
+    """Ahmed (10 Dec): send every item that passes the filter as an International Request, the same request the
+    review page's Send button makes (same duplicate key, so tapping Send later finds it). Landed range = the card's
+    Iraq price / 3, +-15%; the page's default range when there is no price. Writes the decision docs to create."""
+    rows, docs = [], {}
+    for f in sorted(os.listdir(items_dir)):
+        d = json.load(open(os.path.join(items_dir, f)))
+        doc_id = f[:-5]
+        if d.get('auto_decision') != 'pass':
+            continue
+        landed = int(d.get('iraq_price_iqd') or 0) / 3
+        lo, hi = (int(round(landed * 0.85, -2)), int(round(landed * 1.15, -2))) if landed else (11700, 25000)
+        key = f"funnel:{doc_id}:{d.get('week', '')}"
+        rows.append({'key': key, 'name': d['name'][:200], 'image_url': d.get('image_src') or '', 'min_iqd': lo,
+                     'max_iqd': hi, 'proof': f"Product funnel {d.get('week', '')} · {d.get('source', '')} · "
+                                             f"{d.get('amazon_url') or d.get('source_url') or ''} · auto-requested (filter pass)"})
+        docs[key] = (doc_id, d['name'][:200], lo, hi)
+    if not rows:
+        print('no passing items to request')
+        return
+    res = rpc('sourcing_request', {'rows': rows})
+    if res is None:
+        return
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    writes = []
+    skipped = [docs[r['key']][1] for r in res.get('requests', []) if r.get('skipped')]
+    for r in res.get('requests', []):
+        if r.get('skipped'):
+            continue
+        doc_id, name, lo, hi = docs[r['key']]
+        writes.append({'op': 'set', 'collection': 'decisions', 'doc_id': doc_id, 'data': {
+            'status': 'approved', 'reasons': [], 'note': 'Auto-requested by the daily run (filter pass)', 'auto': True,
+            'at': now, 'by': 'auto', 'sent': {'request_id': r['id'], 'ticket_id': r.get('ticket_id') or '', 'at': now,
+                                              'already_existed': not r['created'], 'name': name, 'min': lo, 'max': hi,
+                                              'quality': 'medium', 'ship': 'air'}}})
+    json.dump(writes, open(out, 'w'), ensure_ascii=False, indent=1)
+    made = sum(bool(r.get('created')) for r in res.get('requests', []))
+    print(f'requests: {made} new, {len(writes) - made} already there, {len(skipped)} not sent (no photo: '
+          f'{"; ".join(skipped)}); decision writes in {out}')
+
+
 if __name__ == '__main__':
     cmd, *args = sys.argv[1:] or ['help']
     {'catalog': catalog, 'match': match, 'sheets': sheets, 'decide': decide, 'photos': photos, 'log': log, 'human': human,
-     'stats': stats}.get(
+     'stats': stats, 'request': request}.get(
         cmd, lambda *a: print(__doc__))(*args)

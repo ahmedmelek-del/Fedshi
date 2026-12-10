@@ -47,7 +47,7 @@ Ahmed then requests the ones he likes from China sourcing.
   - Ahmed declined the credential form for Apify and FastMoss: don't ask again.
   - Runs must not put the funnel key in commands or environment variables; delete `/root/.fedshi` at the end of a run.
 - **Data:**
-  - Never insert into `item_requests` (only the review page's Send button does that).
+  - `item_requests`: only the review page's Send button and the daily run's `auto_filter.py request` step (funnel function `sourcing_request`, Ahmed's choice on 10 Dec: send every filter pass) create rows. Never insert into the table directly.
   - Never touch other Commercial Platform tables beyond what the funnel uses.
   - Never overwrite existing items or decisions on the review page.
 - **Git and safety:**
