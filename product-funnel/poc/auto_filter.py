@@ -460,6 +460,9 @@ def request(items_dir='out/seed/items', out='out/seed/requests.json'):
     res = rpc('sourcing_request', {'rows': rows})
     if res is None:
         return
+    # Ahmed, 11 Dec: a request that already existed keeps the card's current (checked) photo, never an ad frame.
+    old = {r['key'] for r in res.get('requests', []) if r.get('created') is False}
+    request_photos([x for x in rows if x['key'] in old])
     now = dt.datetime.now(dt.timezone.utc).isoformat()
     writes = []
     skipped = [docs[r['key']][1] for r in res.get('requests', []) if r.get('skipped')]
@@ -476,6 +479,20 @@ def request(items_dir='out/seed/items', out='out/seed/requests.json'):
     made = sum(bool(r.get('created')) for r in res.get('requests', []))
     print(f'requests: {made} new, {len(writes) - made} already there, {len(skipped)} not sent (no photo: '
           f'{"; ".join(skipped)}); decision writes in {out}')
+
+
+def request_photos(rows):
+    """Correct the photo of funnel requests still pending review (funnel function sourcing_request_photo).
+    Ad-frame photos are never sent: product_photo.py decides the card photo first."""
+    import product_photo
+    rows = [{'key': r['key'], 'image_url': r['image_url']} for r in rows
+            if r.get('image_url', '').startswith('http') and not product_photo.is_ad_frame({'image_url': r['image_url']})]
+    if not rows:
+        return
+    res = rpc('sourcing_request_photo', {'rows': rows[:60]})
+    if res:
+        up = [p.get('ticket_id') for p in res.get('photos', []) if p.get('updated')]
+        print(f"request photos updated: {len(up)} ({', '.join(up)})" if up else 'request photos: all already current')
 
 
 def outcomes(out='data/outcomes.json'):

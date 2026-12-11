@@ -47,7 +47,8 @@ Ahmed then requests the ones he likes from China sourcing.
   - Ahmed declined the credential form for FastMoss: don't ask again. Apify and EchoTik keys are added by Ahmed in the environment settings.
   - Runs must not put the funnel key in commands or environment variables; delete `/root/.fedshi` at the end of a run.
 - **Data:**
-  - `item_requests`: only the review page's Send button and the daily run's `auto_filter.py request` step (funnel function `sourcing_request`, Ahmed's choice on 10 Dec: send every filter pass) create rows. Never insert into the table directly.
+  - `item_requests`: only the review page's Send button and the daily run's `auto_filter.py request` step (funnel function `sourcing_request`, Ahmed's choice on 10 Dec: send every filter pass) create rows. Never insert into the table directly. Photos of funnel requests still `pending_review` may be corrected (Ahmed, 11 Dec): the run does it through `sourcing_request_photo`, and Claude may update `image_url` directly on Ahmed's request.
+  - Card photos: ad video frames are replaced by a checked AliExpress listing photo (`product_photo.py`, enforced by `seed.py`).
   - Never touch other Commercial Platform tables beyond what the funnel uses.
   - Never overwrite existing items or decisions on the review page.
 - **Git and safety:**

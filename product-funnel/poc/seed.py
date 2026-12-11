@@ -23,6 +23,12 @@ day = dt.date.fromisoformat(batch)
 week = (day + dt.timedelta(days=(5 - day.weekday()) % 7)).isoformat()  # next Saturday (or today if Saturday)
 
 rows = list(csv.DictReader(open('out/ranked.csv')))[:limit]
+# Ahmed, 11 Dec: no card goes out with an unchecked ad-video frame as its photo (see product_photo.py).
+import product_photo
+_bad = product_photo.unchecked(rows)
+if _bad:
+    sys.exit(f"seed.py: {len(_bad)} cards still have an ad-frame photo ({', '.join(_bad[:5])}). "
+             "Run python3 product_photo.py find, look at the sheets, write the answer, then python3 product_photo.py apply.")
 os.makedirs('out/seed/items', exist_ok=True)
 os.makedirs('out/seed/images', exist_ok=True)
 manifest = {'batch': batch, 'week': week, 'items': []}
@@ -39,7 +45,7 @@ for i, r in enumerate(rows, 1):
     doc = {
         'rank': i, 'batch': batch, 'week': week, 'name': r['name'], 'score': int(r['score']),
         'wow': int(r['wow']), 'mass': int(r['mass']), 'open': int(r['open']), 'video': int(r['video']),
-        'flags': r['flags'], 'note': r['note'],
+        'flags': r['flags'], 'note': (r['note'] + (f" Photo: {r['photo_from']}." if r.get('photo_from') else '')).strip(),
         'bill_kg': float(r['bill_kg']), 'vol_kg': float(r['vol_kg']), 'freight_type': r['freight_type'],
         'freight_iqd': int(float(r['freight_iqd'])), 'max_cost_usd': float(r['max_cost_usd'] or 0),
         'iraq_price_iqd': int(float(r.get('iraq_price_iqd') or 0)),
@@ -48,6 +54,7 @@ for i, r in enumerate(rows, 1):
         'amazon_url': r['amazon_url'], 'ali_url': r['ali_url'],
         'source': r.get('source') or 'amazon_new_releases', 'source_url': r.get('source_url', ''),
         'source_label': r.get('source_label', ''), 'image_src': hi, 'ad_url': r.get('ad_url', ''),
+        'ad_image_src': r.get('ad_image_src', ''),
         # Shadow mode: what the automatic filter decided, to compare with Ahmed's decision.
         'auto_decision': r.get('auto', ''), 'auto_reason': r.get('auto_reason', ''),
     }
@@ -56,8 +63,15 @@ for i, r in enumerate(rows, 1):
     if img:
         p = f'out/seed/images/{doc_id}.jpg'
         small = re.sub(r'\._[^/]*_\.jpg$', '._AC_SX320_.jpg', img) if 'amazon.com' in img else img
-        ok = subprocess.run(['curl', '-s', '-f', '-m', '30', '-o', p, small]).returncode == 0
+        ok = subprocess.run(['curl', '-sL', '-f', '-m', '30', '-A', product_photo.UA, '-o', p, small]).returncode == 0
         if ok and os.path.getsize(p) > 1000:
+            try:  # AliExpress and TikTok serve WebP/AVIF; store a real JPEG
+                from PIL import Image
+                im = Image.open(p).convert('RGB')
+                im.thumbnail((800, 800))
+                im.save(p, 'JPEG', quality=85)
+            except Exception:
+                pass
             photo = p
     manifest['items'].append({'doc_id': doc_id, 'item_file': f'out/seed/items/{doc_id}.json', 'photo': photo,
                               'inbox_id': r.get('inbox_id', '')})
