@@ -6,7 +6,7 @@ This pull can't run in the cloud daily run (it needs his login), so a **local Cl
 Review page: https://claude.ai/artifact/6HsPNRAAxKCWRH5XADyJxN (database collections `items`, `decisions`, `inbox`, `runs`, `meta`).
 
 ## When
-Every 2 days (Ahmed, 10 Dec: AdSpyre adds new ad-store batches about every 2 days), at about 18:00, so the next daily run picks it up. The ad store is read back to the newest date seen on the previous pull, so nothing is missed. The PC reads the pages with the fixed script `adspyre/tools/adspyre_reader.js`.
+Every 2 days (Ahmed, 10 Dec: AdSpyre adds new ad-store batches about every 2 days), at about 15:00 (Ahmed, 12 Dec: when the PC is on), so the next daily run picks it up. The ad store is read back to the newest date seen on the previous pull, so nothing is missed. The PC reads the pages with the fixed script `adspyre/tools/adspyre_reader.js` (rows saved as a download), and `adspyre/tools/adspyre_build.py` does the filtering, ranking, inbox docs and the Iraq list, so Claude only reads AdSpyre and sends the prepared writes. Item names stay in Arabic.
 
 ## Two uses of AdSpyre data
 1. **Iraq = what competitors already sell.** Products in AdSpyre's Iraq Ad Library and Iraq Trending are *already advertised in Iraq*. They are not new picks: they become the saturation list `meta/iraq_ads`, and the daily run rejects pool items that match one with 2+ competitors.
@@ -35,11 +35,10 @@ Every 2 days (Ahmed, 10 Dec: AdSpyre adds new ad-store batches about every 2 day
     "adspyre": {"country": "AE", "ad_id": "...", "product": "...", "category": "...", "sub_category": "...",
                 "competitors": 3, "ads": 7, "days": 45, "label": "Winner", "thumb": "<thumbnail link>"}}
    ```
-   Only add new docs. Never change or delete existing inbox docs, items or decisions.
-7. **Write the Iraq saturation list:** `ArtifactData set` collection `meta`, doc `iraq_ads`, field `json` = a JSON string:
-   `{"updated": "<date>", "items": [{"product": "...", "category": "...", "competitors": n, "ads": n, "days": n, "label": "..."}]}`.
-   Merge with the existing list: keep old rows seen in the last 60 days, update rows you saw again.
-7a. **Iraq check on Meta's Ad Library** (information only, never a reason to drop): for up to 60 of the strongest items, search Meta's Ad Library (Meta ads connector, Iraq, active ads, the product's short Arabic name) and count the Iraqi pages already advertising it. Add `· Meta Ad Library Iraq: N pages` to the item's note and `iraq_meta` to its `adspyre` fields; items with 2+ pages also go to `meta/iraq_ads` (source `meta_library`).
+   Only add new docs. Never change or delete existing inbox docs, items or decisions. The Meta Ad Library Iraq check is stopped (Ahmed, 12 Dec).
+7. **Write the Iraq saturation list** (Ahmed, 12 Dec: compact, at most 800 products seen in the last 60 days). The PC keeps the master copy (`adspyre/iraq_ads_master.json`) and `adspyre/tools/adspyre_build.py` merges each pull into it; the page doc is a copy. `ArtifactData set` collection `meta`, doc `iraq_ads`, field `json` = a JSON string:
+   `{"updated": "<date>", "fields": ["product", "competitors", "last_seen", "source t=trending s=ad store m=Meta"], "items": [["<Arabic product>", 3, "2026-12-12", "t"], ...]}`
+   `competitors` is how many advertisers run it in Iraq (ad-store rows count 1).
 8. Save the raw CSVs in `adspyre/<date>/` on the PC (for Ahmed's records).
 8b. **Leave a run record** so the cloud daily run can check the pull happened: `ArtifactData set` collection `meta`, doc `adspyre_last` (create it, or `update` pinned to the version you read): `{"at": "<now ISO>", "read": {"IQ": n, "AE": n, "SA": n}, "sent_to_inbox": n, "iraq_list": n, "problems": ["..."]}`. Write it even when the pull failed (with the reason in `problems`).
 9. Tell Ahmed in a few plain lines: how many ads read per country, how many sent to the inbox, the top 5, and anything that broke.

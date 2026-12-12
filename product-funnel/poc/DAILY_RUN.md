@@ -43,7 +43,7 @@ Then get the Supabase funnel key: `ArtifactData get` collection `data/users/me`,
 
 ## 2a. Iraq ads list (AdSpyre)
 **Check the AdSpyre pull ran:** `ArtifactData get` `meta/adspyre_last`. Put `adspyre: {"last_pull": <at>, "sent_to_inbox": n}` in the run record. If it's missing or its `at` is more than 54 hours old (the pull runs every 2 days since 10 Dec), add to `problems`: "AdSpyre pull didn't run since <date>: check the scheduled task on your PC (PC on, Chrome signed in to AdSpyre)".
-`ArtifactData get` collection `meta`, doc `iraq_ads`, if it exists, and write its `json` field to `data/iraq_ads.json`. It lists products competitors already advertise in Iraq. When judging, an item that is the same product as a row with 2+ competitors gets `x: "saturated"` ("already advertised in Iraq by N competitors (AdSpyre)"). Count these in the run record as `adspyre_saturated`.
+`ArtifactData get` collection `meta`, doc `iraq_ads`, if it exists, and write its `json` field to `data/iraq_ads.json`. It lists products competitors already advertise in Iraq (compact rows: `[product, competitors, last_seen, source]`, see `fields`). When judging, an item that is the same product as a row with 2+ competitors gets `x: "saturated"` ("already advertised in Iraq by N competitors (AdSpyre)"). Count these in the run record as `adspyre_saturated`.
 
 ## 2c. TikTok Shop (EchoTik connector)
 Ahmed connected EchoTik on 10 Dec (claude.ai connector "EchoTik MCP", tools `call_api`, `get_api`, `discover_apis`). TikTok Shop is the best-testing source (3 of 3 tests won), so treat these items as strong.
