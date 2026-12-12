@@ -6,7 +6,7 @@ Reads out/ranked.csv and writes, for each item:
 plus out/seed/manifest.json listing doc ids, photo paths and inbox ids to mark done.
 Also appends the batch's ASINs to data/seen_asins.txt so they never come back.
 
-Usage: python3 seed.py <batch-date YYYY-MM-DD> [max_items]
+Usage: python3 seed.py <batch-date YYYY-MM-DD> [max_items|all]   (default all: Ahmed, 12 Dec, no cap)
 """
 import ast
 import csv
@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 batch = sys.argv[1]
-limit = int(sys.argv[2]) if len(sys.argv) > 2 else 50
+limit = None if len(sys.argv) <= 2 or sys.argv[2].lower() == 'all' else int(sys.argv[2])
 day = dt.date.fromisoformat(batch)
 week = (day + dt.timedelta(days=(5 - day.weekday()) % 7)).isoformat()  # next Saturday (or today if Saturday)
 
