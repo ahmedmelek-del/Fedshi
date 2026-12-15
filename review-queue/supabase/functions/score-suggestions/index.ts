@@ -138,11 +138,12 @@ async function judgeOne(client: Anthropic, model: string, effort: string, r: Row
   } else content.push({ type: "text", text: "(No photo.)" });
   content.push({ type: "text", text });
 
+  // Server-side refusal fallbacks exist for Opus/Sonnet/Fable, not for Haiku 5.5.
+  const fb = model.startsWith("claude-haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" };
   const response: any = await client.beta.messages.create({
     model,
     max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    ...fb,
     system: SYSTEM,
     output_config: { effort, format: { type: "json_schema", schema: SCHEMA } },
     messages: [{ role: "user", content }],
