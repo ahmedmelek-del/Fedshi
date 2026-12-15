@@ -68,6 +68,8 @@ python3 auto_filter.py photos         # contact sheets data/judge/photos/sheet_N
 python3 auto_filter.py decide 50 5    # final ranking with photo scores (look 1-5 = -10..+10 points): data/passes.json, data/shadow_rejects.json
 python3 auto_filter.py log <batch-date>   # every decision -> Supabase sourcing_candidates
 ```
+**Automatic pass is paused** (`AUTO_PASS = False` in `auto_filter.py`, Ahmed, 15 Dec). `decide` still ranks and writes the batch to `data/passes.json`, but those items get `auto_decision: "hold"` instead of `pass`. In `shortlist.json` give them `"auto": ""` (no "Auto filter: pass" chip on the page); shadow rejects keep `"auto": "reject"`. Say "automatic pass paused" in the run record's `problems`.
+
 Then write `shortlist.json` from the inbox items, `data/passes.json` and `data/shadow_rejects.json`, one entry per item:
 `{"id": <asin>, "idx": <index in candidates.json>, "name", "season" (event id, only for seasonal items), "query" (AliExpress search words), "dims" [L,W,H cm packed], "kg", "battery", "wow", "mass", "open", "video" (from the judge), "note", "auto": "pass" | "reject", "auto_reason": <the reason from auto_decisions>}`.
 The 5 shadow rejects go on the page so Ahmed's decisions measure both kinds of mistakes: good items the filter rejected, and weak items it passed.

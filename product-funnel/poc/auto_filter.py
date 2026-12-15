@@ -43,6 +43,8 @@ PASS_MIN = 3             # a score below this costs ranking points and becomes t
 WEAK_PENALTY = 8         # ranking points lost per judge score below PASS_MIN
 MIN_BATCH = 30           # the batch is always filled to at least this many (ranking, not a pass bar)
 PHOTO_POOL = 100         # this many top-ranked items get the photo check
+AUTO_PASS = False        # PAUSED (Ahmed, 15 Dec): the batch is still ranked and shown, but nothing is marked as an
+                         # automatic pass; it's held for Ahmed. Set True to let the filter pass items again.
 JUDGE_REASON = [('open', 'saturated', 'already common in Iraq'),
                 ('wow', 'no_wow', 'no wow or problem solved'),
                 ('mass', 'niche', 'too niche for mass market'),
@@ -253,8 +255,12 @@ def decide(n=50, sample=5):
     for r in out:
         if r['auto_decision'] == 'candidate':
             if r['asin'] in taken:
-                r['auto_decision'] = 'pass'
                 r['reason'] = ('Meets every score. ' if not r['weak'] else f"In today's top {n}; weak on {', '.join(r['weak'])}. ") + r['reason']
+                if AUTO_PASS:
+                    r['auto_decision'] = 'pass'
+                else:  # paused: shown to Ahmed, but not recorded as the filter's pass
+                    r.update(auto_decision='hold', reason_code='auto_pass_paused',
+                             reason='Automatic pass paused; Ahmed decides. ' + r['reason'])
             else:
                 r['auto_decision'] = 'reject'
                 r['reason'] = f"Ranked below today's top {n}. " + r['reason']
@@ -270,6 +276,8 @@ def decide(n=50, sample=5):
         print(f"lane {lane['name']}: {sum(1 for r in out if r.get('lane') == lane['id'])} judged, "
               f"{sum(1 for r in passes if r.get('lane') == lane['id'])} in the batch")
     strong = sum(1 for r in passes if not r['weak'])
+    if not AUTO_PASS:
+        print('AUTO PASS PAUSED: the batch is held for Ahmed (auto_decision "hold"), nothing is passed automatically.')
     print(f"ranked {len(out)} judged items: batch of {len(passes)} ({strong} meet every score), {len(rejects)} rejected, "
           f"{missing} not judged. {'Photo answers used for ' + str(len(photo)) + ' items. ' if photo else ''}"
           f"-> data/passes.json, data/photo_pool.json (top {min(PHOTO_POOL, len(eligible))} for the photo check)")
