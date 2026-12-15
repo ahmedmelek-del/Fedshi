@@ -1,0 +1,16 @@
+product_fid,product_name,stock,created,sku,type,fed_item
+AFRBH,غطاء طبق الميكروويف,162,2026-07-02,MIC/e3df2b7f-8cc7-4f34-acd2-006fbb38b823/NA/CVM/Orange/NA,marketplace (UUID SKU),FED-00473
+AFO4R,كريم علاج تشقق الكعبين مع جوارب سيليكون,111,2025-11-13,UR11/NA/WHI/SML/NA/YSR,old SKU format,
+AFRL3,جهاز مساج الكاحل والقدم 3×1 حراري مع تحفيز كهربائي / 2,100,2026-11-05,621410690/3IN/NA/3FMG-N-GF-ZAM-IRQ/MZBL/Charcoal,other SKU format,
+AFR6K,تختة ثرم الطعام الخشبية ب 4 خانات بالة A,81,2026-08-16,CHPB/NA/BRO/SML/NA/BYS-1/TERA/جوزي,bale,
+AFR3W,بدلة مطرية متكاملة قطعتين,55,2026-10-13,TWO/FED-08120-PR959/NA/ASL/Yellow/NA,Fedshi sourced (FED+PR),FED-08120
+AFRL8,لوح رسم بإضاءة LED / 2,50,2026-11-05,621410689/LED/NA/LDWD-N-TY-ZAM-IRQ/MZBL-أبيض,other SKU format,
+AFRZN,فانيلة مشد الجسم الرجالي,48,2026-06-18,SWE/FED-03071-PR419/NA/ALM/Black/NA,Fedshi sourced (FED+PR),FED-03071
+AFRLS,مكبر شاشة الهاتف مع مكبر صوت بالة B,44,2026-11-05,PHO/FED-07885-PR949/NA/ALQ/Black/NA-1/TERB/اسود,bale,FED-07885
+AFUFC,جهاز علاج ضغط فقرات الرقبة الطبي بالهواء,39,2026-12-03,XXX/FED-12634-PR1222/NA/BQJ/Charcoal/NA,Fedshi sourced (FED+PR),FED-12634
+AFRJ9,برنص ومنشفة حمام نسائية قابلة للارتداء,35,2026-08-13,BAT/FED-05266/NA/FAJ/Blue/NA,Fedshi sourced (FED),FED-05266
+AFUF0,ماكينة تحضير القهوة التركية,32,2026-12-02,XXX/2edb0b76-1988-412c-9a5d-337d19b5e64a/NA/BFH/NA/NA,marketplace (UUID SKU),
+AFR4K,مشبك وحمالات تثبيت قميص,30,2026-09-26,SHI/FED-06185-PR885/NA/SEL/Black2/NA,Fedshi sourced (FED+PR),FED-06185
+AFRC5,حزام شد ونحت الخصر,18,2026-10-20,WAI/fda3ff11-8cfe-4a89-897d-d95a93d1cab3/NA/HDA/Purple/NA,marketplace (UUID SKU),
+AFRSU,إضاءة داخلية للسيارة بالألوان بالة B,18,2026-09-18,CRSS/NA/NA/SML/NA/JWD-1/TERB/متعدد,bale,
+AFR4R,كابسة صاج ماركة ليبرونيك بالة C,17,2026-09-25,GRL1N/LC-5016/NA/NA/LBR/LBR-1/TERC/ستيل,bale,
