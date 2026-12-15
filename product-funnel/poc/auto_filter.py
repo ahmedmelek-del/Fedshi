@@ -4,7 +4,7 @@ Stages, in order:
   1. rules    prefilter.py (hard rules)                       -> data/rule_rejects.json
   2. catalog  already sold by Fedshi, or its product type keeps failing ghost tests
   3. judge    Claude scores every remaining item (data/judged.json, written in the daily run)
-  4. decide   thresholds on the judge scores -> pass / reject with a reason code
+  4. decide   quality floor (open, weak scores, photo), then rank the rest -> pass / reject with a reason code
 
 Commands (run from product-funnel/poc):
   python3 auto_filter.py catalog              # download the Fedshi catalog snapshot -> data/catalog.json
@@ -41,8 +41,15 @@ FAILED_TYPE_TESTS = 3    # a type with at least this many tests and no pass is r
 SATURATED_SELLERS = 8    # same product already sold by this many Iraqi sellers/pages -> rejected as saturated
 PASS_MIN = 3             # a score below this costs ranking points and becomes the reason if the item misses the cut
 WEAK_PENALTY = 8         # ranking points lost per judge score below PASS_MIN
-MIN_BATCH = 30           # the batch is always filled to at least this many (ranking, not a pass bar)
+MIN_BATCH = 0            # no forced fill: a thin day gives a smaller batch (run marked partial), not weak items
+# Quality floor under the ranking (Ahmed, 15 Dec: weak items were getting through). Items below it are rejected
+# outright; only what clears it is ranked.
+OPEN_MIN = 3             # open 1-2 = already common in Iraq, his top skip reason -> reject 'saturated'
+MAX_WEAK = 1             # two or more of wow/mass/open/video below PASS_MIN -> reject 'weak'
+LOOK_MIN = 3             # photo look 1-2 = looks cheap -> reject 'low_value'
 PHOTO_POOL = 100         # this many top-ranked items get the photo check
+AUTO_PASS = False        # PAUSED (Ahmed, 15 Dec): the batch is still ranked and shown, but nothing is marked as an
+                         # automatic pass; it's held for Ahmed. Set True to let the filter pass items again.
 JUDGE_REASON = [('open', 'saturated', 'already common in Iraq'),
                 ('wow', 'no_wow', 'no wow or problem solved'),
                 ('mass', 'niche', 'too niche for mass market'),
@@ -221,9 +228,19 @@ def decide(n=50, sample=5):
         why = (j.get('why') or '') + (f" Photo: {ph['note']}" if ph.get('note') else '')
         row = {**r, 'product_type': j.get('type') or r.get('product_type'), 'scores': scores, 'score': round(score),
                'photo_look': ph.get('look'), 'weak': [k for k, _, _ in low]}
+        look = int(ph['look']) if ph.get('look') else None
         if veto:
             row.update(auto_decision='reject', reason_code=veto,
                        reason=f"{VETO.get(veto, veto.replace('_', ' '))}. {why}")
+        elif scores['open'] < OPEN_MIN:
+            row.update(auto_decision='reject', reason_code='saturated',
+                       reason=f"Below the floor: already common in Iraq (open {scores['open']}/5). {why}")
+        elif len(low) > MAX_WEAK:
+            row.update(auto_decision='reject', reason_code='weak',
+                       reason=f"Below the floor: weak on {', '.join(k for k, _, _ in low)}. {why}")
+        elif look is not None and look < LOOK_MIN:
+            row.update(auto_decision='reject', reason_code='low_value',
+                       reason=f"Below the floor: looks cheap in the photo (look {look}/5). {why}")
         else:
             k, code, text = min(low, key=lambda x: scores[x[0]]) if low else (None, 'below_cut', '')
             row.update(auto_decision='candidate', reason_code=code,
@@ -242,6 +259,12 @@ def decide(n=50, sample=5):
             best.setdefault(t, []).append(r['title'][:40])
             eligible.append(r)
     n = max(int(n), MIN_BATCH)
+    if photo:  # final ranking: every pick needs a photo answer; unchecked items can't make the batch
+        for r in eligible:
+            if not r.get('photo_look'):
+                r.update(auto_decision='reject', reason_code='no_photo_check',
+                         reason='No photo check, so it cannot make the batch. ' + r['reason'])
+        eligible = [r for r in eligible if r.get('photo_look')]
     # Each running lane reserves its quota; the rest is filled by rank.
     passes, taken = [], set()
     for lane in lanes.running():
@@ -253,8 +276,12 @@ def decide(n=50, sample=5):
     for r in out:
         if r['auto_decision'] == 'candidate':
             if r['asin'] in taken:
-                r['auto_decision'] = 'pass'
                 r['reason'] = ('Meets every score. ' if not r['weak'] else f"In today's top {n}; weak on {', '.join(r['weak'])}. ") + r['reason']
+                if AUTO_PASS:
+                    r['auto_decision'] = 'pass'
+                else:  # paused: shown to Ahmed, but not recorded as the filter's pass
+                    r.update(auto_decision='hold', reason_code='auto_pass_paused',
+                             reason='Automatic pass paused; Ahmed decides. ' + r['reason'])
             else:
                 r['auto_decision'] = 'reject'
                 r['reason'] = f"Ranked below today's top {n}. " + r['reason']
@@ -270,6 +297,13 @@ def decide(n=50, sample=5):
         print(f"lane {lane['name']}: {sum(1 for r in out if r.get('lane') == lane['id'])} judged, "
               f"{sum(1 for r in passes if r.get('lane') == lane['id'])} in the batch")
     strong = sum(1 for r in passes if not r['weak'])
+    floor = {c: sum(1 for r in out if r['reason_code'] == c) for c in ('saturated', 'weak', 'low_value', 'no_photo_check')}
+    print('below the floor: ' + ', '.join(f'{c} {k}' for c, k in floor.items()))
+    if len(passes) < int(n):
+        print(f'only {len(passes)} items clear the floor (target {n}): publish them and mark the run partial; '
+              'do not add weak items to fill the count.')
+    if not AUTO_PASS:
+        print('AUTO PASS PAUSED: the batch is held for Ahmed (auto_decision "hold"), nothing is passed automatically.')
     print(f"ranked {len(out)} judged items: batch of {len(passes)} ({strong} meet every score), {len(rejects)} rejected, "
           f"{missing} not judged. {'Photo answers used for ' + str(len(photo)) + ' items. ' if photo else ''}"
           f"-> data/passes.json, data/photo_pool.json (top {min(PHOTO_POOL, len(eligible))} for the photo check)")
