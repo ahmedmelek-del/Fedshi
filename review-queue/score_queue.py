@@ -24,14 +24,14 @@ import urllib.request
 
 SUPABASE = 'https://rndbaaladvmgpbsecxba.supabase.co/rest/v1/rpc/'
 PUBLISHABLE_KEY = 'sb_publishable_LIxScKDbumZJE62PSvVC9A_LMl6Txut'  # public key, safe to keep in the repo
-MODEL_VERSION = 'v1.2-2026-11-29'
+MODEL_VERSION = 'v1.3-2026-12-15'
 
 # v1 weights, calibrated on a blind backtest of 240 suggestions (Sep-Nov 2026): judge AUC 0.66 vs everything.
 JUDGE_WEIGHTS = {'novelty': 0.50, 'wow': 0.25, 'video': 0.25}   # 1-5 scores from the judge
 JUDGE_SHARE, DATA_SHARE = 0.75, 0.25
-# Inside the data part: product type 80%, buyer 20% (= 5% of the score). Ahmed: buyers raise almost everything,
-# so their track record gets little weight; backtest AUC 0.662 -> 0.660 when lowered from 12.5% to 5%.
-PTYPE_WEIGHT, BUYER_WEIGHT = 0.8, 0.2
+# Inside the data part: product type only. v1.3 (15 Dec 2026): the score is now also used to evaluate buyers and
+# set their incentives, so the buyer's own track record is left out (it would score the buyer on themselves).
+PTYPE_WEIGHT, BUYER_WEIGHT = 1.0, 0.0
 PASSED_BEFORE_BONUS = 10
 APP_SELLER_BONUS = 8          # same FED item already sold 20+ orders in its first 30 days on Fedshi
 APP_SELLER_MIN_O30 = 20       # backtest (80 retests): 44-53% win vs 30% without; product-type sales showed no signal
@@ -152,8 +152,6 @@ def score_one(r, j):
         reasons.append('Hard to show in a video ad')
     if r['ptype_tests'] >= 5:
         reasons.append(f"Product type wins {round(100 * r['ptype_win_rate'])}% of ghost tests ({r['ptype_tests']} tests)")
-    if r['buyer_tests'] >= 10 and abs(r['buyer_win_rate'] - BASE_WIN) >= 0.05:
-        reasons.append(f"Buyer's suggestions win {round(100 * r['buyer_win_rate'])}% of tests")
     if r['item_passed']:
         reasons.append(f"Same item passed {r['item_passed']} ghost test(s) before")
     if app_seller:
