@@ -198,10 +198,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
         <label class="fld" for="qLink"><span>Link where you saw it (optional)</span>
           <input type="url" id="qLink" inputmode="url" placeholder="https://www.instagram.com/reel/…" autocomplete="off"></label>
         <details class="more">
-          <summary>Price, quality, shipping (defaults: 11,700–25,000 IQD landed, medium, air)</summary>
+          <summary>Price, quality, shipping (optional; no price is sent unless you type one)</summary>
           <div class="row2">
-            <label class="fld" for="qMin"><span>Lowest landed (IQD)</span><input type="number" id="qMin" min="0" value="11700"></label>
-            <label class="fld" for="qMax"><span>Highest landed (IQD)</span><input type="number" id="qMax" min="0" value="25000"></label>
+            <label class="fld" for="qMin"><span>Lowest landed (IQD)</span><input type="number" id="qMin" min="0" placeholder="optional"></label>
+            <label class="fld" for="qMax"><span>Highest landed (IQD)</span><input type="number" id="qMax" min="0" placeholder="optional"></label>
           </div>
           <div class="row2">
             <label class="fld" for="qQuality"><span>Expected quality</span><select id="qQuality"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option><option value="none">No preference</option></select></label>
