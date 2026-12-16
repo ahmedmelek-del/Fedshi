@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 49800,
+    "min": 36800,
+    "name": "Instant electric shower water heater",
+    "quality": "medium",
+    "request_id": "6358d782-6dab-4ab8-b458-2f6383b83b21",
+    "ship": "air",
+    "ticket_id": "REQ-01003"
+  },
+  "status": "approved"
+}

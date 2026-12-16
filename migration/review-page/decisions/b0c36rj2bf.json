@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-02T06:14:11.564Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-02T06:14:11.564Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Red-light heated eye lift wand",
+    "quality": "medium",
+    "request_id": "1663f5f0-9d42-44d0-b5c9-bbf10525992d",
+    "ship": "air",
+    "ticket_id": "REQ-00824"
+  },
+  "status": "approved"
+}

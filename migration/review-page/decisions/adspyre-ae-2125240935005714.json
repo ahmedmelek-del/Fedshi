@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 18000,
+    "min": 13300,
+    "name": "Vacuum storage compression bags",
+    "quality": "medium",
+    "request_id": "684e091f-b955-49a7-8ef6-92bd8a8c84eb",
+    "ship": "air",
+    "ticket_id": "REQ-00918"
+  },
+  "status": "approved"
+}

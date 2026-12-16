@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:50:11.477Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 28700,
+    "min": 21200,
+    "name": "Kitchen dispenser set",
+    "quality": "medium",
+    "request_id": "23374f69-4928-46bc-82ef-fdbd4512ef74",
+    "ship": "air",
+    "ticket_id": "REQ-01009"
+  },
+  "status": "rejected"
+}

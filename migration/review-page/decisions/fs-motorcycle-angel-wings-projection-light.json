@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 15300,
+    "min": 11300,
+    "name": "Motorcycle angel-wings projection lights",
+    "quality": "medium",
+    "request_id": "39dd4bcd-76a0-4a73-bece-4a178b04a52b",
+    "ship": "air",
+    "ticket_id": "REQ-00932"
+  },
+  "status": "approved"
+}

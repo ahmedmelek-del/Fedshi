@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 39900,
+    "min": 29500,
+    "name": "Wire-free peephole video door viewer with screen",
+    "quality": "medium",
+    "request_id": "15b50056-ce97-41be-84ee-6cf99ea231e6",
+    "ship": "air",
+    "ticket_id": "REQ-00928"
+  },
+  "status": "approved"
+}

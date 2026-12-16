@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 42200,
+    "min": 31200,
+    "name": "Electric heated lunch box",
+    "quality": "medium",
+    "request_id": "589f937f-dd45-42fa-98c7-e212ca2f0033",
+    "ship": "air",
+    "ticket_id": "REQ-00920"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-25T04:26:42.903Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-25T04:26:42.903Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Kick-speed football with digital display",
+    "quality": "medium",
+    "request_id": "a0bf658d-d947-4d98-b1b7-1a5d1e2d58d3",
+    "ship": "air",
+    "ticket_id": "REQ-00774"
+  },
+  "status": "approved"
+}

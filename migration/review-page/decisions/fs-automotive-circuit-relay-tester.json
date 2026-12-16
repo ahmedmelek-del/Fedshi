@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 19200,
+    "min": 14200,
+    "name": "Automotive circuit and relay tester (DW833-style)",
+    "quality": "medium",
+    "request_id": "4d68c3bc-3d47-481f-97a1-046aa0d07c90",
+    "ship": "air",
+    "ticket_id": "REQ-01020"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:25:55.153Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:25:55.153Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Bluetooth label maker with keyboard",
+    "quality": "medium",
+    "request_id": "de2c3da8-37d2-4395-9d0a-7d6d5e4142a9",
+    "ship": "air",
+    "ticket_id": "REQ-00787"
+  },
+  "status": "approved"
+}

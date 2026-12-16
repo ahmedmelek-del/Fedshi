@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 3100,
+    "min": 2300,
+    "name": "Talon half-finger support gloves",
+    "quality": "medium",
+    "request_id": "fa1e0cd2-d7ca-4443-929b-d198fa8b1262",
+    "ship": "air",
+    "ticket_id": "REQ-00985"
+  },
+  "status": "approved"
+}

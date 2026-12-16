@@ -1,0 +1,81 @@
+{
+  "added": 6,
+  "adspyre": {
+    "last_pull": null,
+    "sent_to_inbox": 0
+  },
+  "adspyre_saturated": 1,
+  "agreement": {
+    "agree": 351,
+    "total": 566
+  },
+  "batch": "2026-12-12",
+  "by_source": {
+    "amazon_ae_new_releases": 1,
+    "amazon_sa_new_releases": 1,
+    "amazon_us_bestsellers": 1,
+    "amazon_us_new_releases": 2,
+    "fb_ads_us": 1
+  },
+  "coverage": {
+    "catalog_rejected": 166,
+    "crawled": 8524,
+    "judged": 2746,
+    "not_judged": 0,
+    "passed": 1,
+    "rules_rejected": 5483
+  },
+  "echotik": {
+    "calls": 19,
+    "ok_calls": 16,
+    "products": 157
+  },
+  "finished_at": "2026-12-12T06:24:00+03:00",
+  "inbox_done": 0,
+  "learned": "New test win: 3D bubble puff pens (20 orders, ROAS 7.3), so creative items with a visible result are now a proven yes. Ahmed skipped an auto-requested basic fan and requested a white-noise machine the filter rejected; a proven winner is not requested again.",
+  "outcomes": {
+    "failed": 13,
+    "tested": 27,
+    "won": 14
+  },
+  "photos": {
+    "kept_ad_frame": 0,
+    "replaced": 0
+  },
+  "problems": [
+    "Weak day: only 1 of 2,746 judged items passed the quality floor (wow, mass, open all 3+), so the batch is 1 pick plus 5 shadow rejects. No weak items were added to fill it.",
+    "More like this (similar.py) failed: its Amazon UAE/Saudi searches returned no results and the script hung until the crawl time limit, so there were no look-alike items today.",
+    "EchoTik: 16 calls worked (157 products), then HTTP 402 (credits or quota used up) from call 17, so the pull stopped early.",
+    "AdSpyre pull didn't run: meta/adspyre_last is missing. Check the scheduled task on your PC (PC on, Chrome signed in to AdSpyre). No AdSpyre items in the inbox.",
+    "Instagram shop bedpillow.store refused access (HTTP 401): its store blocks automated reads.",
+    "Judging was done by 6 parallel helpers partly with keyword groups for obvious rejects (consumables, cases, cosmetics), so scores on plain Amazon rows are coarse."
+  ],
+  "reasons_missing": 614,
+  "requested": {
+    "already": 0,
+    "no_photo": [],
+    "sent": 1,
+    "tickets": [
+      "REQ-00940"
+    ]
+  },
+  "shops_added": [
+    "belonyo.com: score 4.0, 8 products",
+    "eknest.com: 3.3, 5 products",
+    "bisnftwrem.com: 3.0, 7 products",
+    "noraviax.com: 3.0, 5 products",
+    "rowgins.com: 2.8, 5 products (watch list now 59 stores, none dropped)"
+  ],
+  "started_at": "2026-12-12T05:33:00+03:00",
+  "status": "partial",
+  "tiktok": {
+    "apify": 60,
+    "crawled": 217,
+    "echotik": 157,
+    "judged": 55,
+    "passed": 0
+  },
+  "top": [
+    "Zero-swing offset extension wrench (gear-driven, 1/2 in)"
+  ]
+}

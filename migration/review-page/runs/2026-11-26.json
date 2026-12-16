@@ -1,0 +1,58 @@
+{
+  "added": 9,
+  "agreement": {
+    "agree": 24,
+    "note": "Your decisions on the 2026-11-24 and 2026-11-25 batches",
+    "passed_but_skipped": 15,
+    "rejected_but_approved": 3,
+    "total": 42
+  },
+  "batch": "2026-11-26",
+  "batch_date": "2026-11-26",
+  "by_source": {
+    "amazon_ae_bestsellers": 2,
+    "amazon_ae_new_releases": 1,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_lane": 1,
+    "amazon_sa_new_releases": 1,
+    "amazon_sa_season": 1,
+    "amazon_us_bestsellers": 0,
+    "amazon_us_new_releases": 3,
+    "inbox": 0
+  },
+  "coverage": {
+    "already_shown": 93,
+    "catalog_rejected": 182,
+    "crawled": 8598,
+    "judged": 2887,
+    "not_judged": 0,
+    "passed": 4,
+    "rules_rejected": 5436
+  },
+  "finished_at": "2026-11-26T02:52:00Z",
+  "inbox_done": 0,
+  "lanes": {
+    "beauty_devices": {
+      "in_batch": 1,
+      "judged": 171
+    }
+  },
+  "learned": "New hard rule: skip items with no wow or clear problem solved (5 skips, no counter-example). Your taps show the filter passed 15 items you skipped, so today's judge was much stricter; Christmas decor lights, baby medical items and grooming devices were mostly skipped.",
+  "message": "9 new cards (4 automatic passes + 5 shadow rejects). Every crawled item has a recorded decision.",
+  "problems": [
+    "Only 4 of 2,887 judged items passed the automatic filter, so there are 9 cards (4 passes + 5 shadow rejects) instead of about 50. Weak items were not added to fill the count.",
+    "3 of the 4 passes are toys (web shooter, RC paper plane, gesture RC car). They were kept as trending skill toys with strong demos (the gesture car also passed a Fedshi ghost test), but please check them against your toys rule.",
+    "No Christmas item passed: the Gulf Christmas searches were mostly string lights, trees and ornaments that are already common in Iraq, too bulky, or types already shown.",
+    "All Amazon sources crawled with no failures. 93 items were already reviewed in earlier runs, so they keep their earlier decision.",
+    "No new items in the inbox today."
+  ],
+  "reasons_missing": 112,
+  "started_at": "2026-11-26T02:31:43Z",
+  "status": "partial",
+  "top": [
+    "Automatic electric nail clipper & file with light",
+    "Glow-in-the-dark web shooter (auto-retracting string)",
+    "RC paper airplane kit with gyro (2 planes)",
+    "Gesture-control RC stunt car (hand-sensor watch)"
+  ]
+}

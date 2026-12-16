@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 2300,
+    "min": 1700,
+    "name": "TDS water quality test pen",
+    "quality": "medium",
+    "request_id": "f6da41fe-8552-4f68-8c4d-380b8b52cd64",
+    "ship": "air",
+    "ticket_id": "REQ-00983"
+  },
+  "status": "approved"
+}

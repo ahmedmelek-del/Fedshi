@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:51:23.616Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 25000,
+    "min": 11700,
+    "name": "Diabetic medical socks",
+    "quality": "medium",
+    "request_id": "49117ac6-7f57-4621-836a-15aef0bbe147",
+    "ship": "air",
+    "ticket_id": "REQ-00971"
+  },
+  "status": "rejected"
+}

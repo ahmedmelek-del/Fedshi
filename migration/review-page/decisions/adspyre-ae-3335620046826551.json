@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:44:30.810Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 26100,
+    "min": 19300,
+    "name": "Interactive word-family reading book set for kids",
+    "quality": "medium",
+    "request_id": "c0bb5bb9-776d-4b92-b372-2f6bbdef5776",
+    "ship": "air",
+    "ticket_id": "REQ-00993"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,52 @@
+{
+  "added": 24,
+  "agreement": {
+    "agree": 5,
+    "note": "not measured today: Supabase unreachable",
+    "passed_but_skipped": 0,
+    "rejected_but_approved": 1,
+    "total": 6
+  },
+  "batch": "2026-11-24",
+  "batch_date": "2026-11-24",
+  "by_source": {
+    "amazon_ae_bestsellers": 2,
+    "amazon_ae_new_releases": 5,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_new_releases": 5,
+    "amazon_us_bestsellers": 6,
+    "amazon_us_new_releases": 5,
+    "inbox": 0
+  },
+  "coverage": {
+    "already_shown": 56,
+    "catalog_rejected": 0,
+    "crawled": 6773,
+    "judged": 1339,
+    "not_judged": 0,
+    "passed": 19,
+    "rules_rejected": 5378
+  },
+  "finished_at": "2026-11-24T02:48:00Z",
+  "inbox_done": 0,
+  "learned": "The last batch's highest-scored items (mini chainsaw, car scent projector, filtered shower head, electric shattaf) were all skipped, while simple kitchen problem-solvers, pain relief, mother/baby and car diagnostic tools were requested. Today's judge used that and was much stricter on 'already common in Iraq'.",
+  "message": "Daily funnel batch started 05:32 Baghdad time.",
+  "problems": [
+    "Only 19 items passed the automatic filter out of 1,339 judged, so the batch has 24 cards (19 passes + 5 shadow rejects) instead of about 50. Weak items were not added to fill the count.",
+    "Supabase was blocked this morning; decisions were sent at 05:46 UTC (08:46 Baghdad) after the network fix. The Fedshi catalog check was not run for this batch.",
+    "The Gulf Christmas searches on Amazon UAE and Saudi returned 0 results, so the seasonal picks (6) came from the regular lists.",
+    "3 judge passes were overridden to 'bulky' because their packed volume weight is over 2 kg: drop-down potty seat, collapsible heated foot spa, baby hip-seat carrier.",
+    "Several picks may be hard to price at 35-75k (flagged on the cards: candle warmer lamp, hydroponic garden, ratchet wrench, spin scrubber, fingerprint lock are heavy for air freight; curtain lights and formula maker may cost too much at the factory).",
+    "No new items in the inbox today."
+  ],
+  "reasons_missing": 84,
+  "started_at": "2026-11-24T02:32:00Z",
+  "status": "partial",
+  "top": [
+    "App-controlled RGB Christmas string lights (30 m)",
+    "Keychain mini digital camera (retro, clip-on)",
+    "Magnetic shape-shifting puzzle cube",
+    "3D printing pen starter set",
+    "Candle warmer lamp with timer"
+  ]
+}

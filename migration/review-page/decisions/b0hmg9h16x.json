@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:27:27.006Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:27:27.006Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Automatic curtain opener robot",
+    "quality": "medium",
+    "request_id": "c1542206-0f09-49ad-88de-79225a30f546",
+    "ship": "air",
+    "ticket_id": "REQ-00796"
+  },
+  "status": "approved"
+}

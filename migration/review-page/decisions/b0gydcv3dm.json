@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-25T04:27:10.359Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-25T04:27:10.359Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Wireless Bluetooth meat thermometer",
+    "quality": "medium",
+    "request_id": "f1aabdd3-8cb7-40b0-9e6d-1c7f48d2a191",
+    "ship": "air",
+    "ticket_id": "REQ-00777"
+  },
+  "status": "approved"
+}

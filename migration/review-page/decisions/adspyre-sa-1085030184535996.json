@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:47:25.702Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 36800,
+    "min": 27200,
+    "name": "Ankle massager with heat",
+    "quality": "medium",
+    "request_id": "8f597599-2c85-4619-a6f9-cd093eae01fb",
+    "ship": "air",
+    "ticket_id": "REQ-01005"
+  },
+  "status": "rejected"
+}

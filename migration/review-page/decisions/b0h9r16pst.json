@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:26:38.499Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:26:38.499Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Rotating-head electric fly swatter with telescopic pole",
+    "quality": "medium",
+    "request_id": "7099ca8a-a624-40a3-a8bb-81ead7f3c7f0",
+    "ship": "air",
+    "ticket_id": "REQ-00789"
+  },
+  "status": "approved"
+}

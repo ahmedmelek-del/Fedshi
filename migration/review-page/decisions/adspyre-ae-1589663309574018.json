@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:44:25.281Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 51700,
+    "min": 38200,
+    "name": "Battery-heated wearable blanket (Wrapsy)",
+    "quality": "medium",
+    "request_id": "b7c155ef-29ec-4d3b-9c6c-6b0e28946d83",
+    "ship": "air",
+    "ticket_id": "REQ-00967"
+  },
+  "status": "rejected"
+}

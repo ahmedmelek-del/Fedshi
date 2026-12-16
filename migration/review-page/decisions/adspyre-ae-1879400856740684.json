@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:47:22.784Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 21800,
+    "min": 16200,
+    "name": "North Time Pro smartwatch",
+    "quality": "medium",
+    "request_id": "8b22d269-1f8e-4cfa-ba59-325a3af9a49d",
+    "ship": "air",
+    "ticket_id": "REQ-00979"
+  },
+  "status": "rejected"
+}

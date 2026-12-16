@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 12300,
+    "min": 9100,
+    "name": "Pull-out disposable cleaning cloths in a box",
+    "quality": "medium",
+    "request_id": "191b9053-ab52-4652-a19d-6ac26995f8a7",
+    "ship": "air",
+    "ticket_id": "REQ-01047"
+  },
+  "status": "approved"
+}

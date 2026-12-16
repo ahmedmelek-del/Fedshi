@@ -1,0 +1,55 @@
+{
+  "added": 33,
+  "agreement": {
+    "agree": 48,
+    "note": "counted from the review page (auto decision vs Ahmed's decision on all earlier cards); Supabase stats could not be refreshed",
+    "total": 100
+  },
+  "batch": "2026-11-28",
+  "batch_date": "2026-11-28",
+  "by_source": {
+    "amazon_ae_lane": 3,
+    "amazon_ae_new_releases": 4,
+    "amazon_sa_lane": 6,
+    "amazon_sa_new_releases": 5,
+    "amazon_us_bestsellers": 6,
+    "amazon_us_new_releases": 6,
+    "inbox": 0,
+    "tiktok_my_top": 1,
+    "tiktok_us_top": 2
+  },
+  "coverage": {
+    "already_shown": 105,
+    "catalog_rejected": 0,
+    "crawled": 8529,
+    "judged": 2986,
+    "not_judged": 0,
+    "passed": 28,
+    "rules_rejected": 5438
+  },
+  "finished_at": "2026-11-28T03:05:00Z",
+  "inbox_done": 0,
+  "lane": {
+    "beauty_devices_in_batch": 10,
+    "beauty_devices_judged": 91
+  },
+  "learned": "On 11-27 you requested 22 of 55 (40%): small new-tech gadgets (AI recorder, translator, curtain robot, xenon flash, projector) nearly always win, while plain lights/lanterns and most hair-styling and callus tools get skipped. In the beauty lane only the lash curlers, hot-air brush and nail drill were requested.",
+  "message": "33 cards: 28 picks + 5 shadow checks. Partial: weak crawl and no Supabase today.",
+  "problems": [
+    "Supabase steps did not run: this automated session was not allowed to pass the funnel key to auto_filter.py. So there was no Fedshi catalog or Iraq-market check today, today's 8,424 automatic decisions were not saved to sourcing_candidates (only a local copy that is gone when the session ends), and your decisions were not sent for the agreement stats.",
+    "Weak crawl: only 28 items were good enough to pass (3 meet every score). I didn't fill the batch to 50 with items already sold everywhere in Iraq. The 10 beauty-lane slots are mostly common devices.",
+    "Amazon Saudi Christmas search returned 0 items. The UAE one worked (192).",
+    "Dropped 2 passes as over 2 kg volume (metal detector, button badge maker).",
+    "FastMoss has 40 credits left (595 TikTok products used about 60 calls)."
+  ],
+  "reasons_missing": 176,
+  "started_at": "2026-11-28T02:31:43Z",
+  "status": "partial",
+  "top": [
+    "Digital laser tape measure with LCD",
+    "8K 360° action camera",
+    "Damaged screw extractor set",
+    "Cordless mini electric screwdriver kit",
+    "Sunrise alarm clock with sleep sounds"
+  ]
+}

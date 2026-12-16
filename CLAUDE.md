@@ -16,7 +16,7 @@ Ahmed then requests the ones he likes from China sourcing.
 
 ## Where things are
 - **Pipeline:** `product-funnel/poc/`. Read `DAILY_RUN.md` first: it is the full daily procedure.
-  1. `crawl_all.sh` (Amazon US/UAE/Saudi, Gulf season and lane searches, FreeSpyAds, Instagram shops; FastMoss is paused)
+  1. `crawl_all.sh` (Amazon US/UAE/Saudi, Gulf season searches, FreeSpyAds, Instagram shops, TikTok Shop via EchoTik and Apify)
   2. `merge_sources.py`
   3. `prefilter.py` (hard rules)
   4. `auto_filter.py` (catalog check, judge sheets, decisions, photo sheets)
@@ -41,6 +41,13 @@ Ahmed then requests the ones he likes from China sourcing.
   - Approved items are sent from the review page as International Requests (`item_requests`).
   - `sourcing_candidates` holds every crawled item with its filter decision.
 
+## Account move (16 Dec 2026): in progress
+Ahmed moved this work to a new Claude account (a different organization). Until the move is finished:
+- The review page link above, its database and the scheduled task `trig_01LuKSvjx2b6JbhZ647BAbhS` belong to the **old** account. This account can't open them (403) and the task doesn't exist here.
+- Steps for the old account: `docs/account-move-2026-12-16.md`. The old page's data arrives in the repo under `migration/` (export only: never the funnel key).
+- This account's cloud environment is **Fedshi** (`env_015VRh4GvJr2DzgLoRYj8cKk`, a fixed host list, not open web). It has no Apify or EchoTik keys yet: Ahmed declined the key form on 16 Dec, so don't ask again; he adds them in the environment settings.
+- Still to do here: publish the review page from `product-funnel/poc/review-page/index.html`, load the exported data, get a new Supabase funnel key, change the page link in CLAUDE.md, DAILY_RUN.md, ADSPYRE.md and the poc README, recreate the 5:31 daily task, and point the PC AdSpyre pull at the new page.
+
 ## Hard rules (security and data)
 - **Secrets:**
   - Never ask for secrets in chat, and never print or commit keys or tokens.
@@ -60,7 +67,7 @@ Ahmed then requests the ones he likes from China sourcing.
 ## Changes on 12 Dec (Ahmed's choices)
 - The product funnel does all international sourcing work; the supply engine (China partner plan) stays a plan.
 - No cap: every floor pass goes on the page and is auto-requested, every day after the 5:31 run.
-- No paid TikTok data: FastMoss stays paused; TikTok Shop comes from EchoTik's API and Apify.
+- No paid TikTok data: FastMoss is dropped (code removed 16 Dec); TikTok Shop comes from EchoTik's API and Apify.
 - Clear photo or no request: a pass whose card shows only an ad frame is held on the review page, not requested.
 - Duplicates are compared by product, not by type: a new item in a known type passes when it does something new.
 
@@ -73,7 +80,7 @@ Ahmed then requests the ones he likes from China sourcing.
   - Iraq saturation check (`scrapers/iraq_market.py` + `miswag_search.js`): Miswag search per pool item; 4+ sellers = rejected. Miswag and OpenSooq were added to the network allowlist; OpenSooq blocks automated reads, so only Miswag is used.
   - Retries for empty Amazon lists, failed watched-store pages and empty AliExpress searches.
 - **Open:**
-  - TikTok Shop (FastMoss) needs a paid plan (Ahmed's call). TikTok Creative Center's private API is off limits.
+  - TikTok Creative Center's private API is off limits.
   - AliExpress rate-limits this connection after heavy use, so some cards miss prices and photos.
   - Instagram shops need each store's host on the allowlist; finding new accounts needs Apify in an interactive session.
 - **Older backlog:**

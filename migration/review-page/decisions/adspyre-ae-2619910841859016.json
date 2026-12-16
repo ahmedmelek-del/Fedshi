@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:49:53.535Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 8000,
+    "min": 6000,
+    "name": "Leather sewing needle set",
+    "quality": "medium",
+    "request_id": "58ed38e3-6f98-4b45-b71a-88f2b2faccd3",
+    "ship": "air",
+    "ticket_id": "REQ-00987"
+  },
+  "status": "rejected"
+}

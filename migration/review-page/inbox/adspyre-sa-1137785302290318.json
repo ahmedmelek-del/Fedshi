@@ -1,0 +1,33 @@
+{
+  "adspyre": {
+    "ad_id": "1137785302290318",
+    "ads": null,
+    "category": "الإلكترونيات",
+    "competitors": null,
+    "country": "SA",
+    "date": "2026-12-03",
+    "days": null,
+    "group": 1,
+    "iraq_meta": {
+      "ads": 0,
+      "checked": "2026-12-12",
+      "pages": 3
+    },
+    "label": "Rising star",
+    "product": "كاميرا سيارة 70mai M210 Set",
+    "product_en": "70mai M210 car dash cam",
+    "source": "library",
+    "status": "active",
+    "sub_category": "كاميرات سيارات",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1137785302290318.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-sa-1515388177317443",
+  "note": "AdSpyre Saudi: كاميرا سيارة 70mai M210 Set · الإلكترونيات · ad store: 1 videos in group, seen 2026-12-03, Rising star · Meta Ad Library Iraq: 3 pages",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-sa-1515388177317443, 'Triple-lens car dash cam with screen'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=1137785302290318"
+}

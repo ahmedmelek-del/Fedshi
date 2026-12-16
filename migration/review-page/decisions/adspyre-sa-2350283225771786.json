@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 28000,
+    "min": 20700,
+    "name": "Lin Fiansik electric hair remover (epilator)",
+    "quality": "medium",
+    "request_id": "b6104d91-8055-41d3-ac38-1cd4fa20f944",
+    "ship": "air",
+    "ticket_id": "REQ-01016"
+  },
+  "status": "approved"
+}

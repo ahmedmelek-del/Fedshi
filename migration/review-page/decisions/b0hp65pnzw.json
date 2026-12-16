@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-30T10:21:46.464Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-30T10:21:46.464Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Solo tennis trainer rebounder",
+    "quality": "medium",
+    "request_id": "bec51fa7-e369-450a-b397-d2284fe9c742",
+    "ship": "air",
+    "ticket_id": "REQ-00807"
+  },
+  "status": "approved"
+}

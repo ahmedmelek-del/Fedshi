@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-16T03:02:11.951418+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-16T03:02:11.951418+00:00",
+    "max": 25000,
+    "min": 11700,
+    "name": "Mini double-headed ratchet wrench with bit holder",
+    "quality": "medium",
+    "request_id": "0b4818b5-54d1-4685-ab11-e8441c36058c",
+    "ship": "air",
+    "ticket_id": "REQ-01095"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International Sourcing Week Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one column; scenario switch + knobs on top, result tiles, then funnel, flow, rules, daily plan */
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --ink: #14202B;
+  --muted: #5B6B78;
+  --line: #DCE2E8;
+  --accent: #0B6E99;
+  --accent-soft: #E3F1F8;
+  --good: #1F7A4D;
+  --good-soft: #E4F3EA;
+  --warn: #A3570B;
+  --warn-soft: #FBEEDC;
+  --bar: #B9C4CD;
+  --display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F161C; --surface: #17212A; --ink: #E6EDF2; --muted: #93A3B0; --line: #2A3743;
+    --accent: #4FB3E0; --accent-soft: #15303F; --good: #5CC98E; --good-soft: #163327;
+    --warn: #E8A55A; --warn-soft: #3A2A16; --bar: #3D4C59; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F161C; --surface: #17212A; --ink: #E6EDF2; --muted: #93A3B0; --line: #2A3743;
+  --accent: #4FB3E0; --accent-soft: #15303F; --good: #5CC98E; --good-soft: #163327;
+  --warn: #E8A55A; --warn-soft: #3A2A16; --bar: #3D4C59; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+main { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; display: grid; gap: 20px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; line-height: 1.2; }
+h2 { font-size: 17px; margin-bottom: 12px; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab { font: 600 14px var(--body); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.knobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 16px; }
+.knob label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.stepper { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.stepper button { width: 36px; height: 36px; border: 0; background: transparent; color: var(--ink); font-size: 18px; cursor: pointer; }
+.stepper button:hover { background: var(--accent-soft); }
+.stepper output { flex: 1; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tile .label { font-size: 13px; color: var(--muted); }
+.tile .big { font: 700 34px/1.1 var(--display); font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
+.tile.hero { border-color: var(--accent); }
+.tile.hero .big { color: var(--accent); }
+.pill { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.small { font-size: 13px; color: var(--muted); }
+.funnel { display: grid; gap: 10px; }
+.frow { display: grid; grid-template-columns: 170px 1fr 70px; align-items: center; gap: 12px; }
+.ftrack { height: 26px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+.fbar { height: 100%; background: var(--bar); border-radius: 6px; transition: width .35s ease; }
+.fbar.final { background: var(--accent); }
+.fval { font-weight: 600; font-variant-numeric: tabular-nums; }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.step { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--bg); }
+.step .n { font: 700 12px var(--display); color: var(--accent); }
+.step b { display: block; margin: 2px 0 4px; }
+.step span { font-size: 13px; color: var(--muted); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.rule { border-left: 3px solid var(--line); padding: 4px 12px; border-radius: 0; }
+.rule.pass { border-color: var(--good); }
+.rule.stop { border-color: var(--warn); }
+.rule b { display: block; }
+.days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.day { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+.day .d { font-size: 12.5px; color: var(--muted); }
+.day .v { font: 700 22px var(--display); font-variant-numeric: tabular-nums; }
+.day .t { font-size: 12px; color: var(--muted); }
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.note b { color: var(--warn); }
+@media (max-width: 720px) {
+  .flow { grid-template-columns: 1fr; }
+  .days { grid-template-columns: repeat(3, 1fr); }
+  .frow { grid-template-columns: 120px 1fr 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .fbar { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>International sourcing: next week's plan</h1>
+    <p class="sub">Sat Nov 14 – Thu Nov 19 · from trend requests to purchase requests · minimum target: 10 purchase requests</p>
+  </header>
+
+  <section class="card" aria-labelledby="sc-h">
+    <h2 id="sc-h">Pick a scenario, or adjust the numbers</h2>
+    <div class="tabs" role="group" aria-label="Scenario">
+      <button class="tab" id="tab-ach" data-s="ach" aria-pressed="true">Achievable</button>
+      <button class="tab" id="tab-min" data-s="min" aria-pressed="false">Minimum goal</button>
+      <button class="tab" id="tab-full" data-s="full" aria-pressed="false">Full plan</button>
+    </div>
+    <div class="knobs">
+      <div class="knob"><label for="k-req">Requests raised</label><div class="stepper"><button data-k="req" data-d="-5" aria-label="Fewer requests">−</button><output id="k-req">30</output><button data-k="req" data-d="5" aria-label="More requests">+</button></div></div>
+      <div class="knob"><label for="k-tst">Testers</label><div class="stepper"><button data-k="tst" data-d="-1" aria-label="Fewer testers">−</button><output id="k-tst">3</output><button data-k="tst" data-d="1" aria-label="More testers">+</button></div></div>
+      <div class="knob"><label for="k-acc">Ad accounts per tester</label><div class="stepper"><button data-k="acc" data-d="-1" aria-label="Fewer ad accounts">−</button><output id="k-acc">1</output><button data-k="acc" data-d="1" aria-label="More ad accounts">+</button></div></div>
+      <div class="knob"><label for="k-sr">Success rate</label><div class="stepper"><button data-k="sr" data-d="-5" aria-label="Lower success rate">−</button><output id="k-sr">25%</output><button data-k="sr" data-d="5" aria-label="Higher success rate">+</button></div></div>
+    </div>
+  </section>
+
+  <section class="tiles" aria-label="Results">
+    <div class="card tile hero"><div class="label">Purchase requests</div><div class="big" id="r-pr">7–8</div><span class="pill warn" id="r-status">3 short of 10</span></div>
+    <div class="card tile"><div class="label">Items tested</div><div class="big" id="r-tested">30</div><div class="small" id="r-cap">Capacity 30 tests (6 a day × 5 days)</div></div>
+    <div class="card tile"><div class="label">Test ad spend</div><div class="big" id="r-spend">$825</div><div class="small" id="r-spendmax">Ceiling $1,800 if every test runs 3 days</div></div>
+  </section>
+
+  <section class="card" aria-labelledby="fn-h">
+    <h2 id="fn-h">The funnel</h2>
+    <div class="funnel" id="funnel"></div>
+  </section>
+
+  <section class="card" aria-labelledby="fl-h">
+    <h2 id="fl-h">How it flows</h2>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><b>Requests</b><span>Ahmed · Ads Spy, TikTok trend accounts, Tradelle, Alibaba</span></div>
+      <div class="step"><div class="n">2</div><b>Quotations</b><span>Buyer · several factories, qualities and shapes per request</span></div>
+      <div class="step"><div class="n">3</div><b>Filter</b><span>Margin floor ~20K IQD per order · light enough for air</span></div>
+      <div class="step"><div class="n">4</div><b>Ghost test</b><span>Internal testers in the curation store · checked daily with the calculator</span></div>
+      <div class="step"><div class="n">5</div><b>Purchase request</b><span>Passing items go to the sourcing team the same day</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="ru-h">
+    <h2 id="ru-h">Test rules</h2>
+    <div class="rules">
+      <div class="rule"><b>$20 a day per item</b><span class="small">3 days at most, so $60 at most</span></div>
+      <div class="rule"><b>Target net ROAS 3</b><span class="small">After 30% COD rejection</span></div>
+      <div class="rule pass"><b>Pass: 15+ orders in 2–3 days</b><span class="small">And net ROAS 3+ → raise the purchase request</span></div>
+      <div class="rule stop"><b>Stop early</b><span class="small">0 orders at $10, or fewer than 4 orders at $20</span></div>
+      <div class="rule stop"><b>Stop at day 3</b><span class="small">Under 15 orders or ROAS under 3. No retest</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="dy-h">
+    <h2 id="dy-h">Test launches by day</h2>
+    <div class="days" id="days"></div>
+    <p class="small" style="margin:10px 0 0">Saturday is for requests and quotations, so testing starts Sunday. Tests launched Wednesday and Thursday finish by Saturday Nov 21.</p>
+  </section>
+
+  <div class="note" id="note"></div>
+</main>
+
+<script>
+const presets = {
+  ach:  { req: 30, tst: 3, acc: 1, sr: 25, qr: 5 / 3 },
+  min:  { req: 40, tst: 4, acc: 1, sr: 25, qr: 5 / 3 },
+  full: { req: 50, tst: 3, acc: 2, sr: 25, qr: 1.5 }
+};
+const limits = { req: [10, 100], tst: [1, 10], acc: [1, 3], sr: [5, 60] };
+const GOAL = 10, DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'], TEST_DAYS = 5;
+let s = { ...presets.ach };
+
+const fmtRange = x => Math.abs(x - Math.round(x)) < 0.01 ? String(Math.round(x)) : `${Math.floor(x)}–${Math.ceil(x)}`;
+const usd = x => '$' + Math.round(x).toLocaleString('en-US');
+
+function render() {
+  const perDay = s.tst * s.acc * 2;
+  const cap = perDay * TEST_DAYS;
+  const quotes = Math.round(s.req * s.qr);
+  const filtered = s.req;
+  const tested = Math.min(filtered, cap);
+  const prs = tested * s.sr / 100;
+  const spend = (tested - prs) * 20 + prs * 50;
+
+  document.getElementById('k-req').textContent = s.req;
+  document.getElementById('k-tst').textContent = s.tst;
+  document.getElementById('k-acc').textContent = s.acc;
+  document.getElementById('k-sr').textContent = s.sr + '%';
+
+  document.getElementById('r-pr').textContent = fmtRange(prs);
+  const st = document.getElementById('r-status');
+  const short = GOAL - prs;
+  if (prs >= GOAL) { st.className = 'pill good'; st.textContent = 'Meets the 10 minimum'; }
+  else { st.className = 'pill warn'; st.textContent = `${fmtRange(short)} short of 10`; }
+  document.getElementById('r-tested').textContent = tested;
+  document.getElementById('r-cap').textContent = `Capacity ${cap} tests (${perDay} a day × ${TEST_DAYS} days)` + (filtered > cap ? ` · ${filtered - cap} items wait` : '');
+  document.getElementById('r-spend').textContent = usd(spend);
+  document.getElementById('r-spendmax').textContent = `Ceiling ${usd(tested * 60)} if every test runs 3 days`;
+
+  const rows = [
+    ['Requests', s.req, String(s.req)],
+    ['Factory quotations', quotes, String(quotes)],
+    ['After filtering', filtered, String(filtered)],
+    ['Tested', tested, String(tested)],
+    ['Purchase requests', prs, fmtRange(prs)]
+  ];
+  const peak = Math.max(...rows.map(r => r[1]));
+  document.getElementById('funnel').innerHTML = rows.map((r, i) =>
+    `<div class="frow"><span>${r[0]}</span><div class="ftrack"><div class="fbar${i === rows.length - 1 ? ' final' : ''}" style="width:${(r[1] / peak * 100).toFixed(1)}%"></div></div><span class="fval">${r[2]}</span></div>`).join('');
+
+  let left = tested;
+  document.getElementById('days').innerHTML = DAYS.map((d, i) => {
+    let v = 0;
+    if (i > 0) { v = Math.min(perDay, left); left -= v; }
+    const t = i === 0 ? 'requests + quotes' : 'launches';
+    return `<div class="day"><div class="d">${d}</div><div class="v">${i === 0 ? '–' : v}</div><div class="t">${t}</div></div>`;
+  }).join('');
+
+  const live = 3 * s.acc;
+  document.getElementById('note').innerHTML = s.acc === 1
+    ? `<b>3-live rule:</b> with 1 ad account a tester can run 3 campaigns at once but launches 2 a day, so only 1 test can carry into its second or third day. If both of yesterday's tests are still alive, keep them and move one new launch to the next day. Each move costs a test this week, so expect the low end of the range.`
+    : `<b>3-live rule:</b> with ${s.acc} ad accounts each tester can run up to ${live} campaigns at once (${live * s.tst} for the team). ${perDay / s.tst} launches a day per tester fit as long as most failed items stop by the end of day 1.`;
+
+  document.querySelectorAll('.tab').forEach(b => {
+    const p = presets[b.dataset.s];
+    b.setAttribute('aria-pressed', String(p.req === s.req && p.tst === s.tst && p.acc === s.acc && p.sr === s.sr));
+  });
+}
+
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { s = { ...presets[b.dataset.s] }; render(); }));
+document.querySelectorAll('.stepper button').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.k, [lo, hi] = limits[k];
+  s[k] = Math.max(lo, Math.min(hi, s[k] + Number(b.dataset.d)));
+  render();
+}));
+render();
+</script>
+</body>
+</html>

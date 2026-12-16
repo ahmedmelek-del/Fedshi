@@ -1,0 +1,26 @@
+{
+  "adspyre": {
+    "ad_id": "1780011933214460",
+    "ads": 10,
+    "category": "المنزل والمطبخ",
+    "competitors": 5,
+    "country": "AE",
+    "date": "",
+    "days": 50,
+    "group": null,
+    "label": "Evergreen",
+    "photo": "",
+    "product": "حبيبات تنظيف المجاري",
+    "source": "trending",
+    "status": "active",
+    "sub_category": "أدوات التنظيف",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1780011933214460.jpg"
+  },
+  "at": "2026-12-13T12:17:17Z",
+  "by": "adspyre",
+  "image": null,
+  "note": "AdSpyre UAE: حبيبات تنظيف المجاري · المنزل والمطبخ · trending: 5 competitors, 10 ads, 50 days, Evergreen",
+  "reason": "not air-shippable: chemical granules (powder)",
+  "status": "skipped",
+  "url": "https://www.facebook.com/ads/library/?id=1780011933214460"
+}

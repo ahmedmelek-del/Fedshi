@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:49:45.367Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 3800,
+    "min": 2800,
+    "name": "Adjustable can and bottle opener",
+    "quality": "medium",
+    "request_id": "ab96ca82-1c97-4540-8644-2e5ff7d53d2e",
+    "ship": "air",
+    "ticket_id": "REQ-00949"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 16900,
+    "min": 12500,
+    "name": "Adjustable neck stretcher support",
+    "quality": "medium",
+    "request_id": "a4635c11-6824-42fc-92f1-1eef24fd01a8",
+    "ship": "air",
+    "ticket_id": "REQ-00986"
+  },
+  "status": "approved"
+}

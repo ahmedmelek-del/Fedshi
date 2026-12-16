@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:51:33.266Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 1900,
+    "min": 1400,
+    "name": "Back, joint and neck pain relief patches",
+    "quality": "medium",
+    "request_id": "24c23d18-f177-468d-a029-07cc84fcc421",
+    "ship": "air",
+    "ticket_id": "REQ-00972"
+  },
+  "status": "rejected"
+}

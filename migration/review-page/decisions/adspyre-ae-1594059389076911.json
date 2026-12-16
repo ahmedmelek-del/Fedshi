@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:45:42.479Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 36400,
+    "min": 26900,
+    "name": "Electric heating shawl",
+    "quality": "medium",
+    "request_id": "4cd32b4c-bf1e-49e3-9abb-b9d26562659f",
+    "ship": "air",
+    "ticket_id": "REQ-00968"
+  },
+  "status": "rejected"
+}

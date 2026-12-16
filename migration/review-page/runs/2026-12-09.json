@@ -1,0 +1,56 @@
+{
+  "added": 37,
+  "agreement": {
+    "agree": 306,
+    "total": 506
+  },
+  "batch": "2026-12-09",
+  "by_source": {
+    "amazon_ae_bestsellers": 1,
+    "amazon_ae_lane": 16,
+    "amazon_ae_new_releases": 6,
+    "amazon_ae_season": 1,
+    "amazon_sa_lane": 4,
+    "amazon_sa_new_releases": 1,
+    "amazon_sa_season": 1,
+    "amazon_us_new_releases": 2,
+    "fb_ads_us": 3,
+    "ig_shops": 0,
+    "inbox": 2
+  },
+  "coverage": {
+    "catalog_rejected": 232,
+    "crawled": 11551,
+    "judged": 3054,
+    "not_judged": 0,
+    "passed": 30,
+    "rules_rejected": 8073
+  },
+  "finished_at": "2026-12-09T06:40:00+03:00",
+  "inbox_done": 2,
+  "lanes": "480 lane items judged, 20 in the batch (quota 5 per lane); most lane picks are weak",
+  "learned": "12-08 batch: 7 of 33 requested (21%). FreeSpyAds cooled to 4 of 18; mass 1-2 novelties lose even with open 4. Small daily-problem fixes and gifts with a wow still win.",
+  "problems": [
+    "Weak day: only 1 of 3054 judged items met every score; batch kept at the minimum 30 passes plus 2 inbox and 5 shadow rejects. Lane quotas forced 20 weak lane items (heating pads, blankets, organisers) into the batch: consider ending the lanes before 14 Dec.",
+    "Amazon US lists partly failed: kitchen, automotive, home improvement, office, sports and lawn-garden returned 0 items (new releases and best sellers).",
+    "Only 3 Facebook-ads cards (target about 20): most FreeSpyAds rows were already-shown types or niche tools.",
+    "Instagram image server (cdninstagram) refused the download: the 2 inbox cards have no photo.",
+    "11 FreeSpyAds look-alike photos were wrong and were cleared."
+  ],
+  "reasons_missing": 555,
+  "shops_added": [
+    "glownixel.com: score 25.7, 60 products (endoscope camera, inductance tester)",
+    "nookvely.com: score 23.0, 40 products (phone USB drive, magnetic building set, star projector)",
+    "ascribeavail.com: score 10.5, 19 products (endoscope camera, utensil holder)",
+    "Instagram khatawatjo: your two inbox reels (closet organisers, hidden laundry basket)"
+  ],
+  "started_at": "2026-12-09T05:32:00+03:00",
+  "status": "partial",
+  "top": [
+    "24K gold-dipped rose with stand (Valentine's)",
+    "Long heating pad 49x12 in",
+    "Seestar S50 Pro smart telescope",
+    "Bebird R1 ear-wax camera tool",
+    "Hidden fabric laundry and trash basket (your find)"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "added": 26,
+  "agreement": {
+    "agree": 223,
+    "total": 375
+  },
+  "batch": "2026-12-06",
+  "by_source": {
+    "amazon_ae_bestsellers": 2,
+    "amazon_ae_lane": 5,
+    "amazon_ae_new_releases": 2,
+    "amazon_ae_season": 1,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_lane": 1,
+    "amazon_sa_new_releases": 3,
+    "amazon_sa_season": 1,
+    "amazon_us_bestsellers": 4,
+    "amazon_us_new_releases": 6,
+    "inbox": 0
+  },
+  "coverage": {
+    "catalog_rejected": 237,
+    "crawled": 11583,
+    "judged": 3082,
+    "not_judged": 0,
+    "passed": 21,
+    "rules_rejected": 8040
+  },
+  "finished_at": "2026-12-06T02:58:45Z",
+  "inbox_done": 0,
+  "lanes": "531 lane items judged (health 121, car 125, power/winter 120, home organisation 165); 5 made the batch (power/winter 4, car 1). Health and home-organisation lane slots were left empty rather than filled with weak items.",
+  "learned": "No new decisions since 4 Dec (the 5 Dec batch of 35 is still unreviewed), so the taste rules are unchanged. Today's crawl was weak: of 3,082 judged items only 2 met every score, so 21 passes plus 5 shadow rejects were published instead of 50.",
+  "problems": [
+    "Only 21 items passed (target about 50): the crawl had few strong new items, and nothing was added just to fill the count.",
+    "9 lane-quota fillers scoring under 20 were rejected instead of shown (health and home-organisation lanes had no good items today).",
+    "5 items with good scores were rejected as over 2 kg air volume: 2 wall-mounted music boxing machines (one is a Fedshi ghost-test winner), an electric knitting machine, a full-seat air massage cushion and a butane stove. The boxing machine could work with sea freight or local stock.",
+    "224 crawled items had already been reviewed on earlier days, so they are not in today's decision counts.",
+    "FastMoss (TikTok Shop) is paused, not a failure."
+  ],
+  "reasons_missing": 421,
+  "started_at": "2026-12-06T02:31:50Z",
+  "status": "partial",
+  "top": [
+    "Wrapping paper cutter (2-pack), for Valentine gifts",
+    "Rotating couples photo frame (Valentine)",
+    "Rechargeable magnetic motion-sensor ceiling light with remote",
+    "Magnetic privacy screen for MacBook Air 13\" (Fedshi ghost-test winner)",
+    "Ergonomic breathable mesh seat cushion"
+  ]
+}

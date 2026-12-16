@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 5000,
+    "min": 3700,
+    "name": "Unicorn-pattern decorative adhesive tape",
+    "quality": "medium",
+    "request_id": "04cd9613-5718-408d-8cc8-c104bc1a7660",
+    "ship": "air",
+    "ticket_id": "REQ-00989"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,27 @@
+{
+  "adspyre": {
+    "ad_id": "1867321134450741",
+    "ads": null,
+    "category": "المنزل والمطبخ",
+    "competitors": null,
+    "country": "AE",
+    "date": "2026-12-09",
+    "days": null,
+    "group": 29,
+    "label": "Testing",
+    "photo": "",
+    "product": "بطانية مسخنة بسحاب ThermaWrap",
+    "source": "library",
+    "status": "active",
+    "sub_category": "أثاث ومفروشات",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1867321134450741.jpg"
+  },
+  "at": "2026-12-13T12:17:17Z",
+  "by": "adspyre",
+  "done_at": "2026-12-15",
+  "image": null,
+  "note": "AdSpyre UAE: بطانية مسخنة بسحاب ThermaWrap · المنزل والمطبخ · ad store: 29 videos in group, seen 2026-12-09, Testing",
+  "reason": "not air-shippable: packed volume weight about 3.4 kg",
+  "status": "skipped",
+  "url": "https://www.facebook.com/ads/library/?id=1867321134450741"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T14:56:28.980Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 29100,
+    "min": 21500,
+    "name": "Rotating clip-on rechargeable fan",
+    "quality": "medium",
+    "request_id": "a017f1fa-c95b-4cbd-97da-c98a639c88c9",
+    "ship": "air",
+    "ticket_id": "REQ-00933"
+  },
+  "status": "rejected"
+}

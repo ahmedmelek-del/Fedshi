@@ -1,0 +1,26 @@
+{
+  "adspyre": {
+    "ad_id": "1163201356563423",
+    "ads": 14,
+    "category": "الصحة والعافية",
+    "competitors": 2,
+    "country": "SA",
+    "date": "",
+    "days": 1,
+    "group": null,
+    "label": "Testing",
+    "photo": "",
+    "product": "وسادة SleepAlign لدعم الرقبة",
+    "source": "trending",
+    "status": "active",
+    "sub_category": "تحسين النوم",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1163201356563423.jpg"
+  },
+  "at": "2026-12-13T12:17:17Z",
+  "by": "adspyre",
+  "image": null,
+  "note": "AdSpyre Saudi: وسادة SleepAlign لدعم الرقبة · الصحة والعافية · trending: 2 competitors, 14 ads, 1 days, Testing",
+  "reason": "not air-shippable: foam pillow, about 4.6 kg volume weight",
+  "status": "skipped",
+  "url": "https://www.facebook.com/ads/library/?id=1163201356563423"
+}

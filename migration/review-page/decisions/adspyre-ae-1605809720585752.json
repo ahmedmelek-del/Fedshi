@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:46:15.497Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 21100,
+    "min": 15600,
+    "name": "Multi-function vegetable and fruit cutter",
+    "quality": "medium",
+    "request_id": "b0f4a014-ac7e-420d-9970-bcc98cc1aa71",
+    "ship": "air",
+    "ticket_id": "REQ-00969"
+  },
+  "status": "rejected"
+}

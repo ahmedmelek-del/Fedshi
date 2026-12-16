@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:47:14.783Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 26400,
+    "min": 19600,
+    "name": "VTT massager",
+    "quality": "medium",
+    "request_id": "26396869-a47e-4147-b046-420ad25ea86b",
+    "ship": "air",
+    "ticket_id": "REQ-00963"
+  },
+  "status": "rejected"
+}

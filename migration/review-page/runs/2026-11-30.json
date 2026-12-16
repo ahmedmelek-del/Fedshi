@@ -1,0 +1,55 @@
+{
+  "added": 35,
+  "agreement": {
+    "agree": 107,
+    "total": 179
+  },
+  "batch": "2026-11-30",
+  "batch_date": "2026-11-30",
+  "by_source": {
+    "amazon_ae_lane": 3,
+    "amazon_ae_new_releases": 10,
+    "amazon_ae_season": 1,
+    "amazon_sa_bestsellers": 3,
+    "amazon_sa_new_releases": 4,
+    "amazon_sa_season": 1,
+    "amazon_us_bestsellers": 6,
+    "amazon_us_new_releases": 7,
+    "inbox": 0,
+    "tiktok": 0
+  },
+  "coverage": {
+    "already_shown": 132,
+    "catalog_rejected": 180,
+    "crawled": 7798,
+    "judged": 2355,
+    "not_judged": 0,
+    "passed": 30,
+    "rules_rejected": 5131
+  },
+  "finished_at": "2026-11-30T05:56:30+03:00",
+  "inbox_done": 0,
+  "lanes": {
+    "beauty_devices": {
+      "in_batch": 3,
+      "judged": 52
+    }
+  },
+  "learned": "Winter heating/comfort wearables were requested 5 of 5 and face-care devices 3 of 3; phone mounts, scalp massagers and trimmers were all skipped, and low-mass pricey gadgets lose even with high scores.",
+  "message": "35 new cards (30 picks + 5 shadow rejects). Partial: TikTok Shop source failed (FastMoss out of credits); weak crawl, so the batch stops at the 30-item minimum.",
+  "problems": [
+    "TikTok Shop source (FastMoss) returned 0 items: the account is out of credits and needs a top-up. The login is fine.",
+    "Saudi Amazon Christmas search returned no results (UAE worked).",
+    "Thin crawl: only 2 of the 30 picks meet every score, so the batch stops at the 30 minimum instead of 50."
+  ],
+  "reasons_missing": 251,
+  "started_at": "2026-11-30T05:31:34+03:00",
+  "status": "partial",
+  "top": [
+    "Interactive smart prayer mat (learn salah)",
+    "Silent foam indoor basketball",
+    "170 cm aluminium selfie-stick tripod with remote",
+    "Fireproof document case with lock",
+    "App-controlled smart telescope"
+  ]
+}

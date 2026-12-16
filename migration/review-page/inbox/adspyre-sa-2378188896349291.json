@@ -1,0 +1,28 @@
+{
+  "adspyre": {
+    "ad_id": "2378188896349291",
+    "ads": null,
+    "category": "الإلكترونيات",
+    "competitors": null,
+    "country": "SA",
+    "date": "2026-12-09",
+    "days": null,
+    "group": 4,
+    "label": "Rising star",
+    "product": "كيبورد تابلت مع تاتش باد",
+    "product_en": "Tablet keyboard with touchpad",
+    "source": "library",
+    "status": "active",
+    "sub_category": "إكسسوارات هواتف",
+    "thumb": "https://cdn.digitaladgate.com/thumb_2378188896349291.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-sa-1415078800436034",
+  "note": "AdSpyre Saudi: كيبورد تابلت مع تاتش باد · الإلكترونيات · ad store: 4 videos in group, seen 2026-12-09, Rising star",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-sa-1415078800436034, 'Tablet case with detachable keyboard and touchpad'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=2378188896349291"
+}

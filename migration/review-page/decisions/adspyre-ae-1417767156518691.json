@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:47:58.403Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 12600,
+    "min": 9400,
+    "name": "Smart blood pressure monitor (zdeer)",
+    "quality": "medium",
+    "request_id": "b87e7960-2a3d-498c-be76-57c8f13543c1",
+    "ship": "air",
+    "ticket_id": "REQ-00958"
+  },
+  "status": "rejected"
+}

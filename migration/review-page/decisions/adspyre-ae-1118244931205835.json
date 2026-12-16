@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:44:10.732Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 4600,
+    "min": 3400,
+    "name": "Copper pipe cleaning drill attachment",
+    "quality": "medium",
+    "request_id": "92a82977-10b0-4182-a1ba-dbc80a628da1",
+    "ship": "air",
+    "ticket_id": "REQ-00948"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,24 @@
+{
+  "adspyre": {
+    "ad_id": "1015737211539152",
+    "ads": 3,
+    "category": "الجمال والعناية الشخصية",
+    "competitors": 3,
+    "country": "AE",
+    "days": 57,
+    "label": "Evergreen",
+    "product": "فرشاة مجفف الشعر الكهربائية",
+    "sub_category": "العناية بالشعر",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1015737211539152.jpg"
+  },
+  "at": "2026-12-09T14:46:35Z",
+  "batch": "2026-12-11",
+  "by": "adspyre",
+  "done_at": "2026-12-11",
+  "image": null,
+  "note": "AdSpyre UAE: فرشاة مجفف الشعر الكهربائية · الجمال والعناية الشخصية · 3 competitors, 3 ads, 57 days, Evergreen",
+  "prev_reason": "saturated: hair-dryer brushes are common in Iraq and on the page (styling tools skipped repeatedly)",
+  "reopened": "Ahmed 10 Dec: AdSpyre items are skipped only if not air-shippable",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=1015737211539152"
+}

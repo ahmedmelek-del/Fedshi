@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T03:14:36.933Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-24T03:14:36.933Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Automatic garden watering timer (tap)",
+    "quality": "medium",
+    "request_id": "f5a397e9-b4d0-4fd2-b911-9e74b64e4814",
+    "ship": "air",
+    "ticket_id": "REQ-00766"
+  },
+  "status": "approved"
+}

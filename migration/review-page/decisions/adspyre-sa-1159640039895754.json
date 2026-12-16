@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 80100,
+    "min": 59200,
+    "name": "Magic air box multi-use vacuum storage box",
+    "quality": "medium",
+    "request_id": "60a63585-3db4-464d-99a3-001c461877c0",
+    "ship": "air",
+    "ticket_id": "REQ-00926"
+  },
+  "status": "approved"
+}

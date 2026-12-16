@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-22T14:17:02.484Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-22T14:17:02.484Z",
+    "max": 15000,
+    "min": 7000,
+    "name": "Interactive laser/projector toy for cats",
+    "quality": "medium",
+    "request_id": "435e0a91-fbc9-4f19-a73b-42378aab6d14",
+    "ship": "air",
+    "ticket_id": "REQ-00760"
+  },
+  "status": "approved"
+}

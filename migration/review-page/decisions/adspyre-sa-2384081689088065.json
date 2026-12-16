@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:47:09.996Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 32600,
+    "min": 24100,
+    "name": "Automatic finger rehab training glove",
+    "quality": "medium",
+    "request_id": "2b00f2a0-5002-402a-8ac4-1aee8542023a",
+    "ship": "air",
+    "ticket_id": "REQ-01018"
+  },
+  "status": "rejected"
+}

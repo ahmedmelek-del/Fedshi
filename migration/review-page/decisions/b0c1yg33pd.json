@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 26800,
+    "min": 19800,
+    "name": "Cordless heating belt for cramps with digital display",
+    "quality": "medium",
+    "request_id": "78b03605-522b-4848-a901-453ec461e592",
+    "ship": "air",
+    "ticket_id": "REQ-01078"
+  },
+  "status": "approved"
+}

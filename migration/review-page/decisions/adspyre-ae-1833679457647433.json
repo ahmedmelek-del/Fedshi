@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 16900,
+    "min": 12500,
+    "name": "Foldable Quran reading lamp",
+    "quality": "medium",
+    "request_id": "a9546338-6e40-43c3-b0d4-490650648a4f",
+    "ship": "air",
+    "ticket_id": "REQ-00977"
+  },
+  "status": "approved"
+}
