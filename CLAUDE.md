@@ -48,13 +48,13 @@ Ahmed moved this work to a new Claude account (a different organization).
 - **Old account:** the old page (`6HsPNRAAxKCWRH5XADyJxN`) and its daily task `trig_01LuKSvjx2b6JbhZ647BAbhS` keep running until switch day; this account can't open them. Steps: `docs/account-move-2026-12-16.md`.
 - **Still to do:**
   - Issue a new funnel key and save it in the page's private area `data/users/<Ahmed's id>/funnel` (`token`, `expires`). Issued keys last 8 hours; the working key was extended to 2027-03-31.
-  - Test run, then recreate the 5:31 daily task here.
+  - Test run done 16 Dec (run `2026-12-16-b`); daily task recreated (see below).
   - Point the PC AdSpyre pull at the new page.
   - On switch day, turn off the old task and export its last items.
 
 ## Changes on 16 Dec (Ahmed's choices, after the source report)
 - Request rate fell from 15% (1–7 Dec) to 8% (10–16 Dec). Ahmed: items aren't good dropshipping items, too common in Iraq, cheap, wrong photos, too many and too similar.
-- Quality floor raised: `wow` and `open` 4+, `mass` 3+ (`FLOOR` in `auto_filter.py`).
+- Quality floor raised: `wow` 4+, `mass` and `open` 3+ (`FLOOR` in `auto_filter.py`). Wow and open both 4+ passed 0 of 987 in the test run, so Ahmed chose wow 4+ only.
 - AdSpyre items go through the normal filter.
 - Amazon new-release and best-seller lists cut from the crawl; Amazon stays for Gulf seasonal searches and look-alikes.
 - The Fedshi environment goes back to open web access, so every watched and Instagram store loads.

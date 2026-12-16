@@ -18,7 +18,7 @@ From `migration/source-report.md` (export of the old review page), counting only
 - Test crawl in the new account (16 Dec): 8,290 items, 84% from Amazon lists; after the hard rules 3,291 remain, 2,084 of them Amazon.
 
 ## Changes made today
-1. Quality floor raised: `wow` and `open` 4+, `mass` 3+ (was 3+ for all three).
+1. Quality floor raised: `wow` 4+, `mass` and `open` 3+ (was 3+ for all three). Wow and open both at 4+ passed 0 of 987 items in the test run.
 2. AdSpyre items go through the normal filter and floor.
 3. Amazon new-release and best-seller lists removed from the crawl. Amazon UAE/Saudi stays for Gulf seasonal searches and look-alikes.
 4. No per-source quotas; the floor alone decides.

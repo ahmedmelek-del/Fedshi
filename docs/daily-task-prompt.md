@@ -3,7 +3,7 @@
 The scheduled task "Fedshi daily product batch" runs this at 5:31 Baghdad time, in a fresh session on the Fedshi environment.
 
 ```text
-Run today's Fedshi product-funnel batch for Ahmed's review page, so the new product cards are there by 7:30 AM Baghdad time and every crawled item gets a recorded decision. Fewer but better: only items that pass the quality floor in DAILY_RUN.md (wow 4+, open 4+, mass 3+, no reject code) go on the page, with no cap and no minimum. Never add weak items to fill a count.
+Run today's Fedshi product-funnel batch for Ahmed's review page, so the new product cards are there by 7:30 AM Baghdad time and every crawled item gets a recorded decision. Fewer but better: only items that pass the quality floor in DAILY_RUN.md (wow 4+, mass and open 3+, no reject code) go on the page, with no cap and no minimum. Never add weak items to fill a count.
 
 Setup: clone https://github.com/ahmedmelek-del/Fedshi (shallow is enough), check out the branch claude/youthful-archimedes-eiblt7 if it exists (otherwise main), and work in product-funnel/poc. Never push, attach the repo, or make patch files. State lives in the review page's database (taste notes in meta/taste, the shop watch list in meta/shops, the Iraq competitor list in meta/iraq_ads, the "already shown" lists rebuilt from items, the run status in runs/<batch-date>) and in the Supabase table sourcing_candidates, which auto_filter.py writes with the funnel key.
 
