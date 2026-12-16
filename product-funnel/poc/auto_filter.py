@@ -10,7 +10,8 @@ Commands (run from product-funnel/poc):
   python3 auto_filter.py catalog              # download the Fedshi catalog snapshot -> data/catalog.json
   python3 auto_filter.py match                # stage 2 on data/candidates.json -> data/judge_queue.json
   python3 auto_filter.py sheets [size]        # compact judge sheets -> data/judge/sheet_NN.txt (one line per item)
-  python3 auto_filter.py decide [n] [sample]  # stage 4 -> data/auto_decisions.json, data/passes.json (top n),
+  python3 auto_filter.py decide [n|all] [sample]  # stage 4 -> data/auto_decisions.json, data/passes.json (every
+                                              #   floor pass, or the top n when a number is given),
                                               #   data/shadow_rejects.json (a few rejects for Ahmed to check)
   python3 auto_filter.py log <batch-date>     # write every decision to sourcing_candidates in Supabase
   python3 auto_filter.py human <items-dir> <decisions-dir>   # Ahmed's page decisions -> Supabase
@@ -45,7 +46,8 @@ PASS_MIN = 3             # a score below this costs ranking points and becomes t
 WEAK_PENALTY = 8         # ranking points lost per judge score below PASS_MIN
 MIN_BATCH = 0            # Ahmed, 9 Dec: fewer but better. No filling to a count on weak days
 MUST_PASS = ('wow', 'mass', 'open')  # quality floor: these three at 3+ (his top skip reasons: saturated, niche, no wow)
-PHOTO_POOL = 100         # this many top-ranked items get the photo check
+PHOTO_POOL = None        # Ahmed, 12 Dec (no cap): every eligible item gets the photo check
+SAME_PRODUCT = 0.75      # share of shared title words that makes two candidates the same product
 JUDGE_REASON = [('open', 'saturated', 'already common in Iraq'),
                 ('wow', 'no_wow', 'no wow or problem solved'),
                 ('mass', 'niche', 'too niche for mass market'),
@@ -56,6 +58,17 @@ VETO = {'bulky': 'too big or heavy for air freight', 'kids_toy': 'kids toy, not 
         'cosmetic': 'cosmetic or regulated', 'device_specific': 'fits only one device or model',
         'culture': 'not for Iraq (culture, law, climate or US-only use)',
         'saturated': 'already common in Iraq (Miswag)'}
+NO_CAP = ('all', 'none', '0', '')
+
+
+def same_product(a, b):
+    """Two candidates are the same product when most of their identifying title words match (Ahmed, 12 Dec:
+    duplicates are compared by product, not by product type)."""
+    ta = {w for w in tokens(a) if w not in GENERIC} or set(tokens(a))
+    tb = {w for w in tokens(b) if w not in GENERIC} or set(tokens(b))
+    if len(ta) < 2 or len(tb) < 2:
+        return False
+    return len(ta & tb) / min(len(ta), len(tb)) >= SAME_PRODUCT
 WEIGHTS = {'wow': 25, 'mass': 20, 'open': 20, 'video': 15}
 
 
@@ -221,9 +234,11 @@ def _photo_answers():
         return {}
 
 
-def decide(n=50, sample=5):
-    """Rank every judged item and take the best n (at least MIN_BATCH): scores rank, they don't gate.
-    Hard rejects (`x`) and a failed photo check still reject outright."""
+def decide(n='all', sample=5):
+    """Rank every judged item. Ahmed, 12 Dec: no cap, so every item on the quality floor passes unless a number n is
+    given. Hard rejects (`x`) and a failed photo check still reject outright. Duplicates are compared by product:
+    only the same product as a better pick is dropped (the judge's `same` field, or matching title words); a new
+    item in a product type that is already in the batch still passes."""
     collect()
     queue = json.load(open('data/judge_queue.json'))
     judged = json.load(open('data/judged.json'))
@@ -268,22 +283,23 @@ def decide(n=50, sample=5):
                        reason=(f"{text} ({k} {scores[k]}/5). " if k else '') + why)
         out.append(row)
     ranked = sorted([r for r in out if r['auto_decision'] == 'candidate'], key=lambda r: -r['score'])
-    # One item per product type (lanes: up to max_per_type), best first.
-    best, eligible = {}, []
+    # One item per product, best first. The judge marks a line that is the same product as another with
+    # "same": "<asin>"; matching title words catch the rest. Other items of the same type still pass.
+    kept, eligible = [], []
     for r in ranked:
-        t = (r.get('product_type') or '').lower()
-        lane = lanes.by_id(r.get('lane')) if r.get('lane') else None
-        if len(best.get(t, [])) >= (lane['max_per_type'] if lane else 1):
+        dup = next((k for k in kept if k['asin'] == (judged.get(r['asin']) or {}).get('same')
+                    or same_product(r['title'], k['title'])), None)
+        if dup and r.get('source') != 'inbox':
             r.update(auto_decision='reject', reason_code='duplicate',
-                     reason=f"Same product type as a better pick ({best[t][0]}). " + r['reason'])
+                     reason=f"Same product as a better pick ({dup['title'][:40]}). " + r['reason'])
         elif r.get('source') != 'inbox' and any(r['scores'][k] < PASS_MIN for k in MUST_PASS):
             weak = [k for k in MUST_PASS if r['scores'][k] < PASS_MIN]
             r.update(auto_decision='reject', reason_code='below_floor',
                      reason=f"Below the quality floor ({', '.join(f'{k} {r['scores'][k]}/5' for k in weak)}). " + r['reason'])
         else:
-            best.setdefault(t, []).append(r['title'][:40])
+            kept.append(r)
             eligible.append(r)
-    n = max(int(n), MIN_BATCH)
+    n = len(eligible) if str(n).lower() in NO_CAP else max(int(n), MIN_BATCH)
     # Each running lane reserves its quota; the rest is filled by rank.
     passes, taken = [], set()
     for lane in lanes.running():
@@ -296,7 +312,7 @@ def decide(n=50, sample=5):
         if r['auto_decision'] == 'candidate':
             if r['asin'] in taken:
                 r['auto_decision'] = 'pass'
-                r['reason'] = ('Meets every score. ' if not r['weak'] else f"In today's top {n}; weak on {', '.join(r['weak'])}. ") + r['reason']
+                r['reason'] = ('Meets every score. ' if not r['weak'] else f"Passed; weak on {', '.join(r['weak'])}. ") + r['reason']
             else:
                 r['auto_decision'] = 'reject'
                 r['reason'] = f"Ranked below today's top {n}. " + r['reason']
@@ -304,7 +320,8 @@ def decide(n=50, sample=5):
     rejects = [r for r in out if r['auto_decision'] == 'reject']
     json.dump(out, open('data/auto_decisions.json', 'w'), ensure_ascii=False)
     json.dump(passes, open('data/passes.json', 'w'), indent=1, ensure_ascii=False)
-    json.dump(eligible[:PHOTO_POOL], open('data/photo_pool.json', 'w'), ensure_ascii=False)
+    pool = eligible if PHOTO_POOL is None else eligible[:PHOTO_POOL]
+    json.dump(pool, open('data/photo_pool.json', 'w'), ensure_ascii=False)
     random.seed(len(out))
     json.dump(random.sample(rejects, min(int(sample), len(rejects))), open('data/shadow_rejects.json', 'w'),
               indent=1, ensure_ascii=False)
@@ -314,7 +331,7 @@ def decide(n=50, sample=5):
     strong = sum(1 for r in passes if not r['weak'])
     print(f"ranked {len(out)} judged items: batch of {len(passes)} ({strong} meet every score), {len(rejects)} rejected, "
           f"{missing} not judged. {'Photo answers used for ' + str(len(photo)) + ' items. ' if photo else ''}"
-          f"-> data/passes.json, data/photo_pool.json (top {min(PHOTO_POOL, len(eligible))} for the photo check)")
+          f"-> data/passes.json, data/photo_pool.json ({len(pool)} for the photo check)")
     if missing:
         print('WARNING: every queued item must be judged for the source to count as exhausted.')
 
@@ -440,12 +457,19 @@ def stats():
 def request(items_dir='out/seed/items', out='out/seed/requests.json'):
     """Ahmed (10 Dec): send every item that passes the filter as an International Request, the same request the
     review page's Send button makes (same duplicate key, so tapping Send later finds it). Landed range = the card's
-    Iraq price / 3, +-15%; the page's default range when there is no price. Writes the decision docs to create."""
-    rows, docs = [], {}
+    Iraq price / 3, +-15%; the page's default range when there is no price. Writes the decision docs to create.
+    Ahmed, 12 Dec: a card whose only photo is still an ad frame (no matching AliExpress listing, no store or
+    TikTok Shop photo) is not sent. It stays on the review page, and Ahmed can send it with the Send button."""
+    import product_photo
+    rows, docs, held = [], {}, []
     for f in sorted(os.listdir(items_dir)):
         d = json.load(open(os.path.join(items_dir, f)))
         doc_id = f[:-5]
         if d.get('auto_decision') != 'pass':
+            continue
+        if not (d.get('image_src') or '').startswith('http') or product_photo.is_ad_frame(
+                {'image_url': d.get('image_src') or '', 'source': d.get('source') or ''}):
+            held.append(d['name'][:60])
             continue
         landed = int(d.get('iraq_price_iqd') or 0) / 3
         lo, hi = (int(round(landed * 0.85, -2)), int(round(landed * 1.15, -2))) if landed else (11700, 25000)
@@ -454,6 +478,8 @@ def request(items_dir='out/seed/items', out='out/seed/requests.json'):
                      'max_iqd': hi, 'proof': f"Product funnel {d.get('week', '')} · {d.get('source', '')} · "
                                              f"{d.get('amazon_url') or d.get('source_url') or ''} · auto-requested (filter pass)"})
         docs[key] = (doc_id, d['name'][:200], lo, hi)
+    if held:
+        print(f"held on the review page (only an ad frame, no clear product photo): {len(held)}: {'; '.join(held)}")
     if not rows:
         print('no passing items to request')
         return
