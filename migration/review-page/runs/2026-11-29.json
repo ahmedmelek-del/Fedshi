@@ -1,0 +1,59 @@
+{
+  "added": 42,
+  "agreement": {
+    "agree": 64,
+    "total": 106
+  },
+  "batch": "2026-11-29",
+  "batch_date": "2026-11-29",
+  "by_source": {
+    "amazon_ae_bestsellers": 1,
+    "amazon_ae_lane": 1,
+    "amazon_ae_new_releases": 10,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_new_releases": 6,
+    "amazon_us_bestsellers": 10,
+    "amazon_us_new_releases": 9,
+    "inbox": 0,
+    "tiktok_gb_top": 1,
+    "tiktok_my_top": 1,
+    "tiktok_th_top": 1,
+    "tiktok_us_top": 1
+  },
+  "coverage": {
+    "already_reviewed": 136,
+    "catalog_rejected": 193,
+    "crawled": 8837,
+    "judge_rejected": 2639,
+    "judged": 2676,
+    "not_judged": 0,
+    "passed": 37,
+    "rules_rejected": 5832
+  },
+  "finished_at": "2026-11-29T05:54:00+03:00",
+  "inbox_done": 0,
+  "lanes": {
+    "beauty_devices": {
+      "in_batch": 1,
+      "judged": 71
+    }
+  },
+  "learned": "No new decisions since 11-28 (the 33 cards from 11-28 are still waiting). Shadow agreement is 64 of 106 (60%); the filter still passes too much (25 passed items were skipped), so today's judging was strict.",
+  "message": "42 new cards (37 auto-passes + 5 shadow rejects). Weak pool: only 2 strong items. FastMoss out of credits.",
+  "problems": [
+    "Weak pool today: every one of 2,676 items was judged, but only 2 of the 37 passes meet every score (smart ring, neck & shoulder heating wrap). The rest are ranked fillers under the ranking rule, so 37 passes + 5 shadow rejects = 42 cards instead of 50.",
+    "FastMoss (TikTok Shop) partly failed: 446 products came in, but 15 calls were rate-limited and the account has 0 credits left. Tomorrow's TikTok source will likely be empty until credits are topped up.",
+    "4 judged passes were dropped as over the 2 kg air-volume limit after packing sizes were estimated (knitting machine, badge maker, Christmas village scene, 7-in-1 vegetable cutter).",
+    "Inbox was empty."
+  ],
+  "reasons_missing": 176,
+  "started_at": "2026-11-29T05:31:30+03:00",
+  "status": "partial",
+  "top": [
+    "Water-painting zen board (vanishing ink)",
+    "Smart health ring (sleep, heart rate, steps)",
+    "Telescopic magnetic pickup tool with light",
+    "3D brain-teaser bead puzzle",
+    "Phone distraction blocker (NFC screen-time brick)"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "added": 37,
+  "agreement": {
+    "agree": 271,
+    "total": 438
+  },
+  "batch": "2026-12-07",
+  "by_source": {
+    "amazon_ae_new_releases": 1,
+    "amazon_ae_season": 2,
+    "amazon_sa_new_releases": 4,
+    "amazon_us_bestsellers": 1,
+    "amazon_us_new_releases": 3,
+    "fb_ads_newstore": 1,
+    "fb_ads_us": 16,
+    "fb_ads_watch": 4,
+    "ig_shops": 0,
+    "inbox": 0,
+    "shadow_rejects": 5
+  },
+  "coverage": {
+    "already_on_page": 233,
+    "catalog_rejected": 264,
+    "crawled": 12607,
+    "judge_rejected": 3224,
+    "judged": 3256,
+    "not_judged": 0,
+    "passed": 32,
+    "rules_rejected": 8854
+  },
+  "finished_at": "2026-12-07T06:25:00+03:00",
+  "inbox_done": 0,
+  "lanes": "488 lane items judged (health 105, car 110, power/winter 114, home organisation 159); 0 made the batch: the lane slots were filled with very weak or already-shown items (score 10 or lower), so they were held back.",
+  "learned": "12-05/12-06: 10 of 64 requested. Instagram shops did best (2 of 3 + 1 later); rechargeable motion-sensor lights for power cuts 3 of 4; Ramadan Quran-speaker gifts 2 of 5. Thermometers, security cameras, power banks, shavers and phone holders keep losing.",
+  "problems": [
+    "Only 32 items were good enough today (37 cards with 5 shadow rejects). I didn't fill to 50 with weak items, so the status is partial.",
+    "The lane quotas pulled in 13 very weak lane items (brand-only listings, thermometers, oximeter, dash cam, lanterns). They were recorded as auto-rejects below the quality floor and not published. 2 more items were held back because they reached the pool after the photo check, and the meat thermometer was dropped as a type already shown.",
+    "FreeSpyAds: 4 watched store pages failed with HTTP 503 during the crawl (novtris.com, zenblux.com, megamaree.com, mindpagewise.com), so their new tests are missing today. Products, new stores and the other 23 watched stores loaded.",
+    "Many FreeSpyAds photos are AliExpress look-alikes; a few didn't match (golf projector shows a laser-tag set; levitating jet shows an LED lamp kit). The notes say to check the exact model.",
+    "Instagram shops: 8 products from 5 shops, all already shown or weak; no store failed. No new Instagram accounts found (scheduled runs can't use Apify).",
+    "FastMoss (TikTok Shop) is paused, as planned."
+  ],
+  "reasons_missing": 485,
+  "shops_added": [
+    "novthra.com: score 10.6, 18 of today's products (egg cracker, zoomable flashlight)",
+    "slimdescent.com: score 5.3, 7 products (utensil holder, flashlight)",
+    "brookveil.com: score 4.8, 7 home problem-solvers (garlic twister, sink rack)"
+  ],
+  "started_at": "2026-12-07T05:32:00+03:00",
+  "status": "partial",
+  "top": [
+    "App-controlled LED pixel screen for the car rear window",
+    "Interactive floor game projector (step-and-jump games)",
+    "Laser tag wall projector game (2 guns, digital scores)",
+    "Rechargeable electric fish scaler",
+    "Anti-vibration feet for the washing machine (4)"
+  ]
+}

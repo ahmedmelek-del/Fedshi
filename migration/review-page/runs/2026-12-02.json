@@ -1,0 +1,51 @@
+{
+  "added": 43,
+  "agreement": {
+    "agree": 93,
+    "note": "page-only estimate; Supabase stats not available today",
+    "total": 213
+  },
+  "batch": "2026-12-02",
+  "batch_date": "2026-12-02",
+  "by_source": {
+    "amazon_ae_lane": 21,
+    "amazon_ae_new_releases": 1,
+    "amazon_ae_season": 2,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_lane": 8,
+    "amazon_sa_new_releases": 2,
+    "amazon_us_bestsellers": 1,
+    "amazon_us_new_releases": 7,
+    "inbox": 0,
+    "tiktok": 0
+  },
+  "coverage": {
+    "catalog_rejected": 0,
+    "crawled": 12321,
+    "judged": 3372,
+    "not_judged": 0,
+    "passed": 38,
+    "rules_rejected": 8949
+  },
+  "finished_at": "2026-12-02T03:08:00Z",
+  "inbox_done": 0,
+  "lanes": "judged: health 167, car 204, power/winter 201, home org 194, beauty 100; in batch: health 16, power/winter 6, car 5, home org 3, beauty 0",
+  "learned": "No new decisions since 1 Dec (34 of 35 cards from that batch still need a decision), so the rules stand. Today's crawl was thin: only 15 of 50 ranked picks met every score; weak lane fillers and over-2 kg items were dropped instead of padding to 50.",
+  "message": "Daily batch started 05:32 Baghdad time.",
+  "problems": [
+    "Supabase steps skipped: the run's permission system blocked passing the funnel key to auto_filter.py, so no catalog check, no decision log to sourcing_candidates and no agreement stats today.",
+    "TikTok Shop (FastMoss) returned 0 products: the account has no credits left (INSUFFICIENT_CREDITS). The login is fine.",
+    "The funnel key was briefly saved to a scratch file by mistake and deleted within a minute; consider rotating it.",
+    "43 cards instead of about 50: 8 weak lane fillers and 4 items over 2 kg volume weight were removed rather than padding the batch."
+  ],
+  "reasons_missing": 264,
+  "started_at": "2026-12-02T02:32:00Z",
+  "status": "partial",
+  "top": [
+    "Shiatsu neck & shoulder massager with heat",
+    "Smart wearable posture trainer (app)",
+    "Auto-rolling egg fridge organiser",
+    "Cordless digital tyre inflator",
+    "Car seat gap filler (2) with dash pad"
+  ]
+}

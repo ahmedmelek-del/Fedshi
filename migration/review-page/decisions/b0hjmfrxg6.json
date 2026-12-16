@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-25T04:27:17.401Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-25T04:27:17.401Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Under-pillow bone-conduction sleep speaker",
+    "quality": "medium",
+    "request_id": "c61d672c-853e-4614-9c1e-3861a6b62d8e",
+    "ship": "air",
+    "ticket_id": "REQ-00778"
+  },
+  "status": "approved"
+}

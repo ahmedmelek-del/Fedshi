@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 14900,
+    "min": 11000,
+    "name": "15-inch wrench extender bar",
+    "quality": "medium",
+    "request_id": "b38754cf-bd27-41fa-96dc-9f21755b4259",
+    "ship": "air",
+    "ticket_id": "REQ-00938"
+  },
+  "status": "approved"
+}

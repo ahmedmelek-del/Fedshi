@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 18400,
+    "min": 13600,
+    "name": "Hair waver iron",
+    "quality": "medium",
+    "request_id": "eca50dce-a093-4d7d-8912-ed78069d3bd0",
+    "ship": "air",
+    "ticket_id": "REQ-01058"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,29 @@
+{
+  "adspyre": {
+    "ad_id": "1113625644905971",
+    "ads": 12,
+    "category": "الجمال والعناية الشخصية",
+    "competitors": 5,
+    "country": "AE",
+    "date": "",
+    "days": 31,
+    "group": null,
+    "iraq_meta": null,
+    "label": "Evergreen",
+    "photo": "",
+    "product": "عصا أساس وجه مزدوجة الرأس",
+    "product_en": "Dual-head foundation stick",
+    "source": "trending",
+    "status": "active",
+    "sub_category": "أدوات التجميل",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1113625644905971.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "note": "AdSpyre UAE: عصا أساس وجه مزدوجة الرأس · الجمال والعناية الشخصية · trending: 5 competitors, 12 ads, 31 days, Evergreen",
+  "reason": "not air-shippable: foundation stick is a cream/gel cosmetic",
+  "status": "skipped",
+  "url": "https://www.facebook.com/ads/library/?id=1113625644905971"
+}

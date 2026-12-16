@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-04T20:47:31.433Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-04T20:47:31.433Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "AI e-ink note tablet",
+    "quality": "medium",
+    "request_id": "0a91c17c-a84d-41bd-b1e2-d808db8554db",
+    "ship": "air",
+    "ticket_id": "REQ-00840"
+  },
+  "status": "approved"
+}

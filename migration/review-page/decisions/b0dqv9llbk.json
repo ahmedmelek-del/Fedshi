@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-07T04:25:00.045Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-07T04:25:00.045Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Valentine eternal rose bear with necklace",
+    "quality": "medium",
+    "request_id": "7d8d4224-fa55-407e-8171-39f08d37bd60",
+    "ship": "air",
+    "ticket_id": "REQ-00855"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 6900,
+    "min": 5100,
+    "name": "Tile and stone core drill bit",
+    "quality": "medium",
+    "request_id": "41ce811f-ca88-4b94-a4ea-9a5cf70e8031",
+    "ship": "air",
+    "ticket_id": "REQ-00921"
+  },
+  "status": "approved"
+}

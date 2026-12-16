@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 10400,
+    "min": 7600,
+    "name": "Bike tail light with arrow projection",
+    "quality": "medium",
+    "request_id": "182c0cdd-6ea0-4b1e-a1d6-50b3924914cf",
+    "ship": "air",
+    "ticket_id": "REQ-00988"
+  },
+  "status": "approved"
+}

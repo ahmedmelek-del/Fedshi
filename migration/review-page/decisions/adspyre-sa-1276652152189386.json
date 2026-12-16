@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 49100,
+    "min": 36300,
+    "name": "Electric breast pump (Dr. Isla)",
+    "quality": "medium",
+    "request_id": "95154f25-884b-49bd-a8c3-bb70dbd7f6cd",
+    "ship": "air",
+    "ticket_id": "REQ-01053"
+  },
+  "status": "approved"
+}

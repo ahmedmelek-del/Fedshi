@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 2700,
+    "min": 2000,
+    "name": "Reusable sticky ear cleaner swabs",
+    "quality": "medium",
+    "request_id": "9a350b4f-a871-4092-84d6-d582a4a642a9",
+    "ship": "air",
+    "ticket_id": "REQ-00936"
+  },
+  "status": "approved"
+}

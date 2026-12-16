@@ -1,0 +1,51 @@
+{
+  "added": 12,
+  "agreement": {
+    "agree": 5,
+    "note": "From your decisions on the 2026-11-24 batch so far; the 24 cards from that batch are still waiting for your taps.",
+    "passed_but_skipped": 0,
+    "rejected_but_approved": 1,
+    "total": 6
+  },
+  "batch": "2026-11-25",
+  "batch_date": "2026-11-25",
+  "by_source": {
+    "amazon_ae_bestsellers": 3,
+    "amazon_ae_new_releases": 3,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_new_releases": 3,
+    "amazon_us_bestsellers": 2,
+    "amazon_us_new_releases": 0,
+    "inbox": 0
+  },
+  "coverage": {
+    "already_shown": 79,
+    "catalog_rejected": 137,
+    "crawled": 6992,
+    "judged": 2472,
+    "not_judged": 0,
+    "passed": 7,
+    "rules_rejected": 4304
+  },
+  "finished_at": "2026-11-25T03:08:00Z",
+  "inbox_done": 0,
+  "learned": "No new decisions since yesterday morning, so the taste rules didn't change. The judge applied them strictly: anything common in Iraq, cheap-looking, or a type already shown was rejected. Today's passes lean to mother/baby, car problem-solvers and Fedshi ghost-test winners.",
+  "message": "12 new cards (7 automatic passes + 5 shadow rejects). Every crawled item has a recorded decision.",
+  "problems": [
+    "Only 7 of 2,472 judged items passed the automatic filter, so there are 12 cards instead of about 50. Weak items were not added to fill the count.",
+    "Part of the US Amazon crawl failed: after one retry, US best sellers in arts & crafts, computers and photo, and US new releases in phones/wireless and beauty, still came back empty. Most of today's pool came from the Gulf lists.",
+    "3 Fedshi ghost-test winners were rejected because their product type is already on the page: neck/shoulder heating pads (2) and a car lumbar cushion. A 4th, the U-shaped pregnancy pillow, was rejected as over 2 kg volume weight.",
+    "Car door shock pads are a ghost-test winner but estimate at about 6,000 IQD, so they may look too cheap to sell alone. Consider a bundle.",
+    "No new items in the inbox today."
+  ],
+  "reasons_missing": 84,
+  "started_at": "2026-11-25T02:32:00Z",
+  "status": "partial",
+  "top": [
+    "Retractable camping string lights (power-bank reel)",
+    "Baby sound machine & night light with routine timer",
+    "Digital Turkish coffee maker (auto-stop foam)",
+    "Kick-speed football with digital display",
+    "Pregnancy seat-belt adjuster (bump protector)"
+  ]
+}

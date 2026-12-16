@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 22200,
+    "min": 16400,
+    "name": "Zippered fabric storage box for blankets",
+    "quality": "medium",
+    "request_id": "a1e35c3e-6417-4007-ba5d-555d5bbc9a58",
+    "ship": "air",
+    "ticket_id": "REQ-01045"
+  },
+  "status": "approved"
+}

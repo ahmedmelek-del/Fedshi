@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:26:48.025Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:26:48.025Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Heated eyelash curler (rechargeable)",
+    "quality": "medium",
+    "request_id": "4f2dcd77-b2cf-4a6d-b555-075d72038652",
+    "ship": "air",
+    "ticket_id": "REQ-00791"
+  },
+  "status": "approved"
+}

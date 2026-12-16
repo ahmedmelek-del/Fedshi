@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 6900,
+    "min": 5100,
+    "name": "Cabinet hinge repair plate",
+    "quality": "medium",
+    "request_id": "d39854b5-94d5-4aae-9f6a-ec4948a2e445",
+    "ship": "air",
+    "ticket_id": "REQ-00896"
+  },
+  "status": "approved"
+}

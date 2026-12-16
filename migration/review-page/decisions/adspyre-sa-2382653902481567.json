@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 8800,
+    "min": 6500,
+    "name": "EMS physio massage kit with gel pads",
+    "quality": "medium",
+    "request_id": "ffd73d74-c542-454d-b363-5e0c9ae8a1b6",
+    "ship": "air",
+    "ticket_id": "REQ-01070"
+  },
+  "status": "approved"
+}

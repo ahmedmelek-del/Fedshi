@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 27200,
+    "min": 20100,
+    "name": "Football skills training mat",
+    "quality": "medium",
+    "request_id": "977e5206-718a-4508-be13-24419eef2060",
+    "ship": "air",
+    "ticket_id": "REQ-00997"
+  },
+  "status": "approved"
+}

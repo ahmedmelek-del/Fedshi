@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-07T04:23:54.190Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-07T04:23:54.190Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Rechargeable electric fish scaler",
+    "quality": "medium",
+    "request_id": "490dfa69-8d2d-4b4d-a75d-e77c56a542b5",
+    "ship": "air",
+    "ticket_id": "REQ-00851"
+  },
+  "status": "approved"
+}

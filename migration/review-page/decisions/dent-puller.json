@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-22T13:21:46.426Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [
+    "open",
+    "value",
+    "problem"
+  ],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-22T13:21:46.426Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Suction-cup car dent puller kit",
+    "quality": "medium",
+    "request_id": "471512f2-f08b-47a1-845f-59cd6300caf1",
+    "ship": "air",
+    "ticket_id": "REQ-00756"
+  },
+  "status": "approved"
+}

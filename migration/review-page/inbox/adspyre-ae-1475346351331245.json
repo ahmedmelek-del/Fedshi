@@ -1,0 +1,26 @@
+{
+  "adspyre": {
+    "ad_id": "1475346351331245",
+    "ads": null,
+    "category": "الصحة والعافية",
+    "competitors": null,
+    "country": "AE",
+    "date": "2026-12-09",
+    "days": null,
+    "group": 17,
+    "label": "Testing",
+    "photo": "",
+    "product": "عسل بري سدر جبلي إماراتي",
+    "source": "library",
+    "status": "active",
+    "sub_category": "مكملات ومنتجات طبيعية",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1475346351331245.jpg"
+  },
+  "at": "2026-12-13T12:17:17Z",
+  "by": "adspyre",
+  "image": null,
+  "note": "AdSpyre UAE: عسل بري سدر جبلي إماراتي · الصحة والعافية · ad store: 17 videos in group, seen 2026-12-09, Testing",
+  "reason": "not air-shippable: honey is a liquid food",
+  "status": "skipped",
+  "url": "https://www.facebook.com/ads/library/?id=1475346351331245"
+}

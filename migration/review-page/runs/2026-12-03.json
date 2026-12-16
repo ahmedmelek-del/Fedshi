@@ -1,0 +1,56 @@
+{
+  "added": 35,
+  "agreement": {
+    "agree": 171,
+    "total": 296
+  },
+  "batch": "2026-12-03",
+  "by_source": {
+    "amazon_ae_bestsellers": 2,
+    "amazon_ae_lane": 12,
+    "amazon_ae_new_releases": 1,
+    "amazon_ae_season": 1,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_lane": 2,
+    "amazon_sa_season": 2,
+    "amazon_us_bestsellers": 5,
+    "amazon_us_new_releases": 9,
+    "inbox": 0
+  },
+  "coverage": {
+    "already_reviewed": 172,
+    "catalog_rejected": 224,
+    "crawled": 10766,
+    "judge_rejected": 2841,
+    "judged": 2871,
+    "not_judged": 0,
+    "passed": 30,
+    "rules_rejected": 7499
+  },
+  "finished_at": "2026-12-03T03:25:00Z",
+  "inbox_done": 0,
+  "lanes": {
+    "car_accessories": "137 judged, 4 in batch",
+    "health_devices": "108 judged, 6 in batch",
+    "home_organisation": "145 judged, 0 in batch",
+    "power_winter": "113 judged, 4 in batch"
+  },
+  "learned": "Only 8 of 78 cards were requested on 12-01/12-02: middling items are always skipped. Red-light/heated eye and body devices went 3 of 3, while heating pads, massagers, inflatables, car LEDs, tyre inflators and plain organisers were all skipped.",
+  "problems": [
+    "Weak day: all 2,871 judged items were scored strictly and none met every score. Most new items repeat types already shown (2,744 rejected outright). 30 passes + 5 shadow rejects were published, the minimum batch, not 50; expect a low request rate.",
+    "Catalog refresh failed once (Supabase error 500) and worked on retry.",
+    "Saudi home-organisation lane searches mostly returned no results.",
+    "score.py dropped photos for lane/season items (field name image_url); worked around in the shortlist. Needs a small code fix.",
+    "The heated eye massager (top 5) is similar to one that failed a Fedshi ghost test."
+  ],
+  "reasons_missing": 341,
+  "started_at": "2026-12-03T02:32:00Z",
+  "status": "partial",
+  "top": [
+    "Extendable outlet tower stick (6 outlets + 4 USB)",
+    "2 ft LED birch spirit tree",
+    "28 W foldable solar phone charger",
+    "4-in-1 heated eye massager with music",
+    "500 W mini desk space heater"
+  ]
+}

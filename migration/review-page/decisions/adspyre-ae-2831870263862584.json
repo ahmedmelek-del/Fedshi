@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 8000,
+    "min": 6000,
+    "name": "Puffy 3D art pens",
+    "quality": "medium",
+    "request_id": "dfd9552f-bf5a-4c19-a289-f8e7441dffc9",
+    "ship": "air",
+    "ticket_id": "REQ-01039"
+  },
+  "status": "approved"
+}

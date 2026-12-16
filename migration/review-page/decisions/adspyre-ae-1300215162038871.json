@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 8000,
+    "min": 6000,
+    "name": "Shoe washing bag with inner brushes",
+    "quality": "medium",
+    "request_id": "23458f6b-b258-41cb-b68c-8239c5bdaef5",
+    "ship": "air",
+    "ticket_id": "REQ-00954"
+  },
+  "status": "approved"
+}

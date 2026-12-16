@@ -1,0 +1,62 @@
+{
+  "added": 55,
+  "agreement": {
+    "agree": 31,
+    "passed_but_skipped": 17,
+    "rejected_but_approved": 3,
+    "total": 51
+  },
+  "batch": "2026-11-27",
+  "batch_date": "2026-11-27",
+  "by_source": {
+    "amazon_ae_bestsellers": 3,
+    "amazon_ae_lane": 15,
+    "amazon_ae_new_releases": 5,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_lane": 4,
+    "amazon_sa_new_releases": 7,
+    "amazon_sa_season": 3,
+    "amazon_us_bestsellers": 3,
+    "amazon_us_new_releases": 5,
+    "inbox": 0,
+    "tiktok_us_top": 9
+  },
+  "coverage": {
+    "already_shown": 81,
+    "catalog_rejected": 169,
+    "crawled": 7807,
+    "judge_rejected": 2439,
+    "judged": 2489,
+    "not_judged": 0,
+    "passed": 50,
+    "rules_rejected": 5068
+  },
+  "finished_at": "2026-11-27T03:10:00Z",
+  "inbox_done": 0,
+  "lanes": {
+    "beauty_devices": {
+      "in_batch": 19,
+      "judged": 158
+    }
+  },
+  "learned": "You skipped all 3 toys the filter passed on 11-26, so toys now need a creative or skill angle. Hair and grooming devices are 7 of 7 skipped, but the beauty lane still reserves its quota.",
+  "message": "55 new cards (50 automatic passes + 5 shadow rejects). Every crawled item has a recorded decision.",
+  "problems": [
+    "The Amazon UAE Christmas search returned 0 items, and the Saudi Christmas items were common, bulky or already shown, so there is no Christmas pick today (last order date 6 Dec).",
+    "FastMoss (TikTok Shop) was rate-limited on 20 of 60 calls and the account now has 0 credits left. 396 TikTok products still came in.",
+    "Only 6 of the 50 passes score 3+ on every measure. The rest are ranking fill from weak lists (consumables, decor, device-specific items).",
+    "The beauty-devices lane trial puts 19 grooming devices among the 50 passes, though you have skipped 7 of 7 so far.",
+    "Some big-brand items came through (Ulike, DJI, EZVIZ, SwitchBot). The search words point the buyer to generic versions.",
+    "No new inbox items."
+  ],
+  "reasons_missing": 121,
+  "started_at": "2026-11-27T05:32:00+03:00",
+  "status": "partial",
+  "top": [
+    "360° rotating gap-cleaning brush with extendable handle",
+    "HY300 Pro mini projector with WiFi and Bluetooth",
+    "Card-size AI voice recorder (auto transcribe & summary)",
+    "IPL hair removal device with ice cooling",
+    "AI voice translator device, 165 languages, offline"
+  ]
+}

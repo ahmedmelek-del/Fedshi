@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-30T10:22:31.723Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-30T10:22:31.723Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Hidden camera detector (RF + lens finder)",
+    "quality": "medium",
+    "request_id": "7f394dc4-71d6-4c34-b386-0145afe580b2",
+    "ship": "air",
+    "ticket_id": "REQ-00810"
+  },
+  "status": "approved"
+}

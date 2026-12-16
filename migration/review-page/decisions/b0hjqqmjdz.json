@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 10400,
+    "min": 7600,
+    "name": "Rechargeable water-bottle dispenser pump",
+    "quality": "medium",
+    "request_id": "2d566e69-3a8f-4972-aea6-20a4157d6697",
+    "ship": "air",
+    "ticket_id": "REQ-00929"
+  },
+  "status": "approved"
+}

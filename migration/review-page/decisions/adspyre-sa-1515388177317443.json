@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:43:44.908Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 23400,
+    "min": 17300,
+    "name": "Triple-lens car dash cam with screen",
+    "quality": "medium",
+    "request_id": "cd85255a-8ed5-4285-b31f-4d586b63e75a",
+    "ship": "air",
+    "ticket_id": "REQ-01012"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 31000,
+    "min": 23000,
+    "name": "12V heated steering wheel cover",
+    "quality": "medium",
+    "request_id": "cf53fab0-dffd-41c1-b83d-0c1b16b065c3",
+    "ship": "air",
+    "ticket_id": "REQ-01080"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:45:47.033Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 25700,
+    "min": 19000,
+    "name": "Mytho Airlux heated hair brush",
+    "quality": "medium",
+    "request_id": "845a2e3f-d106-4699-a3d4-b9b761381547",
+    "ship": "air",
+    "ticket_id": "REQ-00970"
+  },
+  "status": "rejected"
+}

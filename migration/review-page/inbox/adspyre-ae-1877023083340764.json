@@ -1,0 +1,33 @@
+{
+  "adspyre": {
+    "ad_id": "1877023083340764",
+    "ads": null,
+    "category": "الصحة والعافية",
+    "competitors": null,
+    "country": "AE",
+    "date": "2026-12-09",
+    "days": null,
+    "group": 32,
+    "iraq_meta": {
+      "ads": 0,
+      "checked": "2026-12-12",
+      "pages": 6
+    },
+    "label": "Testing",
+    "product": "جهاز قياس ضغط الدم الذكي BloodCounter",
+    "product_en": "BloodCounter smart blood pressure monitor",
+    "source": "library",
+    "status": "active",
+    "sub_category": "مستلزمات صحية",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1877023083340764.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-ae-1417767156518691",
+  "note": "AdSpyre UAE: جهاز قياس ضغط الدم الذكي BloodCounter · الصحة والعافية · ad store: 32 videos in group, seen 2026-12-09, Testing · Meta Ad Library Iraq: 6 pages",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-ae-1417767156518691, 'Smart blood pressure monitor (zdeer)'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=1877023083340764"
+}

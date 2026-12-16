@@ -1,0 +1,31 @@
+{
+  "adspyre": {
+    "ad_id": "1519464740029761",
+    "ads": 4,
+    "category": "المنتجات الموسمية والهدايا",
+    "competitors": 3,
+    "country": "AE",
+    "days": 36,
+    "iraq_meta": {
+      "ads": 0,
+      "checked": "2026-12-12",
+      "pages": 0
+    },
+    "label": "Evergreen",
+    "product": "بطانية دافئة قابلة للارتداء تعمل بالبطارية",
+    "product_en": "Battery-heated wearable blanket",
+    "source": "trending",
+    "status": "active",
+    "sub_category": "الشتاء",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1519464740029761.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-ae-1589663309574018",
+  "note": "AdSpyre UAE: بطانية دافئة قابلة للارتداء تعمل بالبطارية · المنتجات الموسمية والهدايا · trending: 3 competitors, 4 ads, 36 days, Evergreen · Meta Ad Library Iraq: 0 pages",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-ae-1589663309574018, 'Battery-heated wearable blanket (Wrapsy)'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=1519464740029761"
+}

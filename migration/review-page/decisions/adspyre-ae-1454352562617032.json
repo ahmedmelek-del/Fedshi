@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:47:38.460Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 11500,
+    "min": 8500,
+    "name": "Flexible aluminium pot lids",
+    "quality": "medium",
+    "request_id": "746195dd-6174-4c67-a1f8-dccbae064549",
+    "ship": "air",
+    "ticket_id": "REQ-00960"
+  },
+  "status": "rejected"
+}

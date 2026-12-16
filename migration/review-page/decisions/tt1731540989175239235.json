@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:25:47.134Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:25:47.134Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Socket wrench extension set (1/4, 3/8, 1/2 inch)",
+    "quality": "medium",
+    "request_id": "0f225d1c-c337-4e7b-ab26-af421b7d0ef5",
+    "ship": "air",
+    "ticket_id": "REQ-00786"
+  },
+  "status": "approved"
+}

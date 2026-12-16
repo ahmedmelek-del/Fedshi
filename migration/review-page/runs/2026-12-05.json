@@ -1,0 +1,65 @@
+{
+  "added": 35,
+  "agreement": {
+    "agree": 223,
+    "total": 375
+  },
+  "batch": "2026-12-05",
+  "by_source": {
+    "amazon_ae_bestsellers": 3,
+    "amazon_ae_lane": 2,
+    "amazon_ae_new_releases": 5,
+    "amazon_ae_season": 3,
+    "amazon_sa_bestsellers": 4,
+    "amazon_sa_lane": 8,
+    "amazon_sa_new_releases": 3,
+    "amazon_sa_season": 2,
+    "amazon_us_bestsellers": 3,
+    "amazon_us_new_releases": 2,
+    "inbox": 0
+  },
+  "coverage": {
+    "catalog_rejected": 216,
+    "crawled": 10899,
+    "judged": 2882,
+    "not_judged": 0,
+    "passed": 30,
+    "rules_rejected": 7801
+  },
+  "finished_at": "2026-12-05T03:24:00Z",
+  "inbox_done": 0,
+  "lanes": {
+    "car_accessories": {
+      "in_batch": 0,
+      "judged": 130
+    },
+    "health_devices": {
+      "in_batch": 3,
+      "judged": 103
+    },
+    "home_organisation": {
+      "in_batch": 0,
+      "judged": 175
+    },
+    "power_winter": {
+      "in_batch": 5,
+      "judged": 80
+    }
+  },
+  "learned": "Only 9 of 80 cards on 12-03/12-04 were requested: he takes genuinely new small tech (sleep O2 ring, AI e-ink tablet, wearable breast pump) and skips upgrades of familiar categories (eye massagers 0/4, nebulisers 0/4, heaters 0/3, jump starters 0/3, Christmas lights 0/8, spice racks 0/4).",
+  "problems": [
+    "Thin day: of 2,882 judged items only 1 met every score; most of the crawl was product types already on the page, consumables, or Christmas decor (order-by date is tomorrow). Batch kept at the 30-item floor instead of 50, and many of the 30 are weak (wow 1-2): skip freely.",
+    "Car accessories and home organisation lanes produced nothing good enough today (0 in the batch); health lane only 3 of its 5 places.",
+    "FastMoss (TikTok Shop) paused as planned; inbox was empty."
+  ],
+  "reasons_missing": 421,
+  "started_at": "2026-12-05T02:32:00Z",
+  "status": "partial",
+  "top": [
+    "Arabic AI smart speaker with clock (Yasmina)",
+    "Digital Quran reading pen (8 GB)",
+    "Auto cut-off USB-C charging adapter",
+    "Music-sync smart colour bulb (E27)",
+    "Photo-display keychain tracker"
+  ]
+}

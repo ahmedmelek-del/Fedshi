@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 10400,
+    "min": 7600,
+    "name": "PopSketch 3D puff art pens (12 colours)",
+    "quality": "medium",
+    "request_id": "61bb3b9b-4aa3-4af3-ae04-067d7ff03389",
+    "ship": "air",
+    "ticket_id": "REQ-00947"
+  },
+  "status": "approved"
+}

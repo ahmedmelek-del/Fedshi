@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-04T20:47:45.407Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-04T20:47:45.407Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Wearable heated breast pump",
+    "quality": "medium",
+    "request_id": "144cc150-2b69-475c-96cf-dcb9ccab4593",
+    "ship": "air",
+    "ticket_id": "REQ-00841"
+  },
+  "status": "approved"
+}

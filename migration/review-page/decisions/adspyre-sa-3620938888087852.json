@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 11900,
+    "min": 8800,
+    "name": "Tungsten carbide rotary burr set",
+    "quality": "medium",
+    "request_id": "4357e4da-21bb-42f1-9309-0ebbe6e0ebf9",
+    "ship": "air",
+    "ticket_id": "REQ-01072"
+  },
+  "status": "approved"
+}

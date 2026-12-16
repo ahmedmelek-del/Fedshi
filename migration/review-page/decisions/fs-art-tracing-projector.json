@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-16T03:02:11.951418+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-16T03:02:11.951418+00:00",
+    "max": 16500,
+    "min": 12200,
+    "name": "Art tracing projector (phone arm, traces any picture onto paper)",
+    "quality": "medium",
+    "request_id": "f2c7ef00-a41b-4c1c-9719-777f939d1f23",
+    "ship": "air",
+    "ticket_id": "REQ-01094"
+  },
+  "status": "approved"
+}

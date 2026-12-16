@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:52:21.229Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 64400,
+    "min": 47600,
+    "name": "Cordless mini saw for cutting and engraving",
+    "quality": "medium",
+    "request_id": "7457ef33-7ae1-42dc-8539-507c4f46ec9d",
+    "ship": "air",
+    "ticket_id": "REQ-00917"
+  },
+  "status": "rejected"
+}

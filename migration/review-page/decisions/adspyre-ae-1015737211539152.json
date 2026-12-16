@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 28700,
+    "min": 21200,
+    "name": "Electric hot-air hair dryer brush",
+    "quality": "medium",
+    "request_id": "365b3589-ed53-4799-8800-cbc65b7e08d0",
+    "ship": "air",
+    "ticket_id": "REQ-00894"
+  },
+  "status": "approved"
+}

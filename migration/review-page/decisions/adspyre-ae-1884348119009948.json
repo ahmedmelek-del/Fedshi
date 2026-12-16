@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 350400,
+    "min": 259000,
+    "name": "Secretreza home IPL hair removal device",
+    "quality": "medium",
+    "request_id": "602cdaf9-c8a1-41bd-bbab-009d64b4c791",
+    "ship": "air",
+    "ticket_id": "REQ-00913"
+  },
+  "status": "approved"
+}

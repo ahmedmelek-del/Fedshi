@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 23400,
+    "min": 17300,
+    "name": "Precision screwdriver set in wooden case",
+    "quality": "medium",
+    "request_id": "c80808da-c4d8-4522-9b50-d72c71a31040",
+    "ship": "air",
+    "ticket_id": "REQ-00898"
+  },
+  "status": "approved"
+}

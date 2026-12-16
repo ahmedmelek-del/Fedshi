@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 27600,
+    "min": 20400,
+    "name": "TYMO automatic hair curler",
+    "quality": "medium",
+    "request_id": "f12dd905-70c3-4cdb-a8d5-9bda3c9631c8",
+    "ship": "air",
+    "ticket_id": "REQ-00925"
+  },
+  "status": "approved"
+}

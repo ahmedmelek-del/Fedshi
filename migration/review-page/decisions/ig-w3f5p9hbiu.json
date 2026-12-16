@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T03:16:04.048Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-24T03:16:04.048Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Ergonomic chair back support (lumbar)",
+    "quality": "medium",
+    "request_id": "30c4d4a1-9e96-472b-8c1d-1f98f68f1d9f",
+    "ship": "air",
+    "ticket_id": "REQ-00771"
+  },
+  "status": "approved"
+}

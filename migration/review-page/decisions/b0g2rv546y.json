@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-30T10:22:22.713Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-30T10:22:22.713Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Electric heated foot warmer pad",
+    "quality": "medium",
+    "request_id": "97a3249c-3516-47df-bd29-f68ed1b55ca3",
+    "ship": "air",
+    "ticket_id": "REQ-00808"
+  },
+  "status": "approved"
+}

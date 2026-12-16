@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 2700,
+    "min": 2000,
+    "name": "Electrical socket box repair plate set",
+    "quality": "medium",
+    "request_id": "379d5df7-7683-4ac5-920f-ef048aa88531",
+    "ship": "air",
+    "ticket_id": "REQ-00995"
+  },
+  "status": "approved"
+}

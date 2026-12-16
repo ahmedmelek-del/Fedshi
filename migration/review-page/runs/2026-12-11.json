@@ -1,0 +1,85 @@
+{
+  "added": 50,
+  "adspyre": {
+    "last_pull": null,
+    "sent_to_inbox": 34
+  },
+  "adspyre_saturated": 25,
+  "agreement": {
+    "agree": 347,
+    "total": 560
+  },
+  "batch": "2026-12-11",
+  "by_source": {
+    "adspyre_ae": 32,
+    "adspyre_sa": 2,
+    "amazon_ae_new_releases": 1,
+    "amazon_ae_season": 1,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_new_releases": 3,
+    "amazon_us_new_releases": 1,
+    "fb_ads_us": 4,
+    "fb_ads_watch": 3,
+    "tiktok_us_new": 1,
+    "tiktok_us_top": 1
+  },
+  "coverage": {
+    "catalog_rejected": 157,
+    "crawled": 7989,
+    "judged": 2576,
+    "not_judged": 0,
+    "passed": 11,
+    "rules_rejected": 5256
+  },
+  "echotik": {
+    "calls": 30,
+    "failed_calls": 1,
+    "products": 280
+  },
+  "finished_at": "2026-12-11T06:33:00+03:00",
+  "inbox_done": 34,
+  "learned": "Real tests: tools and light-show gadgets win, back-pain/comfort and heated beauty items fail. The first floor-only batch (12-10) got 3 of 9 requested vs 9% under the fill rule.",
+  "outcomes": {
+    "failed": 12,
+    "tested": 25,
+    "won": 13
+  },
+  "problems": [
+    "Only 11 of 2,576 judged items passed the quality floor (weak day, no filling); plus 34 AdSpyre items passed by rule",
+    "Amazon US best sellers: every list came back empty and the crawl was cut off at the time limit (0 items)",
+    "More like this: Amazon UAE/Saudi look-alike searches returned nothing and were cut off (0 look-alikes)",
+    "AdSpyre pull didn't run since unknown date (meta/adspyre_last missing): check the scheduled task on your PC (PC on, Chrome signed in to AdSpyre)",
+    "EchoTik: 1 of 30 API calls failed (HTTP 500), not a key problem",
+    "Instagram shop bedpillow.store refused the read (401)"
+  ],
+  "reasons_missing": 585,
+  "requested": {
+    "already": 0,
+    "no_photo": [],
+    "sent": 45,
+    "tickets": "REQ-00894 to REQ-00938"
+  },
+  "shops_added": [
+    "taveriax.com: 4.3, 8 products",
+    "pulseweek.com: 3.6, 8 products",
+    "quantifty.com: 3.5, 6 products",
+    "definitein.com: 3.5, 6 products",
+    "acssart.com: 3.0, 6 products"
+  ],
+  "started_at": "2026-12-11T05:33:00+03:00",
+  "status": "partial",
+  "tiktok": {
+    "after_rules": 119,
+    "apify": 75,
+    "crawled": 355,
+    "echotik": 280,
+    "in_batch": 2
+  },
+  "top": [
+    "Motorcycle angel-wings projection lights",
+    "8-piece TCT hole saw set for metal",
+    "Rotating ocean hologram projection lamp",
+    "Wire-free peephole video door viewer with screen",
+    "Rechargeable water-bottle dispenser pump"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:45:54.933Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 42900,
+    "min": 31700,
+    "name": "90-degree cordless screwdriver with bit holder",
+    "quality": "medium",
+    "request_id": "8827ede7-86e9-438f-8f61-58466e268ba5",
+    "ship": "air",
+    "ticket_id": "REQ-00980"
+  },
+  "status": "rejected"
+}

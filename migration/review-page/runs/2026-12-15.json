@@ -1,0 +1,86 @@
+{
+  "added": 61,
+  "adspyre": {
+    "last_pull": "2026-12-13T12:17:17Z",
+    "sent_to_inbox": 81
+  },
+  "adspyre_saturated": 5,
+  "agreement": {
+    "agree": 360,
+    "total": 618
+  },
+  "batch": "2026-12-15",
+  "by_source": {
+    "adspyre_ae": 20,
+    "adspyre_sa": 32,
+    "amazon_ae_new_releases": 1,
+    "amazon_ae_season": 1,
+    "amazon_sa_bestsellers": 1,
+    "amazon_us_bestsellers": 2,
+    "amazon_us_new_releases": 1,
+    "fb_ads_us": 2,
+    "fb_ads_watch": 1
+  },
+  "coverage": {
+    "catalog_rejected": 232,
+    "crawled": 9727,
+    "judged": 3109,
+    "not_judged": 0,
+    "passed": 4,
+    "rules_rejected": 6386
+  },
+  "echotik": {
+    "calls": 3,
+    "products": 0
+  },
+  "finished_at": "2026-12-15T03:14:31+00:00",
+  "inbox_done": 52,
+  "learned": "No new decisions from Ahmed since 12-14, so no new rules. Only 4 of 3,109 judged items passed the quality floor; most strong-looking items were repeats of types already on the page (OBD2 scanner, car HUD, hand warmers, boxing machine, 3D pen).",
+  "outcomes": {
+    "failed": 13,
+    "tested": 28,
+    "won": 15
+  },
+  "photos": {
+    "kept_ad_frame": 20,
+    "replaced": 32
+  },
+  "problems": [
+    "EchoTik API: HTTP 402 Payment Required on 3 calls (credits or plan used up, or key not saved): 0 TikTok items from EchoTik",
+    "Apify TikTok actor failed once (HTTP 400) inside the crawl; a retry worked: 78 TikTok Shop items crawled, 22 reached the judge, none passed",
+    "Instagram shop bedpillow.store refused the read (HTTP 401)",
+    "Weak day: only 4 non-AdSpyre items passed the quality floor (wow, mass, open all 3+); no weak items added to fill",
+    "20 AdSpyre cards kept the ad video frame as photo (no matching AliExpress listing)",
+    "3 AdSpyre items skipped as not air-shippable: leather repair pen (liquid dye), ThermaWrap heated blanket (about 3.4 kg volume), Air Magic Box (fragrance gel)"
+  ],
+  "reasons_missing": 666,
+  "requested": {
+    "already": 0,
+    "no_photo": [],
+    "sent": 56,
+    "tickets": "REQ-01026 to REQ-01081"
+  },
+  "shops_added": [
+    "loribeaut.com: 2.4, 5 products",
+    "bestemall.com: 2.4, 5 products",
+    "lifesparking.com: 2.4, 6 products",
+    "marssirace.com: 2.3, 4 products",
+    "livesans.com: 2.2, 3 products (air purifier, filtered showerhead, water purifier)",
+    "dropped (lowest score, list full at 60): sgfachar.com, wawairt.com, slimdescent.com, avolqira.com, devmindglow.com"
+  ],
+  "started_at": "2026-12-15T02:33:00Z",
+  "status": "partial",
+  "tiktok": {
+    "apify_products": 78,
+    "echotik_products": 0,
+    "judged": 22,
+    "passed": 0
+  },
+  "top": [
+    "LED shower head with water temperature display",
+    "Cordless heating belt for cramps with digital display",
+    "Silicone teething mitten (Fedshi test winner)",
+    "12V heated steering wheel cover",
+    "Puffy 3D art pens (AdSpyre UAE)"
+  ]
+}

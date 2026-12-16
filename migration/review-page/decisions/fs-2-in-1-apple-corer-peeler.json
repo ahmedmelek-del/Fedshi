@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-07T04:23:42.206Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-07T04:23:42.206Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Hand-crank apple peeler and corer",
+    "quality": "medium",
+    "request_id": "7cb85640-4ab7-4061-9617-a359aa002cdf",
+    "ship": "air",
+    "ticket_id": "REQ-00850"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 27200,
+    "min": 20100,
+    "name": "Book stand with lamp and clock",
+    "quality": "medium",
+    "request_id": "a314a684-bd17-452b-a466-4215cedbfb40",
+    "ship": "air",
+    "ticket_id": "REQ-01014"
+  },
+  "status": "approved"
+}

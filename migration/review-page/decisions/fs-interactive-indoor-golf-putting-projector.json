@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-07T04:23:35.168Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-07T04:23:35.168Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Indoor golf putting projector game",
+    "quality": "medium",
+    "request_id": "a0093768-e428-42b3-857b-64abd4f3af14",
+    "ship": "air",
+    "ticket_id": "REQ-00849"
+  },
+  "status": "approved"
+}

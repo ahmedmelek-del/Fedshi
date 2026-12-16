@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-02T06:14:29.576Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-02T06:14:29.576Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Battery heated socks (6000 mAh)",
+    "quality": "medium",
+    "request_id": "3d49f411-717f-474c-a719-ce4afb19f64f",
+    "ship": "air",
+    "ticket_id": "REQ-00825"
+  },
+  "status": "approved"
+}

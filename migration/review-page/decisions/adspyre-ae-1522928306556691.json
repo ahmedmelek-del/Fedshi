@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 25300,
+    "min": 18700,
+    "name": "Battling spinning tops toy set",
+    "quality": "medium",
+    "request_id": "c80ba552-5aa4-4bb3-b9e3-d4f7cc8f4397",
+    "ship": "air",
+    "ticket_id": "REQ-00964"
+  },
+  "status": "approved"
+}

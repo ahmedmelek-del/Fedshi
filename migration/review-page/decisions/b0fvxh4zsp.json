@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:26:08.982Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:26:08.982Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Universal socket wrench 7–19 mm (one tool, all sizes)",
+    "quality": "medium",
+    "request_id": "c790e6bd-ba2f-485e-b011-a70faa63375c",
+    "ship": "air",
+    "ticket_id": "REQ-00788"
+  },
+  "status": "approved"
+}

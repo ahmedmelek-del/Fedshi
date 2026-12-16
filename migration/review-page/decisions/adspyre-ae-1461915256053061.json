@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:44:55.922Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 8800,
+    "min": 6500,
+    "name": "Corner woodworking clamp",
+    "quality": "medium",
+    "request_id": "b7c0198f-27ee-4652-9828-32811fe8123b",
+    "ship": "air",
+    "ticket_id": "REQ-00961"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-25T04:27:25.077Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-25T04:27:25.077Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Mini rechargeable air pump with camping light",
+    "quality": "medium",
+    "request_id": "55be33a5-905e-4ce4-876d-e8bdc977f476",
+    "ship": "air",
+    "ticket_id": "REQ-00779"
+  },
+  "status": "approved"
+}

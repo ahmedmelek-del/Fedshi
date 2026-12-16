@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-25T04:26:38.044Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-25T04:26:38.044Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Baby sound machine & night light with routine timer",
+    "quality": "medium",
+    "request_id": "746a7a24-73e6-4a10-b847-42b76543a801",
+    "ship": "air",
+    "ticket_id": "REQ-00773"
+  },
+  "status": "approved"
+}

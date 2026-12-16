@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-16T03:02:11.951418+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-16T03:02:11.951418+00:00",
+    "max": 7700,
+    "min": 5700,
+    "name": "Rubik cube rose night light (twists into a glowing flower)",
+    "quality": "medium",
+    "request_id": "3b39479f-6a78-4345-b8ea-4e6d92bb213a",
+    "ship": "air",
+    "ticket_id": "REQ-01096"
+  },
+  "status": "approved"
+}

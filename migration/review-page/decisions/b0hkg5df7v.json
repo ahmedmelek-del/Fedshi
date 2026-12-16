@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-13T03:52:17.911Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:52:17.911Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Nasal strips for sleeping (60 pcs)",
+    "quality": "medium",
+    "request_id": "cf8aa3d0-b944-45f3-8f2e-620b5c738225",
+    "ship": "air",
+    "ticket_id": "REQ-01022"
+  },
+  "status": "approved"
+}

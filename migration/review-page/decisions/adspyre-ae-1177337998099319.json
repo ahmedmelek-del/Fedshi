@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 11100,
+    "min": 8200,
+    "name": "Electric nail trimmer with light",
+    "quality": "medium",
+    "request_id": "1fd450cf-3b18-4e34-b9c6-bf6f5bb40f2a",
+    "ship": "air",
+    "ticket_id": "REQ-00953"
+  },
+  "status": "approved"
+}

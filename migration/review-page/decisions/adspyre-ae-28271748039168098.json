@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 42600,
+    "min": 31400,
+    "name": "Car armrest box with cup and tissue holder",
+    "quality": "medium",
+    "request_id": "470ae112-f425-4652-8864-01add3660166",
+    "ship": "air",
+    "ticket_id": "REQ-00922"
+  },
+  "status": "approved"
+}

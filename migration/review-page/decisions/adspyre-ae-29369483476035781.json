@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 8800,
+    "min": 6500,
+    "name": "Filtered shower head",
+    "quality": "medium",
+    "request_id": "5f2101aa-ac14-48d1-9f1a-e7705f22f234",
+    "ship": "air",
+    "ticket_id": "REQ-00990"
+  },
+  "status": "approved"
+}

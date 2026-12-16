@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:51:54.243Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 1500,
+    "min": 1100,
+    "name": "Nib marker pen",
+    "quality": "medium",
+    "request_id": "40c3d5d1-9272-4167-8c68-d87380247dc7",
+    "ship": "air",
+    "ticket_id": "REQ-01002"
+  },
+  "status": "rejected"
+}

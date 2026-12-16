@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 10000,
+    "min": 7400,
+    "name": "Multipurpose kitchen scissors",
+    "quality": "medium",
+    "request_id": "3f0f8c93-a3c6-44c1-a4dc-4855b34d7ba4",
+    "ship": "air",
+    "ticket_id": "REQ-00952"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 48700,
+    "min": 36000,
+    "name": "Deep fry pot with draining basket",
+    "quality": "medium",
+    "request_id": "a27f70e2-3010-43e4-9a37-c3f215d9313f",
+    "ship": "air",
+    "ticket_id": "REQ-00924"
+  },
+  "status": "approved"
+}

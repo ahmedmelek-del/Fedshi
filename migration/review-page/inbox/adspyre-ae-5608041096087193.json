@@ -1,0 +1,28 @@
+{
+  "adspyre": {
+    "ad_id": "5608041096087193",
+    "ads": null,
+    "category": "المنزل والمطبخ",
+    "competitors": null,
+    "country": "AE",
+    "date": "2026-12-09",
+    "days": null,
+    "group": 3,
+    "label": "Winner",
+    "product": "جهاز تقطيع برunner أنليكر",
+    "product_en": "Vegetable slicer",
+    "source": "library",
+    "status": "active",
+    "sub_category": "أدوات التقطيع",
+    "thumb": "https://cdn.digitaladgate.com/thumb_5608041096087193.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-ae-1605809720585752",
+  "note": "AdSpyre UAE: جهاز تقطيع برunner أنليكر · المنزل والمطبخ · ad store: 3 videos in group, seen 2026-12-09, Winner",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-ae-1605809720585752, 'Multi-function vegetable and fruit cutter'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=5608041096087193"
+}

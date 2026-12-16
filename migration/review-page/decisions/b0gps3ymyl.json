@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:27:14.825Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:27:14.825Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Wearable AI note-taker wristband",
+    "quality": "medium",
+    "request_id": "ee04bf36-fda6-4fde-81c7-165ad18823bc",
+    "ship": "air",
+    "ticket_id": "REQ-00794"
+  },
+  "status": "approved"
+}

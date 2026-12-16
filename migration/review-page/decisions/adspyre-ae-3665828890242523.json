@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 32200,
+    "min": 23800,
+    "name": "Portable electric mini sewing machine",
+    "quality": "medium",
+    "request_id": "4315cea9-6ec4-49b2-8c8d-c86dc4511e6e",
+    "ship": "air",
+    "ticket_id": "REQ-01043"
+  },
+  "status": "approved"
+}

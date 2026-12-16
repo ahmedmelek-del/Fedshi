@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T03:14:29.115Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-24T03:14:29.115Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "OBD2 car fault-code scanner (plug-in)",
+    "quality": "medium",
+    "request_id": "dda4aea5-83de-4b12-9605-f3f8ab072816",
+    "ship": "air",
+    "ticket_id": "REQ-00765"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 42600,
+    "min": 31400,
+    "name": "White sports-car alarm clock",
+    "quality": "medium",
+    "request_id": "056dfb42-4e40-48a6-a20f-03a6438e5ab0",
+    "ship": "air",
+    "ticket_id": "REQ-00895"
+  },
+  "status": "approved"
+}

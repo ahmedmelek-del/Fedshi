@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T03:14:59.325Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-24T03:14:59.325Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Pocket rechargeable bakhour burner (Green Lion)",
+    "quality": "medium",
+    "request_id": "9b02164b-524d-4b9a-a3a2-9e0cb7f50209",
+    "ship": "air",
+    "ticket_id": "REQ-00767"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:46:33.229Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 3100,
+    "min": 2300,
+    "name": "Plantar fasciitis correction socks",
+    "quality": "medium",
+    "request_id": "24e108aa-2957-482f-8c5c-4e0ed8bb7b05",
+    "ship": "air",
+    "ticket_id": "REQ-00945"
+  },
+  "status": "rejected"
+}

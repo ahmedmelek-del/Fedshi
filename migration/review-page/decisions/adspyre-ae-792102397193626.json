@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:44:20.784Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 39900,
+    "min": 29500,
+    "name": "Neck and shoulder massager",
+    "quality": "medium",
+    "request_id": "1b927fc0-d41a-4a80-81a9-6cc9ea8f9080",
+    "ship": "air",
+    "ticket_id": "REQ-00999"
+  },
+  "status": "rejected"
+}
