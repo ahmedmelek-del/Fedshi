@@ -2,6 +2,7 @@
 -- v3 change: the bale filter matched 'باله' inside other words (e.g. 'بالهواء' = 'by air'), dropping real products
 -- such as AFUFC, AFUF2 and AFTTV. Bales are now matched as a whole word in the name, or by the bale grade code
 -- (TERA..TERD) in the SKU, which also catches bale names written without a space (e.g. 'رافبالة C').
+-- v3 also includes clothing (category 1, ملابس), agreed with Ahmed on 16 Dec 2026.
 -- Synced hourly into Supabase public.metabase_assortment_export by the edge function metabase-assortment-refresh.
 -- Changes from v1 (card_4216_v1.sql):
 --   1. Products without a row in analytics.product_image are no longer dropped. The photo is now the first image in
@@ -153,7 +154,7 @@ LEFT JOIN analytics_images ai
     ON ai.ProductFID = p.FID
 LEFT JOIN app_images api
     ON api.ProductID = p.ID
-WHERE p.CategoryID NOT IN (1, 2, 3, 4, 7, 8, 9, 10, 5)
+WHERE p.CategoryID NOT IN (2, 3, 4, 7, 8, 9, 10, 5)
   AND p.FakeDelete = 0
   AND v.FakeDelete = 0
 GROUP BY p.ID
