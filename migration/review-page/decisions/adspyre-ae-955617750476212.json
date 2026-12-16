@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 11900,
+    "min": 8800,
+    "name": "Christmas rotating projector",
+    "quality": "medium",
+    "request_id": "a6fe362c-f02e-45fa-8dc3-1151ab821891",
+    "ship": "air",
+    "ticket_id": "REQ-01044"
+  },
+  "status": "approved"
+}

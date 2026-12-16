@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 53700,
+    "min": 39700,
+    "name": "Window insulation film with tape",
+    "quality": "medium",
+    "request_id": "97ac9da0-9dd2-4446-9c8b-a57defeeb57c",
+    "ship": "air",
+    "ticket_id": "REQ-00955"
+  },
+  "status": "approved"
+}

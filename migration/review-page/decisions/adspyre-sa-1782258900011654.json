@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 11100,
+    "min": 8200,
+    "name": "Proteka Health product",
+    "quality": "medium",
+    "request_id": "f563650f-bd38-410f-a79e-5f5e272ee9bc",
+    "ship": "air",
+    "ticket_id": "REQ-01060"
+  },
+  "status": "approved"
+}

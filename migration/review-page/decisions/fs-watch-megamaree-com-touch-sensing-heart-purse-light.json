@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 3100,
+    "min": 2300,
+    "name": "Touch-sensing heart purse light",
+    "quality": "medium",
+    "request_id": "6bf903fd-87fa-433e-b8f9-1d81abe82a14",
+    "ship": "air",
+    "ticket_id": "REQ-01021"
+  },
+  "status": "approved"
+}

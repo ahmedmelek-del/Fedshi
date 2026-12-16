@@ -1,0 +1,33 @@
+{
+  "adspyre": {
+    "ad_id": "2085108995477517",
+    "ads": null,
+    "category": "الإلكترونيات",
+    "competitors": null,
+    "country": "AE",
+    "date": "2026-12-09",
+    "days": null,
+    "group": 90,
+    "iraq_meta": {
+      "ads": 0,
+      "checked": "2026-12-12",
+      "pages": 0
+    },
+    "label": "Potential",
+    "product": "حامل هاتف Statik Hypermount مغناطيسي بتفريغ",
+    "product_en": "Statik Hypermount magnetic phone mount",
+    "source": "library",
+    "status": "active",
+    "sub_category": "إكسسوارات هواتف",
+    "thumb": "https://cdn.digitaladgate.com/thumb_2085108995477517.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-ae-931043442644868",
+  "note": "AdSpyre UAE: حامل هاتف Statik Hypermount مغناطيسي بتفريغ · الإلكترونيات · ad store: 90 videos in group, seen 2026-12-09, Potential · Meta Ad Library Iraq: 0 pages",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-ae-931043442644868, 'Magnetic vacuum suction phone mount (HyperMount)'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=2085108995477517"
+}

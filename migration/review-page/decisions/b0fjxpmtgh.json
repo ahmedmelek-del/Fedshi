@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:26:58.222Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:26:58.222Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Electric nail drill 50,000 RPM with display",
+    "quality": "medium",
+    "request_id": "4c36a993-b4a0-413e-aa80-ac94d710a69b",
+    "ship": "air",
+    "ticket_id": "REQ-00792"
+  },
+  "status": "approved"
+}

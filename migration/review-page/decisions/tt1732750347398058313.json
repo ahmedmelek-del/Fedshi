@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:25:34.468Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:25:34.468Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "AI voice translator device, 165 languages, offline",
+    "quality": "medium",
+    "request_id": "5f8bc660-be26-4a68-b9b9-f90f40ddeee9",
+    "ship": "air",
+    "ticket_id": "REQ-00785"
+  },
+  "status": "approved"
+}

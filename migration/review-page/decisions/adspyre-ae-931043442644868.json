@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:43:10.686Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 8400,
+    "min": 6200,
+    "name": "Magnetic vacuum suction phone mount (HyperMount)",
+    "quality": "medium",
+    "request_id": "8d8e82dd-d7dc-44a1-8033-70922e2688c9",
+    "ship": "air",
+    "ticket_id": "REQ-01001"
+  },
+  "status": "rejected"
+}

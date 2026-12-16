@@ -1,0 +1,53 @@
+{
+  "added": 9,
+  "adspyre_saturated": 1,
+  "agreement": {
+    "agree": 339,
+    "total": 551
+  },
+  "batch": "2026-12-10",
+  "by_source": {
+    "amazon_ae_bestsellers": 1,
+    "amazon_ae_similar": 1,
+    "amazon_us_bestsellers": 1,
+    "fb_ads_us": 2,
+    "inbox": 2,
+    "similar_fb": 2
+  },
+  "coverage": {
+    "already_reviewed": 174,
+    "catalog_rejected": 208,
+    "crawled": 9778,
+    "judged": 3144,
+    "not_judged": 0,
+    "passed": 2,
+    "rules_rejected": 6252
+  },
+  "finished_at": "2026-12-10T05:57:00+03:00",
+  "inbox_done": 40,
+  "learned": "12-09 ended at 4 of 43 requested (9%), the weakest day, which supports the quality floor. Plain organisers lose even from the inbox; middling FreeSpyAds rows went 0 of 5; dent pullers are now shown 3+ times.",
+  "problems": [
+    "Weak day: only 2 of 3,144 judged items passed the quality floor (wow, mass, open all 3+). Most of today's pool was long-tail Amazon listings, consumables, tools and product types already shown. The batch is 2 picks + 2 of your inbox finds + 5 shadow rejects.",
+    "Instagram's image server is blocked for scheduled runs: 3 of your 6 reels couldn't be identified (Purebump, ZenLuz, one behind a login). They are marked skipped with a note; re-add them with a note or screenshot.",
+    "No correct photos for the 4 main cards: the AliExpress look-alikes showed different products, so the cards have no photo. Check the exact models in the reel or Ad Library links.",
+    "Bed rest pillow fits the 2 kg rule only if shipped vacuum-compressed (about 33x28x10 cm); check with the supplier.",
+    "Miswag searches worked, but its image server (cdn.miswag.me) is not on the network allowlist."
+  ],
+  "reasons_missing": 586,
+  "shops_added": [
+    "lunorael.com: 3.4, 7 products (sunshade cover, sink rack, sewing set)",
+    "decisivte.com: 3.0, 6 products (twist hose nozzle, security camera)",
+    "dailygote.com: 3.0, 7 products (repair adhesive, egg cracker)",
+    "enjoyaitlife.com: 2.8, 5 products (endoscope camera, water leak detector)",
+    "commendize.com: 2.8, 6 products (sunshade cover, bowl covers)",
+    "Instagram: go_potty_, playlark.us, snorinator, zenluz_oficial, bowlvuee (from your inbox reels)"
+  ],
+  "started_at": "2026-12-10T05:32:00+03:00",
+  "status": "done",
+  "top": [
+    "Transforming sphere jewelry box (Valentine's)",
+    "Bubble toy from @playlark.us reel (your find)",
+    "Shower head from @go_potty_ reel (your find)",
+    "Bed backrest reading pillow with arms"
+  ]
+}

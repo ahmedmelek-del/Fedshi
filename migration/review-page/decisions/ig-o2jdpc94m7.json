@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T03:15:16.323Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-24T03:15:16.323Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Smart dhikr / tasbih counter ring",
+    "quality": "medium",
+    "request_id": "43e7f1cd-3a33-4c4c-b22b-f0655868d57b",
+    "ship": "air",
+    "ticket_id": "REQ-00768"
+  },
+  "status": "approved"
+}

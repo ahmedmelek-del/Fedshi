@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:28:05.817Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:28:05.816Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Car door lock shock-absorber pads (4 pcs)",
+    "quality": "medium",
+    "request_id": "b9cfdbc7-8636-4d9f-b38e-1818e2c3458c",
+    "ship": "air",
+    "ticket_id": "REQ-00797"
+  },
+  "status": "approved"
+}

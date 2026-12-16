@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:49:01.697Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 8000,
+    "min": 6000,
+    "name": "Warm cashmere knee warmer socks",
+    "quality": "medium",
+    "request_id": "e5e93fc6-1f8f-41ab-86c5-6e4b72afda5b",
+    "ship": "air",
+    "ticket_id": "REQ-00946"
+  },
+  "status": "rejected"
+}

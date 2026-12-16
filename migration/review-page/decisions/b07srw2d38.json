@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-02T06:13:55.081Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-02T06:13:55.080Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Smart wearable posture trainer (app)",
+    "quality": "medium",
+    "request_id": "73e348a5-7e54-4b40-bdb1-8d0dbafba78d",
+    "ship": "air",
+    "ticket_id": "REQ-00822"
+  },
+  "status": "approved"
+}

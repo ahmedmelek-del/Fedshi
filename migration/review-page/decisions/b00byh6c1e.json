@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-02T06:14:02.671Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-02T06:14:02.671Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Car seat gap filler (2) with dash pad",
+    "quality": "medium",
+    "request_id": "7afde15b-93d4-44ea-bfc0-8ce3f420a1e6",
+    "ship": "air",
+    "ticket_id": "REQ-00823"
+  },
+  "status": "approved"
+}

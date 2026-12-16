@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 11500,
+    "min": 8500,
+    "name": "Pocket cordless mini hair curler",
+    "quality": "medium",
+    "request_id": "89d0ff5c-b32d-4935-80d7-da3b817c9b4f",
+    "ship": "air",
+    "ticket_id": "REQ-00951"
+  },
+  "status": "approved"
+}

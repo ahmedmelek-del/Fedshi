@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:47:55.619Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 11900,
+    "min": 8800,
+    "name": "JisuLife handheld fan",
+    "quality": "medium",
+    "request_id": "3c236933-1c81-42fa-9aea-15eeda9641ab",
+    "ship": "air",
+    "ticket_id": "REQ-01008"
+  },
+  "status": "rejected"
+}

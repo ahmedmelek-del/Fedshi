@@ -1,0 +1,51 @@
+{
+  "added": 47,
+  "added_today_total": 47,
+  "batch": "2026-11-23",
+  "by_source": {
+    "amazon_ae_bestsellers": 3,
+    "amazon_ae_new_releases": 7,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_new_releases": 3,
+    "amazon_us_bestsellers": 1,
+    "amazon_us_new_releases": 1,
+    "inbox": 0
+  },
+  "finished_at": "2026-11-23T07:49:00Z",
+  "inbox_done": 0,
+  "learned": "No new decisions since this morning (still 74, 62 without reasons), so the taste notes are unchanged.",
+  "previous_attempt": {
+    "added": 25,
+    "finished_at": "2026-11-23T03:55:59Z",
+    "problems": [
+      "Couldn't save to GitHub (repo not attached to the scheduled task). Fixed: runs no longer need GitHub.",
+      "Too many kids' toys and pet items. Fixed: new rules."
+    ],
+    "started_at": "2026-11-23T03:45:50Z",
+    "status": "partial"
+  },
+  "problems": [
+    "47 of 50 items today, over three passes (25 this morning, then 20, then 2). Today's Amazon lists ran out of new, on-taste items, so no weak ones were added.",
+    "Fixed for tomorrow: Amazon US best sellers added to the daily crawl, Gulf photos load from a working server, and runs no longer get asked to save to GitHub."
+  ],
+  "reasons_missing": 62,
+  "second_attempt": {
+    "added": 20,
+    "finished_at": "2026-11-23T07:47:30Z",
+    "started_at": "2026-11-23T07:22:36Z",
+    "status": "partial",
+    "top": [
+      "Twist chicken shredder tool",
+      "6-inch mini cordless chainsaw",
+      "Smart car scent diffuser with starry-sky roof projector",
+      "Filtered high-pressure shower head (hard water)",
+      "Portable rechargeable electric shattaf (travel bidet)"
+    ]
+  },
+  "started_at": "2026-11-23T07:46:46Z",
+  "status": "partial",
+  "top": [
+    "OBD2 car fault-code scanner (plug-in)",
+    "Automatic garden watering timer (tap)"
+  ]
+}

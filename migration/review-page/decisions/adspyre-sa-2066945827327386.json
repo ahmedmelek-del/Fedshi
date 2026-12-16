@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:45:22.474Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 8800,
+    "min": 6500,
+    "name": "Sonmol anti-choking rescue device",
+    "quality": "medium",
+    "request_id": "8673db92-8dc3-4d88-a4e8-76a909b6ff5d",
+    "ship": "air",
+    "ticket_id": "REQ-01015"
+  },
+  "status": "rejected"
+}

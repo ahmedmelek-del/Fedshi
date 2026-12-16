@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:46:01.129Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 15700,
+    "min": 11600,
+    "name": "Car-to-dragon transforming toy",
+    "quality": "medium",
+    "request_id": "e302da57-08f8-4ce3-908e-38e53bdacf25",
+    "ship": "air",
+    "ticket_id": "REQ-00992"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:49:14.485Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 1900,
+    "min": 1400,
+    "name": "Herbal ear-ringing and insomnia patches",
+    "quality": "medium",
+    "request_id": "d28a835f-4373-41a0-a8df-cd595d7c8be2",
+    "ship": "air",
+    "ticket_id": "REQ-00962"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-22T13:23:26.735Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [
+    "demo",
+    "problem",
+    "mass",
+    "season"
+  ],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-22T13:23:26.735Z",
+    "max": 9000,
+    "min": 4000,
+    "name": "Rechargeable pump + vacuum storage bags (travel set)",
+    "quality": "medium",
+    "request_id": "fac96b73-e132-479c-acf9-633a2f533fbe",
+    "ship": "air",
+    "ticket_id": "REQ-00757"
+  },
+  "status": "approved"
+}

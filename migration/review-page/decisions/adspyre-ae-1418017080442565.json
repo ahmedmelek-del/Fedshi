@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 17200,
+    "min": 12800,
+    "name": "Electric hair straightening comb",
+    "quality": "medium",
+    "request_id": "8287bc97-8afa-4b50-bea5-ddd6eb995531",
+    "ship": "air",
+    "ticket_id": "REQ-00903"
+  },
+  "status": "approved"
+}

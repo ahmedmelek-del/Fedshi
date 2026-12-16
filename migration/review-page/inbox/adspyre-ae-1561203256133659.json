@@ -1,0 +1,31 @@
+{
+  "adspyre": {
+    "ad_id": "1561203256133659",
+    "ads": 6,
+    "category": "الأطفال والرضع",
+    "competitors": 2,
+    "country": "AE",
+    "days": 47,
+    "iraq_meta": {
+      "ads": 0,
+      "checked": "2026-12-12",
+      "pages": 0
+    },
+    "label": "Evergreen",
+    "product": "كتاب تفاعلي Leveled Reading للأطفال",
+    "product_en": "Leveled Reading interactive book for kids",
+    "source": "trending",
+    "status": "active",
+    "sub_category": "ألعاب تعليمية",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1561203256133659.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-ae-3335620046826551",
+  "note": "AdSpyre UAE: كتاب تفاعلي Leveled Reading للأطفال · الأطفال والرضع · trending: 2 competitors, 6 ads, 47 days, Evergreen · Meta Ad Library Iraq: 0 pages",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-ae-3335620046826551, 'Interactive word-family reading book set for kids'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=1561203256133659"
+}

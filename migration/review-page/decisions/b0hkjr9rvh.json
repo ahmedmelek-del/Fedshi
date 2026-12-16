@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T03:15:53.698Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-24T03:15:53.698Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Vibrating silent alarm wristband",
+    "quality": "medium",
+    "request_id": "6c9e2984-f13a-4513-8215-a7a4ff712abe",
+    "ship": "air",
+    "ticket_id": "REQ-00770"
+  },
+  "status": "approved"
+}

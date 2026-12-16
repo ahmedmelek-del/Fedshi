@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:48:09.532Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 13000,
+    "min": 9600,
+    "name": "Men's electric shaver",
+    "quality": "medium",
+    "request_id": "064078e6-2a12-4be3-8926-a32cf8c2a64a",
+    "ship": "air",
+    "ticket_id": "REQ-00976"
+  },
+  "status": "rejected"
+}

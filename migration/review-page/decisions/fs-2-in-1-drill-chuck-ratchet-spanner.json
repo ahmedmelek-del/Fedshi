@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 10400,
+    "min": 7600,
+    "name": "2-in-1 drill chuck ratchet spanner",
+    "quality": "medium",
+    "request_id": "8cbe0ff7-5968-4f85-b7b7-8720634f5da5",
+    "ship": "air",
+    "ticket_id": "REQ-00931"
+  },
+  "status": "approved"
+}

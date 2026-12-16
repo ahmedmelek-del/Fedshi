@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-04T20:47:50.894Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-04T20:47:50.894Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Extendable outlet tower stick (6 outlets + 4 USB)",
+    "quality": "medium",
+    "request_id": "30ba0035-74a6-49bd-80e5-f1aaf744fa7a",
+    "ship": "air",
+    "ticket_id": "REQ-00842"
+  },
+  "status": "approved"
+}

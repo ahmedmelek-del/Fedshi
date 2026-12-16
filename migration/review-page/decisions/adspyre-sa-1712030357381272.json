@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 15300,
+    "min": 11300,
+    "name": "Electric foot callus remover",
+    "quality": "medium",
+    "request_id": "dc943908-ebc0-4fc6-a6c3-8643eccd214e",
+    "ship": "air",
+    "ticket_id": "REQ-01013"
+  },
+  "status": "approved"
+}

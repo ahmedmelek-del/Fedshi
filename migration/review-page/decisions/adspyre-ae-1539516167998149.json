@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:50:18.551Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 3100,
+    "min": 2300,
+    "name": "Silicone moisturizing gel foot socks",
+    "quality": "medium",
+    "request_id": "b2112f74-2103-4496-8b7b-3baab5c013be",
+    "ship": "air",
+    "ticket_id": "REQ-00965"
+  },
+  "status": "rejected"
+}

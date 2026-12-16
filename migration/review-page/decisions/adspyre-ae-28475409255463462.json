@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T03:12:37.738258+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-15T03:12:37.738258+00:00",
+    "max": 18400,
+    "min": 13600,
+    "name": "TYMO hair waver styling iron",
+    "quality": "medium",
+    "request_id": "ce3697f2-9646-42c0-b829-fbc56c694de6",
+    "ship": "air",
+    "ticket_id": "REQ-01040"
+  },
+  "status": "approved"
+}

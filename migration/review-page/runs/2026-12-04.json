@@ -1,0 +1,65 @@
+{
+  "added": 45,
+  "agreement": {
+    "agree": 171,
+    "total": 296
+  },
+  "batch": "2026-12-04",
+  "by_source": {
+    "amazon_ae_bestsellers": 2,
+    "amazon_ae_lane": 11,
+    "amazon_ae_new_releases": 1,
+    "amazon_sa_lane": 9,
+    "amazon_sa_new_releases": 4,
+    "amazon_sa_season": 3,
+    "amazon_us_bestsellers": 9,
+    "amazon_us_new_releases": 6,
+    "inbox": 0
+  },
+  "coverage": {
+    "already_shown": 170,
+    "catalog_rejected": 231,
+    "crawled": 10759,
+    "judged": 2867,
+    "not_judged": 0,
+    "passed": 40,
+    "rules_rejected": 7491
+  },
+  "finished_at": "2026-12-04T06:33:00+03:00",
+  "inbox_done": 0,
+  "lanes": {
+    "car_accessories": {
+      "in_batch": 5,
+      "judged": 152
+    },
+    "health_devices": {
+      "in_batch": 6,
+      "judged": 78
+    },
+    "home_organisation": {
+      "in_batch": 2,
+      "judged": 121
+    },
+    "power_winter": {
+      "in_batch": 7,
+      "judged": 117
+    }
+  },
+  "learned": "No new decisions since 2 Dec (the 3 Dec batch of 35 is still unreviewed), so the rules are unchanged. The judge applied them more strictly: tyre inflators, heating pads, phone mounts, car LED kits and plain racks were rejected as types already shown and skipped.",
+  "problems": [
+    "Only 40 picks plus 5 shadow rejects, not 50: just 12 items met every score, so the batch was cut at 40 instead of being filled with weak items.",
+    "The car-accessories lane has no strong items left: its last picks (steering-wheel locks, sunshade, fibre-optic light kit) are weak and are there only for the lane quota.",
+    "Home organisation lane: 7 of 12 Amazon UAE searches returned no results, so that lane had fewer items to judge.",
+    "3 Dec batch (35 cards) still has no decisions, so agreement did not move (171 of 296)."
+  ],
+  "reasons_missing": 341,
+  "started_at": "2026-12-04T05:32:00+03:00",
+  "status": "partial",
+  "top": [
+    "RGB LED flying disc",
+    "Eye massager with heat and cooling",
+    "Cordless engraving pen with 30 bits",
+    "Heated eye massager with vibration",
+    "App-controlled Christmas tree lights (400 LEDs)"
+  ]
+}

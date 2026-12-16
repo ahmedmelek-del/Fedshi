@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 22600,
+    "min": 16700,
+    "name": "Konka portable electric shaver",
+    "quality": "medium",
+    "request_id": "6e360dac-5bf8-4804-913b-6f542a67fd28",
+    "ship": "air",
+    "ticket_id": "REQ-00915"
+  },
+  "status": "approved"
+}

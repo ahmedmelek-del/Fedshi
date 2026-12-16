@@ -1,0 +1,48 @@
+{
+  "added": 6,
+  "agreement": {
+    "agree": 334,
+    "total": 540
+  },
+  "batch": "2026-12-09",
+  "by_source": {
+    "amazon_ae_bestsellers": 1,
+    "amazon_sa_season": 1,
+    "amazon_us_bestsellers": 1,
+    "fb_ads_us": 2,
+    "fb_ads_watch": 1,
+    "ig_shops": 0,
+    "inbox": 0
+  },
+  "coverage": {
+    "catalog_rejected": 215,
+    "crawled": 9467,
+    "judged": 3016,
+    "not_judged": 0,
+    "passed": 1,
+    "rules_rejected": 6236
+  },
+  "extra": true,
+  "finished_at": "2026-12-09T13:37:00+03:00",
+  "inbox_done": 0,
+  "learned": "This morning's batch: 3 of 32 decided requested (gold rose, puff pens, under-desk cable tray); 1 of 20 lane items requested, which confirms ending the lanes. Items with wow or mass at 2 or below went 0 for 24.",
+  "problems": [
+    "Extra afternoon pass under the 9 Dec rules: only 1 of 3,016 judged items met the quality floor (wow, mass and open all 3+), so 1 pick plus 5 shadow rejects were added. This morning's 37 cards already took the best of today's crawl; most strong-looking items were types already shown.",
+    "The water dispenser pump (Fedshi ghost-test winner, open 4) was rejected because the rechargeable water-jug pump is already on the page.",
+    "Amazon US best sellers: office products and lawn & garden came back empty even after a retry.",
+    "Miswag worked (2 searches, none failed). No inbox items. FastMoss paused (not a failure)."
+  ],
+  "reasons_missing": 589,
+  "shops_added": [
+    "thefortunately.com: score 6.0, 13 products (twist hose nozzle, AA emergency phone charger)",
+    "preciousrare.com: score 5.2, 11 products (mini robot figurine, repair adhesive)",
+    "literalous.com: score 3.9, 8 products",
+    "volkynx.com: score 3.7, 6 products (sink organiser rack, battery disconnect switch)",
+    "wordmindglow.com: score 3.6, 12 products (endoscope camera, shower head holder)"
+  ],
+  "started_at": "2026-12-09T12:53:00+03:00",
+  "status": "partial",
+  "top": [
+    "Car trim clip removal pliers (Fedshi ghost-test winner, new test by rivlume.com)"
+  ]
+}

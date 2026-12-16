@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-16T03:02:11.951418+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-16T03:02:11.951418+00:00",
+    "max": 16900,
+    "min": 12500,
+    "name": "Rechargeable automatic electric jar opener with display",
+    "quality": "medium",
+    "request_id": "b73b5b3f-305f-447a-86d8-3e17bd04b661",
+    "ship": "air",
+    "ticket_id": "REQ-01093"
+  },
+  "status": "approved"
+}

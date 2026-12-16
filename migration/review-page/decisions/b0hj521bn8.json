@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T03:14:19.611Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-24T03:14:19.611Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Large electric heating pad for back pain (76×40 cm)",
+    "quality": "medium",
+    "request_id": "9d150f63-5716-4c1a-a6d3-9b770795c883",
+    "ship": "air",
+    "ticket_id": "REQ-00764"
+  },
+  "status": "approved"
+}

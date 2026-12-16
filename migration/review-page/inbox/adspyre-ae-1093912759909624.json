@@ -1,0 +1,26 @@
+{
+  "adspyre": {
+    "ad_id": "1093912759909624",
+    "ads": 2,
+    "category": "الجمال والعناية الشخصية",
+    "competitors": 2,
+    "country": "AE",
+    "days": 52,
+    "label": "Evergreen",
+    "product": "جوارب سيليكون ترطيب القدم",
+    "product_en": "Silicone moisturizing foot socks",
+    "source": "trending",
+    "status": "active",
+    "sub_category": "العناية بالبشرة",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1093912759909624.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-ae-1539516167998149",
+  "note": "AdSpyre UAE: جوارب سيليكون ترطيب القدم · الجمال والعناية الشخصية · trending: 2 competitors, 2 ads, 52 days, Evergreen",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-ae-1539516167998149, 'Silicone moisturizing gel foot socks'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=1093912759909624"
+}

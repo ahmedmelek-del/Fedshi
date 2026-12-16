@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 9600,
+    "min": 7100,
+    "name": "Oroskin facial cleansing device",
+    "quality": "medium",
+    "request_id": "7908b283-7d71-471c-b122-f13f5a07b8e8",
+    "ship": "air",
+    "ticket_id": "REQ-00902"
+  },
+  "status": "approved"
+}

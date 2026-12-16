@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 21100,
+    "min": 15600,
+    "name": "25-piece broken screw extractor set",
+    "quality": "medium",
+    "request_id": "01583724-59c7-4a4a-a1fd-571fc222bcad",
+    "ship": "air",
+    "ticket_id": "REQ-00935"
+  },
+  "status": "approved"
+}

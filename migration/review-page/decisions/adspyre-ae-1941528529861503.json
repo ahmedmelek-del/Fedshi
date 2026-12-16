@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:44:04.612Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 13000,
+    "min": 9600,
+    "name": "Nissan GT-R alarm clock with sound and light",
+    "quality": "medium",
+    "request_id": "0f2463a5-267c-4096-aef1-f28c2c957eb3",
+    "ship": "air",
+    "ticket_id": "REQ-00981"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-30T10:59:03.096Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-30T10:59:03.096Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Phone distraction blocker (NFC screen-time brick)",
+    "quality": "medium",
+    "request_id": "1141e0b2-1f27-4636-8790-0c8390d126ae",
+    "ship": "air",
+    "ticket_id": "REQ-00817"
+  },
+  "status": "approved"
+}

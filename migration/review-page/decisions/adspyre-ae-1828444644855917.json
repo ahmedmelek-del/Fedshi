@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 8000,
+    "min": 6000,
+    "name": "Zigzag fabric scissors",
+    "quality": "medium",
+    "request_id": "5d16ff71-b129-425f-b1ad-0e12de9e83c1",
+    "ship": "air",
+    "ticket_id": "REQ-00912"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-13T12:17:17Z",
+  "iraq_list": 456,
+  "problems": [
+    "Saudi trending page showed only 10 cards (5 readable, 5 locked)",
+    "Some inbox items look like liquids or powders that the air-shipping filter did not drop (e.g. mouthwash, glue, drain granules)"
+  ],
+  "read": {
+    "AE": 213,
+    "IQ": 275,
+    "SA": 197
+  },
+  "sent_to_inbox": 81
+}

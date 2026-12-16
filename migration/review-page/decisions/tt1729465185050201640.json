@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-30T10:21:38.005Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-30T10:21:38.005Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Rechargeable electric hot-water bottle",
+    "quality": "medium",
+    "request_id": "a9e428b0-fdeb-4458-ad94-13da43e68fc8",
+    "ship": "air",
+    "ticket_id": "REQ-00806"
+  },
+  "status": "approved"
+}

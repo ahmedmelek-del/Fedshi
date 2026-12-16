@@ -1,0 +1,57 @@
+{
+  "added": 35,
+  "agreement": {
+    "agree": 293,
+    "total": 473
+  },
+  "batch": "2026-12-08",
+  "by_source": {
+    "amazon_ae_new_releases": 1,
+    "amazon_ae_season": 1,
+    "amazon_sa_lane": 1,
+    "amazon_sa_new_releases": 4,
+    "amazon_sa_season": 2,
+    "amazon_us_bestsellers": 1,
+    "amazon_us_new_releases": 2,
+    "fb_ads_newstore": 0,
+    "fb_ads_us": 18,
+    "fb_ads_watch": 5,
+    "ig_shops": 0,
+    "inbox": 0
+  },
+  "coverage": {
+    "catalog_rejected": 287,
+    "crawled": 12797,
+    "judged": 3360,
+    "not_judged": 0,
+    "passed": 30,
+    "rules_rejected": 9150
+  },
+  "finished_at": "2026-12-08T06:13:00+03:00",
+  "inbox_done": 0,
+  "learned": "12-07 batch: 12 of 37 requested (32%), best since 11-29. US Facebook-ads rows won 10 of 22 vs Amazon 2 of 15; projector games, clever kitchen mechanisms and cheap visible car upgrades are on-taste.",
+  "problems": [
+    "Thin day: only about 10 of 3,360 judged items are strong (wow 3+ and open 3+), so the batch is 30 picks + 5 shadow checks instead of 50. The lower half is weak; skip freely.",
+    "Most strong FreeSpyAds and Instagram-shop items today were types already on the page (projector games, heated gloves, self-stirring mug), so they were held back.",
+    "Two projector hunting games were rejected: the controller is a toy gun (customs risk).",
+    "AliExpress search was rate-limited: prices for only 18 of 35 cards, and 4 cards have no photo. FreeSpyAds photos are look-alikes: check the exact model.",
+    "Small crawl gaps: Amazon US best sellers beauty, arts-crafts and pc lists came back empty; Amazon UAE Valentine search returned 0.",
+    "Lanes: 481 trial items judged (health 113, car 116, power/winter 84, home 168), only 1 made the batch. Consider ending the health and home-organisation trials early.",
+    "Some Amazon titles contain line breaks and split sheet lines; the fragments were marked not_product."
+  ],
+  "reasons_missing": 522,
+  "shops_added": [
+    "storevibee.com: score 41.5, 76 products (egg cracking tool, windshield cleaner)",
+    "pawndify.com: score 35.9, 66 products",
+    "cresomall.com: score 33.6, 66 products"
+  ],
+  "started_at": "2026-12-08T05:33:00+03:00",
+  "status": "partial",
+  "top": [
+    "AI translation smart audio glasses",
+    "Clip-on egg shell opener",
+    "Wall repair roller brush",
+    "Light-up basketball reflex trainer pads",
+    "Preserved rose dome jewelry box (Valentine's)"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "adspyre": {
+    "ad_id": "1305019945035726",
+    "ads": 26,
+    "category": "الجمال والعناية الشخصية",
+    "competitors": 12,
+    "country": "AE",
+    "date": "",
+    "days": 50,
+    "group": null,
+    "iraq_meta": {
+      "ads": 0,
+      "checked": "2026-12-12",
+      "pages": 0
+    },
+    "label": "Evergreen",
+    "photo": "",
+    "product": "جهاز تجعيد الشعر الأوتوماتيكي TYMO",
+    "product_en": "TYMO automatic hair curler (2nd ad)",
+    "source": "trending",
+    "status": "active",
+    "sub_category": "أجهزة تجميل",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1305019945035726.jpg"
+  },
+  "at": "2026-12-12T10:48:00Z",
+  "by": "adspyre",
+  "done_at": "2026-12-13",
+  "image": null,
+  "merged_into": "adspyre-ae-1428363459146856",
+  "note": "AdSpyre UAE: جهاز تجعيد الشعر الأوتوماتيكي TYMO · الجمال والعناية الشخصية · trending: 12 competitors, 26 ads, 50 days, Evergreen · Meta Ad Library Iraq: 0 pages",
+  "note_run": "Same product as another AdSpyre ad in this pull (adspyre-ae-1428363459146856, 'TYMO automatic rotating hair curler'): shown and requested through that card (one card per product)",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=1305019945035726"
+}

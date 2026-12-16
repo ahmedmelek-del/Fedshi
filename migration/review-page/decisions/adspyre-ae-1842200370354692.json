@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 6100,
+    "min": 4500,
+    "name": "Knee pain relief warming socks",
+    "quality": "medium",
+    "request_id": "ba3a8279-d46a-490d-9aa7-349c6c9e2fb8",
+    "ship": "air",
+    "ticket_id": "REQ-00978"
+  },
+  "status": "approved"
+}

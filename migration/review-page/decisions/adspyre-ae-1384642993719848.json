@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 31400,
+    "min": 23200,
+    "name": "Travel compression bags with electric pump",
+    "quality": "medium",
+    "request_id": "3387b10b-15b2-445a-a9e4-d18c0f44c209",
+    "ship": "air",
+    "ticket_id": "REQ-00956"
+  },
+  "status": "approved"
+}

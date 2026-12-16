@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-27T08:27:04.115Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-27T08:27:04.115Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Fascia massage ring (mini muscle recovery)",
+    "quality": "medium",
+    "request_id": "e7df8070-cf8f-4145-8059-414792e8ad6d",
+    "ship": "air",
+    "ticket_id": "REQ-00793"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:44:47.562Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 44800,
+    "min": 33200,
+    "name": "Home resistance-band exercise device",
+    "quality": "medium",
+    "request_id": "f1b43e5e-1297-4f9c-8862-c14128cb7d32",
+    "ship": "air",
+    "ticket_id": "REQ-01007"
+  },
+  "status": "rejected"
+}

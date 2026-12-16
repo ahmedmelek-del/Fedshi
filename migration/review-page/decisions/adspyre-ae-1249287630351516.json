@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 33700,
+    "min": 24900,
+    "name": "Electric finger rehab training glove",
+    "quality": "medium",
+    "request_id": "2376d553-4960-4cd0-98b4-e42c32f94dd9",
+    "ship": "air",
+    "ticket_id": "REQ-00899"
+  },
+  "status": "approved"
+}

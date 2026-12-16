@@ -1,0 +1,27 @@
+{
+  "adspyre": {
+    "ad_id": "1077327815269603",
+    "ads": 4,
+    "category": "السيارات",
+    "competitors": 3,
+    "country": "AE",
+    "date": "",
+    "days": 38,
+    "group": null,
+    "label": "Evergreen",
+    "photo": "",
+    "product": "قلم إصلاح وصبغ الجلد",
+    "source": "trending",
+    "status": "active",
+    "sub_category": "إكسسوارات السيارات",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1077327815269603.jpg"
+  },
+  "at": "2026-12-13T12:17:17Z",
+  "by": "adspyre",
+  "done_at": "2026-12-15",
+  "image": null,
+  "note": "AdSpyre UAE: قلم إصلاح وصبغ الجلد · السيارات · trending: 3 competitors, 4 ads, 38 days, Evergreen",
+  "reason": "not air-shippable: liquid dye/paint in the pen",
+  "status": "skipped",
+  "url": "https://www.facebook.com/ads/library/?id=1077327815269603"
+}

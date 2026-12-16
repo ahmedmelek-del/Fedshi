@@ -1,0 +1,80 @@
+{
+  "added": 9,
+  "adspyre": {
+    "last_pull": "2026-12-13T12:17:17Z",
+    "sent_to_inbox": 81
+  },
+  "adspyre_saturated": 2,
+  "agreement": {
+    "agree": 360,
+    "total": 618
+  },
+  "batch": "2026-12-16",
+  "by_source": {
+    "amazon_us_new_releases": 1,
+    "fb_ads_us": 2,
+    "fb_ads_watch": 1,
+    "shadow_rejects": 5
+  },
+  "coverage": {
+    "catalog_rejected": 226,
+    "crawled": 8813,
+    "judged": 2787,
+    "not_judged": 0,
+    "passed": 4,
+    "rules_rejected": 5800
+  },
+  "echotik": {
+    "calls": 3,
+    "products": 0
+  },
+  "finished_at": "2026-12-16T03:02:57+00:00",
+  "inbox_done": 0,
+  "learned": "No new decisions from Ahmed since 12-14, so no new rules. One new test result: multi-purpose kitchen scissors failed (0 orders), confirming plain kitchen tools lose; 15 of 29 tests won.",
+  "outcomes": {
+    "failed": 14,
+    "tested": 29,
+    "won": 15
+  },
+  "photos": {
+    "kept_ad_frame": 0,
+    "replaced": 0
+  },
+  "problems": [
+    "EchoTik API: HTTP 402 Payment Required on all 3 calls (credits or plan used up): 0 TikTok items from EchoTik. Needs a top-up or plan check, not a key.",
+    "Apify TikTok actor timed out 3 times inside the 280-second limit (HTTP 400 run-failed); a longer run (20-minute limit) succeeded: 49 TikTok Shop items, 22 reached the judge, none passed. The 280 s timeout in echotik_source.py is now too short.",
+    "AdSpyre pull didn't run since 2026-12-13 (62 hours ago, limit 54): check the scheduled task on your PC (PC on, Chrome signed in to AdSpyre). No AdSpyre items in the inbox today.",
+    "Instagram shop bedpillow.store refused the read (HTTP 401): ask Claude to allow bedpillow.store or drop it.",
+    "Weak day: only 4 of 2,787 judged items passed the quality floor (wow, mass, open all 3+); no weak items added to fill. Most strong-looking rows were types already on the page (fitness/floor projectors, endoscope, nail clippers, cardboard cutter, neck light, HUD, air duster).",
+    "Judging note: low-signal lines (low-review Amazon rows, consumables, accessories) were scored by rule-based defaults; FreeSpyAds, Instagram-shop, TikTok and stronger rows were read one by one."
+  ],
+  "reasons_missing": 666,
+  "requested": {
+    "already": 0,
+    "no_photo": [],
+    "sent": 4,
+    "tickets": "REQ-01093 to REQ-01096"
+  },
+  "shops_added": [
+    "rushbat.com: 3.4, 6 products (dryer vent cleaner kit, bag sealer)",
+    "naivetu.com: 3.4, 5 products (cord tightening tool, card reader, precision tool kit)",
+    "kindynature.com: 2.4, 5 products",
+    "gridsparkl.com: 2.1, 4 products",
+    "angelgolife.com: 2.1, 3 products (jump starter, impact wrench)",
+    "dropped (lowest score, list full at 60): probablei.com, literalous.com, noraviax.com, hexibii.com, indetailwith.com"
+  ],
+  "started_at": "2026-12-16T02:33:00Z",
+  "status": "partial",
+  "tiktok": {
+    "apify_products": 49,
+    "echotik_products": 0,
+    "judged": 22,
+    "passed": 0
+  },
+  "top": [
+    "Rubik cube rose night light (Valentine gift)",
+    "Art tracing projector",
+    "Rechargeable automatic electric jar opener",
+    "Mini double-headed ratchet wrench"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-22T13:26:21.836Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [
+    "open",
+    "value",
+    "demo"
+  ],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-22T13:26:21.836Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Green cross-line laser level with tripod",
+    "quality": "medium",
+    "request_id": "d60604d9-d295-4ab5-b9d1-4edd4751978a",
+    "ship": "air",
+    "ticket_id": "REQ-00758"
+  },
+  "status": "approved"
+}

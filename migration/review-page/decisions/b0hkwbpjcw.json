@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-25T04:27:00.439Z",
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-11-25T04:27:00.439Z",
+    "max": 25000,
+    "min": 11700,
+    "name": "Smart snore stopper (vibration)",
+    "quality": "medium",
+    "request_id": "be872ccd-e909-4812-abe7-f02d74d50bb0",
+    "ship": "air",
+    "ticket_id": "REQ-00776"
+  },
+  "status": "approved"
+}

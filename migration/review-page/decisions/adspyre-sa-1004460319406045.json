@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 6900,
+    "min": 5100,
+    "name": "Diamond-pattern metal adhesive wall sticker",
+    "quality": "medium",
+    "request_id": "7b4fac4c-ec6d-49d6-afbf-f03c19bc7dca",
+    "ship": "air",
+    "ticket_id": "REQ-01004"
+  },
+  "status": "approved"
+}

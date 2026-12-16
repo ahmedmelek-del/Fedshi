@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:52:06.613Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-12T03:22:29.401330+00:00",
+    "max": 24100,
+    "min": 17800,
+    "name": "Zero-swing offset extension wrench (gear-driven, 1/2 in)",
+    "quality": "medium",
+    "request_id": "b31509f5-b549-4f14-b305-b36fba8b6c34",
+    "ship": "air",
+    "ticket_id": "REQ-00940"
+  },
+  "status": "rejected"
+}

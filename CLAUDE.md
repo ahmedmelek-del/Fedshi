@@ -66,6 +66,7 @@ Ahmed moved this work to a new Claude account (a different organization).
   - Runs must not put the funnel key in commands or environment variables; delete `/root/.fedshi` at the end of a run.
 - **Data:**
   - `item_requests`: only the review page's Send button and the daily run's `auto_filter.py request` step (funnel function `sourcing_request`, Ahmed's choice on 10 Dec: send every filter pass) create rows. Never insert into the table directly. Photos of funnel requests still `pending_review` may be corrected (Ahmed, 11 Dec): the run does it through `sourcing_request_photo`, and Claude may update `image_url` directly on Ahmed's request.
+  - Quick requests (Ahmed, 16 Dec): the review page's "Quick request" box sends a photo + name straight to `item_requests` through `public.sourcing_quick_request` (postgres only, not anon). The photo is stored in the `item-images` bucket by the edge function `quick-request-photo`, which only uploads for a request row created in the last 10 minutes that points at that exact path.
   - Card photos: ad video frames are replaced by a checked AliExpress listing photo (`product_photo.py`, enforced by `seed.py`).
   - Never touch other Commercial Platform tables beyond what the funnel uses.
   - Never overwrite existing items or decisions on the review page.

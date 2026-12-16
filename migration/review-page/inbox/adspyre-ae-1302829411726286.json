@@ -1,0 +1,24 @@
+{
+  "adspyre": {
+    "ad_id": "1302829411726286",
+    "ads": 38,
+    "category": "السيارات",
+    "competitors": 15,
+    "country": "AE",
+    "days": 120,
+    "label": "Evergreen",
+    "product": "حامل هاتف متعدد الاستخدامات Hypermount",
+    "sub_category": "إكسسوارات السيارات",
+    "thumb": "https://cdn.digitaladgate.com/thumb_1302829411726286.jpg"
+  },
+  "at": "2026-12-09T14:46:35Z",
+  "batch": "2026-12-11",
+  "by": "adspyre",
+  "done_at": "2026-12-11",
+  "image": null,
+  "note": "AdSpyre UAE: حامل هاتف متعدد الاستخدامات Hypermount · السيارات · 15 competitors, 38 ads, 120 days, Evergreen",
+  "prev_reason": "phone holders are a skip type (0 of 4 on the page, 0 of 9 ghost tests); 15 competitors in UAE",
+  "reopened": "Ahmed 10 Dec: AdSpyre items are skipped only if not air-shippable",
+  "status": "done",
+  "url": "https://www.facebook.com/ads/library/?id=1302829411726286"
+}

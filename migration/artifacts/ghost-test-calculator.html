@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International Ghost Test Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: inputs left, verdict right on wide screens; rules and quick reference below */
+  --bg: #F4F6F8; --surface: #FFFFFF; --ink: #14202B; --muted: #5B6B78; --line: #DCE2E8;
+  --accent: #0B6E99; --accent-soft: #E3F1F8;
+  --good: #1F7A4D; --good-soft: #E4F3EA; --bad: #B3261E; --bad-soft: #FBE7E5; --warn: #A3570B; --warn-soft: #FBEEDC;
+  --display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F161C; --surface: #17212A; --ink: #E6EDF2; --muted: #93A3B0; --line: #2A3743;
+    --accent: #4FB3E0; --accent-soft: #15303F; --good: #5CC98E; --good-soft: #163327;
+    --bad: #F08A80; --bad-soft: #3A1C1A; --warn: #E8A55A; --warn-soft: #3A2A16; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F161C; --surface: #17212A; --ink: #E6EDF2; --muted: #93A3B0; --line: #2A3743;
+  --accent: #4FB3E0; --accent-soft: #15303F; --good: #5CC98E; --good-soft: #163327;
+  --bad: #F08A80; --bad-soft: #3A1C1A; --warn: #E8A55A; --warn-soft: #3A2A16; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+main { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; display: grid; gap: 20px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; line-height: 1.2; }
+h2 { font-size: 17px; margin-bottom: 12px; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.top { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+.field { display: grid; gap: 4px; margin-bottom: 14px; }
+.field label { font-size: 13px; color: var(--muted); font-weight: 500; }
+.field input { font: 600 17px var(--body); font-variant-numeric: tabular-nums; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: 100%; }
+.field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hint { font-size: 12.5px; color: var(--muted); }
+.verdict { border-radius: 12px; padding: 18px 20px; border: 2px solid var(--line); }
+.verdict.winner { border-color: var(--good); background: var(--good-soft); }
+.verdict.loser { border-color: var(--bad); background: var(--bad-soft); }
+.verdict.keep { border-color: var(--accent); background: var(--accent-soft); }
+.v-label { font: 700 28px/1.15 var(--display); }
+.winner .v-label { color: var(--good); } .loser .v-label { color: var(--bad); } .keep .v-label { color: var(--accent); }
+.v-action { font-weight: 600; margin-top: 2px; }
+.v-why { margin: 8px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat .l { font-size: 12px; color: var(--muted); }
+.stat .n { font: 700 20px var(--display); font-variant-numeric: tabular-nums; }
+.watch { margin: 14px 0 0; padding-left: 18px; }
+.watch li { margin: 3px 0; }
+.warnbox { background: var(--warn-soft); border-radius: 10px; padding: 10px 14px; margin-top: 14px; font-size: 14px; }
+.warnbox b { color: var(--warn); }
+.rules { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: r; }
+.rules li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; }
+.rules li::before { counter-increment: r; content: counter(r); font: 700 13px var(--display); color: var(--accent); background: var(--accent-soft); border-radius: 6px; text-align: center; padding: 2px 0; }
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+tr.low td { color: var(--warn); }
+@media (max-width: 760px) { .top { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>International ghost test calculator</h1>
+    <p class="sub">China items · $20 a day · pass at 15+ placed orders and net ROAS 3 within 3 days · stricter early stops than local</p>
+  </header>
+
+  <div class="top">
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h">Campaign today</h2>
+      <div class="field"><label for="margin">Profit per order (IQD)</label><input id="margin" type="number" inputmode="numeric" min="0" step="500" value="20000"><span class="hint">Reseller profit on one order, set when the test is created</span></div>
+      <div class="field"><label for="spend">Spend so far ($)</label><input id="spend" type="number" inputmode="decimal" min="0" step="0.5" value="22"></div>
+      <div class="field"><label for="orders">Placed orders so far</label><input id="orders" type="number" inputmode="numeric" min="0" step="1" value="6"></div>
+      <div class="field"><label for="rate">IQD per $1</label><input id="rate" type="number" inputmode="numeric" min="1" step="10" value="1600"></div>
+    </section>
+
+    <section aria-live="polite" aria-labelledby="v-h">
+      <h2 id="v-h" class="sr" style="position:absolute;left:-9999px">Verdict</h2>
+      <div class="verdict keep" id="verdict">
+        <div class="v-label" id="v-label">Keep running</div>
+        <div class="v-action" id="v-action">Check again tomorrow</div>
+        <p class="v-why" id="v-why"></p>
+        <div class="stats">
+          <div class="stat"><div class="l">Net ROAS now</div><div class="n" id="s-roas">–</div></div>
+          <div class="stat"><div class="l">Spend cap</div><div class="n" id="s-cap">–</div></div>
+          <div class="stat"><div class="l">Net $ per order</div><div class="n" id="s-p">–</div></div>
+        </div>
+        <ul class="watch" id="watch"></ul>
+      </div>
+      <div class="warnbox" id="lowm" hidden></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="ru-h">
+    <h2 id="ru-h">The rules, in the order the calculator checks them</h2>
+    <ol class="rules">
+      <li><span><b>Winner:</b> 15 or more placed orders <b>and</b> net ROAS 3 or more → stop and raise the purchase request.</span></li>
+      <li><span><b>Early stop 1:</b> 0 orders after $10 spent → loser.</span></li>
+      <li><span><b>Early stop 2:</b> fewer than 4 orders after $20 spent (end of day 1) → loser.</span></li>
+      <li><span><b>Spend cap:</b> the spend at which 15 orders give exactly net ROAS 3, at most $60 (3 days). Reached without a win → loser.</span></li>
+      <li><span><b>Halfway check:</b> once half the cap is spent, net ROAS must be at least 2.25 (75% of target), or → loser.</span></li>
+      <li><span>Otherwise <b>keep running</b> at $20 a day. No retests: a borderline item counts as a loser.</span></li>
+    </ol>
+    <p class="hint" style="margin:12px 0 0">Net ROAS = placed orders × profit per order in $ × 0.7 ÷ spend. The 0.7 covers the 30% COD rejection.</p>
+  </section>
+
+  <section class="card" aria-labelledby="qr-h">
+    <h2 id="qr-h">Quick reference by margin</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Profit per order</th><th>Spend cap</th><th>Halfway check at</th><th>Orders needed by then</th><th>Orders needed by the cap</th></tr></thead>
+        <tbody id="qr"></tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin:10px 0 0" id="qr-note"></p>
+  </section>
+</main>
+<script>
+// International ghost-test verdict. Shared by the page and the test script.
+const RULES = {
+  target: 3.0,        // net ROAS target
+  minOrders: 15,      // placed orders needed to pass
+  delivery: 0.7,      // 30% COD rejection
+  daily: 20,          // $ per day
+  maxSpend: 60,       // 3 days x $20
+  zeroStop: 10,       // 0 orders at $10+ = failed
+  day1Spend: 20,      // fewer than 4 orders at $20+ = failed
+  day1Orders: 4,
+  pace: 0.75          // after half the cap, net ROAS must be >= 75% of target
+};
+
+function verdict({ margin, rate, spend, orders }) {
+  const p = margin / rate * RULES.delivery;                      // net $ per placed order
+  const cap = Math.min(RULES.maxSpend, RULES.minOrders * p / RULES.target);
+  const half = cap / 2;
+  const roas = spend > 0 ? orders * p / spend : 0;
+  const lowMargin = cap < 2 * RULES.daily;                       // can't run 2 full days
+  const base = { p, cap, half, roas, lowMargin };
+  const eps = 1e-9;
+
+  if (orders >= RULES.minOrders && roas >= RULES.target - eps)
+    return { ...base, v: 'winner', why: `${orders} orders at net ROAS ${roas.toFixed(2)}: both bars met.` };
+  if (orders === 0 && spend >= RULES.zeroStop - eps)
+    return { ...base, v: 'loser', why: `No orders after $${RULES.zeroStop}.` };
+  if (orders < RULES.day1Orders && spend >= RULES.day1Spend - eps)
+    return { ...base, v: 'loser', why: `Fewer than ${RULES.day1Orders} orders after $${RULES.day1Spend} (end of day 1).` };
+  if (spend >= cap - eps) {
+    const why = orders >= RULES.minOrders
+      ? `${orders} orders, but net ROAS ${roas.toFixed(2)} is under ${RULES.target}.`
+      : `Reached the $${cap.toFixed(2)} cap with ${orders} orders. Past the cap, 15 orders can no longer give net ROAS ${RULES.target}.`;
+    return { ...base, v: 'loser', why };
+  }
+  if (spend >= half - eps && roas < RULES.target * RULES.pace - eps)
+    return { ...base, v: 'loser', why: `Halfway check: net ROAS ${roas.toFixed(2)} is under ${(RULES.target * RULES.pace).toFixed(2)} after $${half.toFixed(2)}.` };
+  return { ...base, v: 'keep', why: 'No stop rule has been hit yet.' };
+}
+
+
+const $ = id => document.getElementById(id);
+const usd = x => '$' + x.toFixed(2);
+const iqd = x => Math.round(x).toLocaleString('en-US') + ' IQD';
+
+function num(id) { const v = parseFloat($(id).value); return Number.isFinite(v) && v >= 0 ? v : 0; }
+
+function render() {
+  const inp = { margin: num('margin'), rate: num('rate') || 1600, spend: num('spend'), orders: Math.floor(num('orders')) };
+  const r = verdict(inp);
+  const labels = {
+    winner: ['Winner', 'Stop the test and raise the purchase request'],
+    loser: ['Loser', 'Stop the campaign now'],
+    keep: ['Keep running', 'Keep $20 a day and check again with the next spend']
+  };
+  $('verdict').className = 'verdict ' + r.v;
+  $('v-label').textContent = labels[r.v][0];
+  $('v-action').textContent = labels[r.v][1];
+  $('v-why').textContent = r.why;
+  $('s-roas').textContent = inp.spend > 0 ? r.roas.toFixed(2) : '–';
+  $('s-cap').textContent = usd(r.cap);
+  $('s-p').textContent = usd(r.p);
+
+  const w = [];
+  if (r.v === 'keep') {
+    if (inp.orders === 0 && inp.spend < RULES.zeroStop) w.push(`Stop at $${RULES.zeroStop} if there are still no orders.`);
+    if (inp.orders < RULES.day1Orders && inp.spend < RULES.day1Spend) w.push(`Needs ${RULES.day1Orders} orders by $${RULES.day1Spend}, or stop.`);
+    if (inp.spend < r.half) w.push(`By ${usd(r.half)}: needs ${Math.ceil(RULES.target * RULES.pace * r.half / r.p - 1e-9)} orders (net ROAS 2.25).`);
+    w.push(`By ${usd(r.cap)}: needs ${RULES.minOrders} orders to win.`);
+    if (inp.orders >= RULES.minOrders) w.push(`Already at ${inp.orders} orders: it wins once net ROAS reaches 3.`);
+  }
+  $('watch').innerHTML = w.map(t => `<li>${t}</li>`).join('');
+
+  const lm = $('lowm');
+  if (r.lowMargin) {
+    const floor = 2 * RULES.daily * RULES.target / RULES.minOrders / RULES.delivery * inp.rate;
+    lm.hidden = false;
+    lm.innerHTML = `<b>Low margin:</b> the cap is under $40, so this item can't run 2 full days. Items under about ${iqd(floor)} profit per order should be dropped at the filter.`;
+  } else lm.hidden = true;
+
+  const margins = [15000, 18000, 20000, 25000, 30000, 35000];
+  $('qr').innerHTML = margins.map(m => {
+    const x = verdict({ margin: m, rate: inp.rate, spend: 0, orders: 0 });
+    const need = Math.ceil(RULES.target * RULES.pace * x.half / x.p - 1e-9);
+    return `<tr class="${x.lowMargin ? 'low' : ''}"><td>${iqd(m)}</td><td>${usd(x.cap)}</td><td>${usd(x.half)}</td><td>${need}</td><td>${RULES.minOrders}</td></tr>`;
+  }).join('');
+  $('qr-note').textContent = `At ${inp.rate.toLocaleString('en-US')} IQD per $1. Rows in amber can't run 2 full days. Every item also stops at 0 orders by $10, or fewer than 4 orders by $20.`;
+}
+['margin', 'spend', 'orders', 'rate'].forEach(id => $(id).addEventListener('input', render));
+render();
+</script>
+</body>
+</html>

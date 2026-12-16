@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 25000,
+    "min": 11700,
+    "name": "Colour-matching light game for kids",
+    "quality": "medium",
+    "request_id": "89b46741-92f3-4395-8166-4a4145a8ea92",
+    "ship": "air",
+    "ticket_id": "REQ-00998"
+  },
+  "status": "approved"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 2700,
+    "min": 2000,
+    "name": "Metal tea strainer with cleaning brush",
+    "quality": "medium",
+    "request_id": "8fe48741-f2cd-4667-9496-1f61392257ce",
+    "ship": "air",
+    "ticket_id": "REQ-00942"
+  },
+  "status": "approved"
+}

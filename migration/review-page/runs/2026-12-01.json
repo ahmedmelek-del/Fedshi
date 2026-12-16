@@ -1,0 +1,58 @@
+{
+  "added": 35,
+  "agreement": {
+    "agree": 134,
+    "total": 218
+  },
+  "batch": "2026-12-01",
+  "batch_date": "2026-12-01",
+  "by_source": {
+    "amazon_ae_bestsellers": 3,
+    "amazon_ae_lane": 1,
+    "amazon_ae_new_releases": 4,
+    "amazon_ae_season": 2,
+    "amazon_sa_bestsellers": 1,
+    "amazon_sa_new_releases": 7,
+    "amazon_sa_season": 6,
+    "amazon_us_bestsellers": 5,
+    "amazon_us_new_releases": 6,
+    "inbox": 0,
+    "tiktok_fastmoss": 0
+  },
+  "coverage": {
+    "already_reviewed": 155,
+    "catalog_rejected": 157,
+    "crawled": 7610,
+    "judge_rejected": 2319,
+    "judged": 2349,
+    "not_judged": 0,
+    "passed": 30,
+    "rules_rejected": 4949
+  },
+  "finished_at": "2026-12-01T02:53:00Z",
+  "inbox_done": 0,
+  "lanes": {
+    "beauty_devices": {
+      "in_batch": 1,
+      "judged": 15
+    }
+  },
+  "learned": "11-30 was the weakest batch (8 of 41 requested); niche is now a hard rule (12 skips, no counter-example). Your own inbox finds did best (4 of 6), and middling filter passes (wow 2-3) mostly get skipped.",
+  "message": "35 new cards (30 filter passes + 5 shadow rejects). A thin day: few strong items, and TikTok Shop (FastMoss) is out of credits.",
+  "problems": [
+    "TikTok Shop source (FastMoss) failed: the account has 0 credits left, so no TikTok items today. Top up FastMoss credits to bring it back.",
+    "Today's Amazon lists were thin: every one of 2,349 judged items was rated weak, and most of the strong ones were types you have already seen (smart telescope, AI recorder, xenon flash, heated shawl). So the batch is the 30-item minimum, not 50, and only about 4-6 cards are worth a real look.",
+    "Gulf seasonal searches returned nothing for Saudi Christmas and UAE Ramadan, and the Saudi beauty-lane search was empty.",
+    "Supabase catalog call failed once with a server error (HTTP 500) and worked on retry."
+  ],
+  "reasons_missing": 263,
+  "started_at": "2026-12-01T02:32:00Z",
+  "status": "partial",
+  "top": [
+    "Thumb-size 4K POV action camera (magnetic, hands-free)",
+    "Giant inflatable Christmas ornament balls (2 x 60 cm)",
+    "Golden moon & star Ramadan string light",
+    "Tabletop smokeless mini fire pit",
+    "Plug-in flying insect trap"
+  ]
+}

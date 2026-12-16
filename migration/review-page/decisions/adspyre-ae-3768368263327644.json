@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:29:32.225275+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 18000,
+    "min": 13300,
+    "name": "Adjustable plumbing wrench set",
+    "quality": "medium",
+    "request_id": "0af7b8ff-4d95-4f51-89da-e5f6bcaaa9f5",
+    "ship": "air",
+    "ticket_id": "REQ-00994"
+  },
+  "status": "approved"
+}

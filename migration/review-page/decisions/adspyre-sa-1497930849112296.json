@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-13T03:50:23.663Z",
+  "auto": true,
+  "by": "u_6TBvCZeG_29wl7715BuasA",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-13T03:29:32.225275+00:00",
+    "max": 25000,
+    "min": 11700,
+    "name": "Black sequin women's dress",
+    "quality": "medium",
+    "request_id": "5582d588-a4ad-43cf-8b8d-867c932b4305",
+    "ship": "air",
+    "ticket_id": "REQ-01011"
+  },
+  "status": "rejected"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T03:30:19.352714+00:00",
+  "auto": true,
+  "by": "auto",
+  "note": "Auto-requested by the daily run (filter pass)",
+  "reasons": [],
+  "sent": {
+    "already_existed": false,
+    "at": "2026-12-11T03:30:19.352714+00:00",
+    "max": 3100,
+    "min": 2300,
+    "name": "Variable-focus adjustable glasses",
+    "quality": "medium",
+    "request_id": "1157697a-c741-4622-af70-75c356bddba1",
+    "ship": "air",
+    "ticket_id": "REQ-00909"
+  },
+  "status": "approved"
+}
