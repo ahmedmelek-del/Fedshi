@@ -121,6 +121,17 @@ main .wrap { padding-block: 16px 40px; display: grid; gap: 12px; }
 .addbox button:disabled { opacity: .55; }
 .addbox .fine { margin: 0; font-size: 12px; color: var(--muted); }
 .addbox .fine[data-tone="err"] { color: var(--stop); }
+.quick { border-color: var(--go); }
+.quick summary { color: var(--go); }
+.quick .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quick select, .quick input[type="number"] { width: 100%; min-width: 0; font: 14px var(--font-body); padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.quick .pick { display: grid; place-items: center; gap: 4px; min-height: 120px; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 14px; cursor: pointer; text-align: center; padding: 10px; }
+.quick .pick img { max-height: 180px; max-width: 100%; border-radius: 6px; }
+.quick .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.quick button.go { background: var(--go); color: var(--surface); width: 100%; justify-self: stretch; }
+.quick .more summary { font-size: 13px; font-weight: 500; color: var(--muted); }
+.quick .more { display: grid; gap: 8px; }
+.quick .fine[data-tone="ok"] { color: var(--go); font-weight: 600; font-size: 14px; }
 .inbox { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
 .inbox li { font-size: 13px; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
 .inbox li a { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
@@ -177,6 +188,32 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
 <main>
   <div class="wrap">
+    <details class="addbox quick" id="quickbox">
+      <summary>Quick request: send an item to the Commercial Platform now</summary>
+      <form id="quickForm" novalidate>
+        <label class="pick" id="qPick" for="qPhoto"><span id="qPickText">Tap to add a screenshot or photo<br><small>(or paste one here)</small></span>
+          <input type="file" id="qPhoto" accept="image/*"></label>
+        <label class="fld" for="qName"><span>Item name</span>
+          <input type="text" id="qName" placeholder="e.g. Magnetic phone holder for car" autocomplete="off"></label>
+        <label class="fld" for="qLink"><span>Link where you saw it (optional)</span>
+          <input type="url" id="qLink" inputmode="url" placeholder="https://www.instagram.com/reel/…" autocomplete="off"></label>
+        <details class="more">
+          <summary>Price, quality, shipping (defaults: 11,700–25,000 IQD landed, medium, air)</summary>
+          <div class="row2">
+            <label class="fld" for="qMin"><span>Lowest landed (IQD)</span><input type="number" id="qMin" min="0" value="11700"></label>
+            <label class="fld" for="qMax"><span>Highest landed (IQD)</span><input type="number" id="qMax" min="0" value="25000"></label>
+          </div>
+          <div class="row2">
+            <label class="fld" for="qQuality"><span>Expected quality</span><select id="qQuality"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option><option value="none">No preference</option></select></label>
+            <label class="fld" for="qShip"><span>Shipping</span><select id="qShip"><option value="air">Air</option><option value="sea">Sea</option><option value="land">Land</option><option value="none">No preference</option></select></label>
+          </div>
+          <label class="fld" for="qNote"><span>Note for the buyers (optional)</span>
+            <input type="text" id="qNote" placeholder="e.g. 2M views, sold out in the US"></label>
+        </details>
+        <button type="submit" class="go" id="qBtn">Send as International Request</button>
+        <p class="fine" id="qMsg" role="status">Goes straight to the Commercial Platform, like the Submit Item form. The same link is never sent twice.</p>
+      </form>
+    </details>
     <div class="runline" id="runline" data-tone="muted">Checking the daily run…</div>
     <details class="addbox" id="funnel">
       <summary>Automatic filter: coverage and agreement</summary>
@@ -523,12 +560,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   function renderInbox(rows) {
     const list = $("inboxList");
     list.replaceChildren();
-    const pending = rows.filter(r => r.status !== "done");
+    const pending = rows.filter(r => r.status === "new");
     $("inboxCount").textContent = pending.length ? "· " + pending.length + " waiting for the next run" : "";
     rows.slice(0, 15).forEach(r => {
       const label = r.url || r.note || "Photo";
       const link = r.url ? el("a", { href: r.url, target: "_blank", rel: "noopener", text: label }) : el("span", { text: label });
-      list.append(el("li", {}, el("span", { class: "tag" + (r.status === "done" ? " done" : ""), text: r.status === "done" ? "in queue" : r.status === "skipped" ? "not usable" : "waiting" }), link));
+      list.append(el("li", {}, el("span", { class: "tag" + (r.status === "done" || r.status === "sent" ? " done" : ""), text: r.status === "sent" ? "sent " + (r.ticket_id || "") : r.status === "done" ? "in queue" : r.status === "skipped" ? "not usable" : "waiting" }), link));
     });
   }
   $("addForm").addEventListener("submit", async e => {
@@ -556,6 +593,79 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
         "Couldn't add it. Check your connection and try again.";
     } finally { btn.disabled = false; }
   });
+
+  // ---- Quick request: photo + name -> International Request in seconds ----
+  // The photo goes in the SQL call; public.sourcing_quick_request stores it in the platform's
+  // item-images bucket (via the quick-request-photo edge function) and creates the request.
+  let qFile = null, qBusy = false;
+  function setQuickFile(f) {
+    if (!f || !/^image\//.test(f.type)) return;
+    qFile = f;
+    const img = el("img", { alt: "Selected photo" }); img.src = URL.createObjectURL(f);
+    $("qPickText").replaceChildren(img, el("small", { text: "Tap to change" }));
+  }
+  $("qPhoto").addEventListener("change", e => setQuickFile(e.target.files[0]));
+  $("quickbox").addEventListener("paste", e => {
+    const it = [...(e.clipboardData ? e.clipboardData.items : [])].find(x => x.type.startsWith("image/"));
+    if (it) { setQuickFile(it.getAsFile()); e.preventDefault(); }
+  });
+  async function shrink(file) {
+    // Max 1200 px JPEG: small enough for the SQL call, sharp enough for the buyers.
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.85).split(",")[1];
+  }
+  $("quickForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (qBusy) return;
+    const msg = $("qMsg"), btn = $("qBtn");
+    const say = (t, tone) => { msg.textContent = t; if (tone) msg.dataset.tone = tone; else delete msg.dataset.tone; };
+    const name = $("qName").value.trim(), link = $("qLink").value.trim(), note = $("qNote").value.trim();
+    const min = parseInt($("qMin").value, 10) || 0, max = parseInt($("qMax").value, 10) || 0;
+    if (!qFile) return say("Add a photo or screenshot first.", "err");
+    if (!name) return say("Add a short item name.", "err");
+    if (link && !/^https?:\/\//i.test(link)) return say("The link should start with https://", "err");
+    if (min && max && min > max) return say("The lowest price is above the highest.", "err");
+    if (!mcp) return say("Sending needs the Supabase connector. Open the page in claude.ai with Supabase connected.", "err");
+    qBusy = true; btn.disabled = true; say("Sending…");
+    try {
+      const b64 = await shrink(qFile);
+      const sql = "select * from public.sourcing_quick_request(" + [sqlText(name), sqlText(link), sqlText(note), sqlText(b64), sqlText("image/jpeg")].join(", ") +
+        ", " + min + ", " + max + ", " + sqlText($("qQuality").value) + ", " + sqlText($("qShip").value) + ")";
+      const res = await mcp.callTool("Supabase", "execute_sql", { project_id: "rndbaaladvmgpbsecxba", query: sql }, { cache: false });
+      const row = parseRows(res.payload)[0];
+      if (!row || !row.id) throw { code: "tool_error", message: String(res.payload || "").slice(0, 200) };
+      say((row.created === false ? "Already sent before as " : "Sent as ") + (row.ticket_id || "an International Request") + ". Checking the photo…", "ok");
+      if (db) db.collection("inbox").add({ url: link || null, note: name + (note ? " · " + note : ""), image: null, status: "sent", ticket_id: row.ticket_id || "", request_id: row.id, by: state.uid || null, at: new Date().toISOString() }).catch(() => {});
+      const tid = row.ticket_id;
+      $("qName").value = ""; $("qLink").value = ""; $("qNote").value = ""; $("qPhoto").value = ""; qFile = null;
+      $("qPickText").replaceChildren("Tap to add a screenshot or photo", el("br"), el("small", { text: "(or paste one here)" }));
+      if (row.created !== false) {
+        const path = String(row.image_url || "").split("/item-images/")[1] || "";
+        let ok = false;
+        for (let i = 0; i < 4 && !ok; i++) {
+          await new Promise(r => setTimeout(r, 2500));
+          try {
+            const chk = await mcp.callTool("Supabase", "execute_sql", { project_id: "rndbaaladvmgpbsecxba", query: "select exists(select 1 from storage.objects where bucket_id = 'item-images' and name = " + sqlText(path) + ") as ok" }, { cache: false });
+            const r0 = parseRows(chk.payload)[0]; ok = !!(r0 && r0.ok);
+          } catch (err) {}
+        }
+        say(ok ? "Sent as " + tid + " with its photo. Add the next one." : "Sent as " + tid + ", but the photo isn't saved yet. Check it on the platform; tell Claude if it's missing.", ok ? "ok" : "err");
+      }
+    } catch (err) {
+      const code = err && err.code;
+      say(code === "server_not_connected" ? "Add the Supabase connector in claude.ai Settings → Connectors, then try again." :
+        code === "needs_reauth" ? "Reconnect Supabase in claude.ai Settings → Connectors, then try again." :
+        code === "not_in_manifest" || code === "approval_required" ? "This page needs your OK to use Supabase. Tap Send again and allow it." :
+        code === "tool_error" ? "The platform refused it: " + String(err.message || "").slice(0, 200) :
+        "Couldn't send it (" + (code || "error") + "). Tap Send again; the same link won't be sent twice.", "err");
+    } finally { qBusy = false; btn.disabled = false; }
+  });
+  try { if (localStorage.getItem("srr-quick-open") !== "0") $("quickbox").open = true; } catch (e) { $("quickbox").open = true; }
+  $("quickbox").addEventListener("toggle", () => { try { localStorage.setItem("srr-quick-open", $("quickbox").open ? "1" : "0"); } catch (e) {} });
 
   // ---- Daily run status (runs/<batch-date>, written by the scheduled run) ----
   const RUN_TIME = "5:31";        // scheduled start, Baghdad
