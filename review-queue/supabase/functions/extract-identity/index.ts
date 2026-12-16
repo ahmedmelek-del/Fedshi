@@ -19,11 +19,19 @@ label) and the Arabic name. Report:
   Describe the product, not the box or the photo. Two photos of the same product must get the same name.
 - category_en: one or two words (e.g. "home cleaning", "kitchen appliance", "car accessory").
 - specs: the key size, capacity, count or power if known (e.g. "13 fins 2500W", "10 L", "set of 3"), or null.
-- packaging_photo: true if the photo mainly shows boxes or packaging rather than the product itself.`;
+- packaging_photo: true if the photo mainly shows boxes or packaging rather than the product itself.
+- season: the season or occasion the product is mainly bought for in Iraq: winter, summer, ramadan, eid_fitr,
+  eid_adha, muharram, arbaeen, christmas_new_year, valentines, mothers_day, back_to_school, or none.
+- season_strict: true only if people hardly buy it outside that season or occasion (e.g. Christmas tree or
+  decorations, Ramadan lantern, Eid gift box, oil or gas heater, air cooler, Ashura flag, school bag set).
+  false for things that sell all year but peak in a season (blanket, fan, perfume gift set, mug). false if none.
+  General decorative lights (LED string, curtain, rope, fairy or waterfall lights) are used all year in Iraq for
+  weddings, Ramadan, Eid and home decoration: season none, not strict, unless the product itself is clearly
+  Christmas-shaped (tree, Santa, reindeer, snowman, Christmas ornaments).`;
 
 const SCHEMA = {
   type: "object", additionalProperties: false,
-  required: ["model_codes", "brand", "name_en", "category_en", "specs", "packaging_photo"],
+  required: ["model_codes", "brand", "name_en", "category_en", "specs", "packaging_photo", "season", "season_strict"],
   properties: {
     model_codes: { type: "array", items: { type: "string" } },
     brand: { anyOf: [{ type: "string" }, { type: "null" }] },
@@ -31,6 +39,9 @@ const SCHEMA = {
     category_en: { type: "string" },
     specs: { anyOf: [{ type: "string" }, { type: "null" }] },
     packaging_photo: { type: "boolean" },
+    season: { type: "string", enum: ["winter", "summer", "ramadan", "eid_fitr", "eid_adha", "muharram", "arbaeen",
+      "christmas_new_year", "valentines", "mothers_day", "back_to_school", "none"] },
+    season_strict: { type: "boolean" },
   },
 };
 
