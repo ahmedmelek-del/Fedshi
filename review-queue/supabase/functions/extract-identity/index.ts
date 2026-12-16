@@ -63,7 +63,7 @@ async function identify(client: Anthropic, model: string, r: any) {
   if (!out) throw new Error(`no answer (${resp.stop_reason})`);
   const j = JSON.parse(out);
   // Names are compared in the database (pg_trgm); an in-function embedding model ran out of edge CPU.
-  return { ...j, model_keys: modelKeys(j.model_codes ?? []) };
+  return { ...j, model_keys: modelKeys(j.model_codes ?? []), in_tokens: resp.usage?.input_tokens, out_tokens: resp.usage?.output_tokens };
 }
 
 Deno.serve(async (req) => {
@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
   if (error) return Response.json({ error: error.message }, { status: 500 });
   const queue = [...(rows ?? [])];
   if (!queue.length) return Response.json({ done: 0 });
-  const client = new Anthropic({ apiKey });
+  const client = new Anthropic({ apiKey, maxRetries: 6 }); // the API org allows few parallel calls: back off and retry on 429
   const saved: any[] = [];
   let failed = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
