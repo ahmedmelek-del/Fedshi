@@ -73,7 +73,8 @@ def same_product(a, b):
 WEIGHTS = {'wow': 25, 'mass': 20, 'open': 20, 'video': 15}
 
 
-KEY_FILE = os.path.expanduser('~/.fedshi/data/users/me/funnel.json')  # written by ArtifactData get (out_dir ~/.fedshi)
+KEY_FILE = os.path.expanduser('~/.fedshi/data/users/me/funnel.json')  # old account: written by ArtifactData get (out_dir ~/.fedshi)
+KEY_TXT = os.path.expanduser('~/.fedshi/funnel.txt')  # new account: copy of the db_get as_file answer for data/users/<id>/funnel
 
 
 def funnel_key():
@@ -83,6 +84,12 @@ def funnel_key():
     try:
         return json.load(open(KEY_FILE)).get('token', '')
     except (FileNotFoundError, ValueError):
+        pass
+    # New account (16 Dec): db_get with as_file saves the doc as notice + JSON lines; the run copies it to KEY_TXT.
+    try:
+        m = re.search(r'"token"\s*:\s*"([0-9a-f]{20,})"', open(KEY_TXT).read())
+        return m.group(1) if m else ''
+    except FileNotFoundError:
         return ''
 
 
@@ -90,12 +97,13 @@ def rpc(name, payload):
     """POST to a funnel function; the payload goes through a file so it never hits the command line."""
     token = funnel_key()
     if not token:
-        print(f'{name}: skipped, no funnel key in {KEY_FILE} (no Supabase access this run)')
+        print(f'{name}: skipped, no funnel key in {KEY_TXT} or {KEY_FILE} (no Supabase access this run)')
         return None
     with open('data/.rpc_body.json', 'w') as f:
         json.dump(payload, f, ensure_ascii=False)
     # The key header goes through a private file too, so it is not on the command line.
-    hdr = os.path.join(os.path.dirname(KEY_FILE), '.header')
+    hdr = os.path.expanduser('~/.fedshi/.header')
+    os.makedirs(os.path.dirname(hdr), mode=0o700, exist_ok=True)
     fd = os.open(hdr, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, 'w') as f:
         f.write(f'X-Sourcing-Token: {token}\n')
