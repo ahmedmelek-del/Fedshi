@@ -3,7 +3,7 @@
 AdSpyre (adspyre.ai) is a paid spy tool for MENA Facebook ads. Ahmed is on the **Competitor plan (المنافس)**, which has no export, so items are read off the pages in his signed-in Chrome.
 This pull can't run in the cloud daily run (it needs his login), so a **local Claude Code session on Ahmed's PC with Claude in Chrome** does it. The items go into the review page's `inbox`, and the next 5:31 daily run judges, prices and photographs them with everything else.
 
-Review page: https://claude.ai/artifact/6HsPNRAAxKCWRH5XADyJxN (database collections `items`, `decisions`, `inbox`, `runs`, `meta`).
+Review page: https://claude.ai/artifact/X8GrUrWKedJv8iAp9e3jgT (database collections `items`, `decisions`, `inbox`, `runs`, `meta`).
 
 ## When
 Every 2 days (Ahmed, 10 Dec: AdSpyre adds new ad-store batches about every 2 days), at about 15:00 (Ahmed, 12 Dec: when the PC is on), so the next daily run picks it up. The ad store is read back to the newest date seen on the previous pull, so nothing is missed. The PC reads the pages with the fixed script `adspyre/tools/adspyre_reader.js` (rows saved as a download), and `adspyre/tools/adspyre_build.py` does the filtering, ranking, inbox docs and the Iraq list, so Claude only reads AdSpyre and sends the prepared writes. Item names stay in Arabic.

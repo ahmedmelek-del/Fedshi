@@ -1,6 +1,6 @@
 # Daily run: new items on the review page by 7:30 Baghdad (run starts 5:31)
 
-Review page: https://claude.ai/artifact/6HsPNRAAxKCWRH5XADyJxN (database collections `items`, `decisions`, `inbox`, `runs`, `meta`).
+Review page: https://claude.ai/artifact/X8GrUrWKedJv8iAp9e3jgT (database collections `items`, `decisions`, `inbox`, `runs`, `meta`).
 Target: every new item Ahmed hasn't seen that clears the quality floor, ranked best first. **No cap** (Ahmed, 12 Dec): every floor pass goes on the page and is requested, every day after this run.
 Work from `product-funnel/poc` in the `ahmedmelek-del/fedshi` repo. Batch date = today's date in Asia/Baghdad.
 
@@ -186,7 +186,7 @@ The review page shows this record as a status line at the top. Then end with a s
 If something blocks the run, still publish whatever is ready, and say what failed.
 
 ## 8. Send Ahmed the page and the report (every run, even a partial or failed one)
-1. Write `out/report-<batch-date>.md`: title "Daily product picks <batch-date>", the status (done / partial / failed), how many items were added and from where, coverage (crawled, rejected by rules / catalog / judge, passed, not judged), agreement with Ahmed, the top 5 with one line each, what was learned, and the problems. Plain words, short; end with the page link https://claude.ai/artifact/6HsPNRAAxKCWRH5XADyJxN.
+1. Write `out/report-<batch-date>.md`: title "Daily product picks <batch-date>", the status (done / partial / failed), how many items were added and from where, coverage (crawled, rejected by rules / catalog / judge, passed, not judged), agreement with Ahmed, the top 5 with one line each, what was learned, and the problems. Plain words, short; end with the page link https://claude.ai/artifact/X8GrUrWKedJv8iAp9e3jgT.
 2. Send it with `SendUserFile` (`files: ["product-funnel/poc/out/report-<batch-date>.md"]`, `display: "render"`, `status: "proactive"`, caption "Today's picks are ready" or what went wrong).
 3. Open the review page for him: `Artifact` with `action: "open"` and `url` = the review page.
 4. Delete the funnel key copy: `rm -rf /root/.fedshi`.

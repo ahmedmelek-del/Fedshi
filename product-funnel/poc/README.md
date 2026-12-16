@@ -16,4 +16,4 @@ and Amazon Movers & Shakers (empty for headless browsers). Add those from manual
 
 ## Phone review page
 
-`review-page/index.html` is published at https://claude.ai/artifact/6HsPNRAAxKCWRH5XADyJxN. The items come from the artifact store (`items` collection, seeded from `out/ranked.csv`). Decisions are saved to `decisions/<item-id>` as {status, reasons, note, by, at}. Claude reads them back to tune the scoring.
+`review-page/index.html` is published at https://claude.ai/artifact/X8GrUrWKedJv8iAp9e3jgT. The items come from the artifact store (`items` collection, seeded from `out/ranked.csv`). Decisions are saved to `decisions/<item-id>` as {status, reasons, note, by, at}. Claude reads them back to tune the scoring.

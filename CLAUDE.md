@@ -32,7 +32,7 @@ Ahmed then requests the ones he likes from China sourcing.
   - `seasons.py`: Iraq season windows (Christmas, Valentine, Ramadan, Eids, summer, school).
   - `lanes.py`: new-category trials.
   - `taste.md`: what Ahmed likes. The live version is `meta/taste`.
-- **Review page (artifact):** https://claude.ai/artifact/6HsPNRAAxKCWRH5XADyJxN, source `product-funnel/poc/review-page/index.html`.
+- **Review page (artifact):** https://claude.ai/artifact/X8GrUrWKedJv8iAp9e3jgT, source `product-funnel/poc/review-page/index.html`.
   - Database collections: `items` (cards), `decisions` (Ahmed's approve/skip/later with reasons, doc id = item id), `runs` (one record per daily run), `inbox` (items Ahmed adds by hand), `meta/taste`, `meta/shops`.
   - Read the artifact before republishing it. Update it at the same URL.
 - **Scheduled task:** `trig_01LuKSvjx2b6JbhZ647BAbhS` runs the daily run at 5:31 Baghdad time and follows `DAILY_RUN.md`.
@@ -42,11 +42,15 @@ Ahmed then requests the ones he likes from China sourcing.
   - `sourcing_candidates` holds every crawled item with its filter decision.
 
 ## Account move (16 Dec 2026): in progress
-Ahmed moved this work to a new Claude account (a different organization). Until the move is finished:
-- The review page link above, its database and the scheduled task `trig_01LuKSvjx2b6JbhZ647BAbhS` belong to the **old** account. This account can't open them (403) and the task doesn't exist here.
-- Steps for the old account: `docs/account-move-2026-12-16.md`. The old page's data arrives in the repo under `migration/` (export only: never the funnel key).
-- This account's cloud environment is **Fedshi** (`env_015VRh4GvJr2DzgLoRYj8cKk`, a fixed host list, not open web). It has no Apify or EchoTik keys yet: Ahmed declined the key form on 16 Dec, so don't ask again; he adds them in the environment settings.
-- Still to do here: publish the review page from `product-funnel/poc/review-page/index.html`, load the exported data, get a new Supabase funnel key, change the page link in CLAUDE.md, DAILY_RUN.md, ADSPYRE.md and the poc README, recreate the 5:31 daily task, and point the PC AdSpyre pull at the new page.
+Ahmed moved this work to a new Claude account (a different organization).
+- **Done:** the review page is republished at the link above (slug `f3f622d1-d508-43ee-8fe2-e9b93225f4b8`) with the old page's 869 items, 868 decisions, 234 inbox docs, 25 runs and 5 meta docs (export on branch `migration-2026-12-16`). Photos of pending and requested items are the page's own files `photos/<id>.jpg`; skipped items have no photo. New photos from runs still go in as assets.
+- **Cloud environment:** **Fedshi** (`env_015VRh4GvJr2DzgLoRYj8cKk`, open web access). No Apify or EchoTik keys yet: Ahmed declined the key form on 16 Dec, so don't ask again; he adds them in the environment settings.
+- **Old account:** the old page (`6HsPNRAAxKCWRH5XADyJxN`) and its daily task `trig_01LuKSvjx2b6JbhZ647BAbhS` keep running until switch day; this account can't open them. Steps: `docs/account-move-2026-12-16.md`.
+- **Still to do:**
+  - Issue a new funnel key and save it in the page's private area `data/users/<Ahmed's id>/funnel` (`token`, `expires`). Issued keys last 8 hours; the working key was extended to 2027-03-31.
+  - Test run, then recreate the 5:31 daily task here.
+  - Point the PC AdSpyre pull at the new page.
+  - On switch day, turn off the old task and export its last items.
 
 ## Changes on 16 Dec (Ahmed's choices, after the source report)
 - Request rate fell from 15% (1–7 Dec) to 8% (10–16 Dec). Ahmed: items aren't good dropshipping items, too common in Iraq, cheap, wrong photos, too many and too similar.
