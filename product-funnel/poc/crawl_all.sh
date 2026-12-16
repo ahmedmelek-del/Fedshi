@@ -1,24 +1,15 @@
 #!/usr/bin/env bash
-# Crawl every Amazon source in parallel, then merge into data/amazon_new_releases.json.
-#   US new releases                  (what's new and selling in the US)
-#   UAE + Saudi new releases         (new in the Gulf, one step before Iraq)
-#   UAE + Saudi + US best sellers    (already proven; US best sellers widen the pool)
+# Crawl every source in parallel, then merge into data/amazon_new_releases.json (the name is historical).
+# Amazon new-release and best-seller lists were cut on 16 Dec (Ahmed: 0-8% requested; generic shop items, not
+# dropshipping winners). Amazon is still searched for Gulf seasonal items and look-alikes of requested items.
 #   UAE + Saudi seasonal searches    (only for events open now, see seasons.py)
 #   US Facebook-ads winners + new stores (FreeSpyAds: free, daily; products many stores pay to advertise)
 #   Instagram shops on the watch list (their Shopify stores; new products)
 #   More like this                   (look-alikes of Ahmed's recent requests: Facebook ads + Amazon UAE/Saudi)
 #   TikTok Shop top sellers          (EchoTik API + Apify actor; keys are network secrets on the environment)
-# Run from product-funnel/poc. Takes about 10 minutes.
+# Run from product-funnel/poc. Takes about 5 minutes.
 set -u
 mkdir -p data/raw
-S=scrapers/amazon_new_releases.js
-node $S data/raw/us_nr.json 2>data/raw/us_nr.log &
-HOST=www.amazon.ae node $S data/raw/ae_nr.json 2>data/raw/ae_nr.log &
-HOST=www.amazon.sa node $S data/raw/sa_nr.json 2>data/raw/sa_nr.log &
-wait
-HOST=www.amazon.ae LIST=bestsellers node $S data/raw/ae_bs.json 2>data/raw/ae_bs.log &
-HOST=www.amazon.sa LIST=bestsellers node $S data/raw/sa_bs.json 2>data/raw/sa_bs.log &
-LIST=bestsellers node $S data/raw/us_bs.json 2>data/raw/us_bs.log &
 python3 seasons.py crawl &
 # Lanes (lanes.py) ended 9 Dec; add `python3 lanes.py crawl &` back here only when Ahmed starts a new one.
 python3 -I scrapers/freespyads.py crawl data/raw/fb_ads.json 2>data/raw/fb_ads.log &
@@ -32,5 +23,5 @@ python3 -I scrapers/ig_shops.py data/raw/ig_shops.json 2>data/raw/ig_shops.log &
 python3 -I scrapers/echotik_source.py apify data/raw/tiktok_apify.json 2>data/raw/tiktok_apify.log &
 wait
 tail -n1 data/raw/*.log
-python3 merge_sources.py data/raw/us_nr.json data/raw/ae_nr.json data/raw/sa_nr.json data/raw/ae_bs.json data/raw/sa_bs.json data/raw/us_bs.json data/raw/season_*.json data/raw/lane_*.json data/raw/fb_ads.json data/raw/ig_shops.json data/raw/similar.json data/raw/tiktok.json data/raw/tiktok_apify.json \
+python3 merge_sources.py data/raw/season_*.json data/raw/lane_*.json data/raw/fb_ads.json data/raw/ig_shops.json data/raw/similar.json data/raw/tiktok.json data/raw/tiktok_apify.json \
   > data/amazon_new_releases.json

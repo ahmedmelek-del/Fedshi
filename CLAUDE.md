@@ -16,7 +16,7 @@ Ahmed then requests the ones he likes from China sourcing.
 
 ## Where things are
 - **Pipeline:** `product-funnel/poc/`. Read `DAILY_RUN.md` first: it is the full daily procedure.
-  1. `crawl_all.sh` (Amazon US/UAE/Saudi, Gulf season searches, FreeSpyAds, Instagram shops, TikTok Shop via EchoTik and Apify)
+  1. `crawl_all.sh` (Gulf season searches on Amazon UAE/Saudi, FreeSpyAds, Instagram shops, TikTok Shop via EchoTik and Apify)
   2. `merge_sources.py`
   3. `prefilter.py` (hard rules)
   4. `auto_filter.py` (catalog check, judge sheets, decisions, photo sheets)
@@ -26,7 +26,7 @@ Ahmed then requests the ones he likes from China sourcing.
 - **Sources:**
   - `scrapers/freespyads.py`: freespyads.io, free US Facebook-ads data. Its open CSV is `/data/products.csv`. Commands: `crawl`, `photos`, `stores`.
   - `scrapers/ig_shops.py`: reads watched Instagram shops' Shopify `/products.json` directly.
-  - AdSpyre (adspyre.ai, Ahmed's paid Competitor plan, no export): read in Ahmed's Chrome by a local session on his PC, following `product-funnel/poc/ADSPYRE.md`. Gulf winners go to `inbox` (`by: "adspyre"`; Ahmed, 10 Dec: they always pass and are auto-requested unless they can't go by air: over 2 kg, liquids, loose batteries); Iraq ads become the saturation list `meta/iraq_ads`.
+  - AdSpyre (adspyre.ai, Ahmed's paid Competitor plan, no export): read in Ahmed's Chrome by a local session on his PC, following `product-funnel/poc/ADSPYRE.md`. Gulf winners go to `inbox` (`by: "adspyre"`; since 16 Dec they go through the normal filter: the 10 Dec "always pass" rule gave 0 requests in 163 cards); Iraq ads become the saturation list `meta/iraq_ads`.
   - `shops.json`: the starting watch list. The live list is the review page's `meta/shops` doc.
 - **Other files:**
   - `seasons.py`: Iraq season windows (Christmas, Valentine, Ramadan, Eids, summer, school).
@@ -47,6 +47,13 @@ Ahmed moved this work to a new Claude account (a different organization). Until 
 - Steps for the old account: `docs/account-move-2026-12-16.md`. The old page's data arrives in the repo under `migration/` (export only: never the funnel key).
 - This account's cloud environment is **Fedshi** (`env_015VRh4GvJr2DzgLoRYj8cKk`, a fixed host list, not open web). It has no Apify or EchoTik keys yet: Ahmed declined the key form on 16 Dec, so don't ask again; he adds them in the environment settings.
 - Still to do here: publish the review page from `product-funnel/poc/review-page/index.html`, load the exported data, get a new Supabase funnel key, change the page link in CLAUDE.md, DAILY_RUN.md, ADSPYRE.md and the poc README, recreate the 5:31 daily task, and point the PC AdSpyre pull at the new page.
+
+## Changes on 16 Dec (Ahmed's choices, after the source report)
+- Request rate fell from 15% (1–7 Dec) to 8% (10–16 Dec). Ahmed: items aren't good dropshipping items, too common in Iraq, cheap, wrong photos, too many and too similar.
+- Quality floor raised: `wow` and `open` 4+, `mass` 3+ (`FLOOR` in `auto_filter.py`).
+- AdSpyre items go through the normal filter.
+- Amazon new-release and best-seller lists cut from the crawl; Amazon stays for Gulf seasonal searches and look-alikes.
+- The Fedshi environment goes back to open web access, so every watched and Instagram store loads.
 
 ## Hard rules (security and data)
 - **Secrets:**

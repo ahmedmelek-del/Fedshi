@@ -3,14 +3,14 @@
 Builds a ranked list of item requests for Saturday's buyer batch.
 
 ```
-node scrapers/amazon_new_releases.js data/amazon_new_releases.json        # 12 categories, ~690 items
+bash crawl_all.sh                                                          # every source (see DAILY_RUN.md)
 python3 prefilter.py data/amazon_new_releases.json data/candidates.json   # hard filters
 # manual Fedshi-fit review → shortlist.json (wow, mass appeal, open in Iraq, video, dims)
 node scrapers/aliexpress_search.js shortlist.json data/aliexpress.json    # China price/sold context
 python3 score.py                                                           # → out/ranked.md, out/ranked.csv
 ```
 
-Sources that worked from the cloud session: Amazon Hot New Releases and AliExpress search.
+The full daily procedure is DAILY_RUN.md. Amazon's new-release and best-seller lists were dropped on 16 Dec.
 Blocked: Meta Ad Library (403 to automated browsers), TikTok Creative Center Top Products (needs login),
 and Amazon Movers & Shakers (empty for headless browsers). Add those from manual exports.
 

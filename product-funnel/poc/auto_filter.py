@@ -45,7 +45,8 @@ SATURATED_SELLERS = 8    # same product already sold by this many Iraqi sellers/
 PASS_MIN = 3             # a score below this costs ranking points and becomes the reason if the item misses the cut
 WEAK_PENALTY = 8         # ranking points lost per judge score below PASS_MIN
 MIN_BATCH = 0            # Ahmed, 9 Dec: fewer but better. No filling to a count on weak days
-MUST_PASS = ('wow', 'mass', 'open')  # quality floor: these three at 3+ (his top skip reasons: saturated, niche, no wow)
+MUST_PASS = ('wow', 'mass', 'open')  # quality floor (his top skip reasons: saturated, niche, no wow)
+FLOOR = {'wow': 4, 'mass': 3, 'open': 4}  # Ahmed, 16 Dec: request rate fell to 8%; wow and open must be 4+
 PHOTO_POOL = None        # Ahmed, 12 Dec (no cap): every eligible item gets the photo check
 SAME_PRODUCT = 0.75      # share of shared title words that makes two candidates the same product
 JUDGE_REASON = [('open', 'saturated', 'already common in Iraq'),
@@ -292,8 +293,8 @@ def decide(n='all', sample=5):
         if dup and r.get('source') != 'inbox':
             r.update(auto_decision='reject', reason_code='duplicate',
                      reason=f"Same product as a better pick ({dup['title'][:40]}). " + r['reason'])
-        elif r.get('source') != 'inbox' and any(r['scores'][k] < PASS_MIN for k in MUST_PASS):
-            weak = [k for k in MUST_PASS if r['scores'][k] < PASS_MIN]
+        elif r.get('source') != 'inbox' and any(r['scores'][k] < FLOOR[k] for k in MUST_PASS):
+            weak = [k for k in MUST_PASS if r['scores'][k] < FLOOR[k]]
             r.update(auto_decision='reject', reason_code='below_floor',
                      reason=f"Below the quality floor ({', '.join(f'{k} {r['scores'][k]}/5' for k in weak)}). " + r['reason'])
         else:
