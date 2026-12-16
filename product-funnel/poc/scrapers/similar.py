@@ -25,7 +25,7 @@ import freespyads as F  # noqa: E402
 
 LIKED_DAYS = 21
 PER_ITEM_FB = 4          # FreeSpyAds look-alikes per requested item
-MAX_SEARCHES = 25        # Amazon Gulf searches per run (each one is a page load on two sites)
+MAX_SEARCHES = int(os.environ.get('MAX_SEARCHES', 8))  # Amazon Gulf searches per run (16 Dec: 25 took 25+ min when Amazon throttles)
 PER_SEARCH = 8           # results kept per search, most reviewed first
 GENERIC = set('''portable mini smart new upgraded rechargeable electric automatic manual premium professional
 2pcs pcs set pack kit for with and the of a an in to on by from 1 2 3 4 5 6 tool tools device holder pro max plus
