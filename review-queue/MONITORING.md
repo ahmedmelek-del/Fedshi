@@ -62,3 +62,11 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
   unsure, or same_job and not clear_upgrade. The gate (Layer 1b) waits up to `gate_wait_for_match_minutes` (30) for
   the matcher, then holds 12 h with reason `already_in_app` and a note naming the app product and the price difference.
 - Off switch: `match_inapp_hold_enabled = false`.
+
+## Price check paused (17 Dec 2026)
+
+- All 32 checks on 17 Dec came back empty and used the whole daily cap by 13:45, so Ahmed paused it:
+  `gate_price_enabled = false`. Suggestions now skip Layer 2 and pass on Layer 1 / season rules alone.
+- Health check fixes: `price_check_empty` ignores `skipped_cap` rows (they had hidden the problem) and only
+  alerts while the price check is enabled.
+- To resume after the Price Seeker is fixed: set `gate_price_enabled = true`.
