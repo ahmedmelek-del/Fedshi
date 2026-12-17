@@ -30,6 +30,27 @@ EXCLUDE = {
 }
 BRANDS = r"^(yeti|stanley|owala|cuisinart|kitchenaid|ember|apple|samsung|sony|bose|jbl|anker|lego|hasbro|mattel|barbie|nike|adidas|dyson|ninja|shark|instant pot|ring|blink|amazon|echo|fire tv|google|logitech|disney|marvel|pokemon|hot wheels|fisher-price|vtech|melissa|crayola|hydro ?flask|ninja|black\+decker|dewalt|milwaukee|ryobi|craftsman|makita|bosch|garmin|fitbit|meta|nintendo|playstation|xbox|weber|traeger|coleman|igloo|rubbermaid|oxo|lodge|le creuset|pyrex|corelle|zojirushi|keurig|nespresso|breville|hamilton beach|kong|chewy|purina|pampers|huggies|graco|chicco|ergobaby|dr\. brown|philips|braun|oral-b|gillette|energizer|duracell|xiaomi|redmi|ugreen|soundcore|cerave|la roche|levoit|sandisk|fujifilm|waterwipes|bounce|torras|baseus|huawei|honor|oppo|realme|lenovo|hp|dell|asus|acer|tp-link|kingston|lexar|nivea|vaseline|johnson|dettol|tefal|moulinex|kenwood|black \+ decker|panasonic|sharp|toshiba|lg|tecno|infinix|joyroom|belkin|spigen|otterbox|esr|mi|casio|speedo|rubik'?s|jenga|command|titleist|taylormade|whoop|govee|kleenex|fairy|persil|maybelline|l[’']?or[ée]al|the ordinary|intex|fiskars|honeywell|wilson|hyperx|maped|pentel|oxford|utopia|play-doh|medicube|biodance|celimax|abib|uriage|optimum nutrition|thorne|now foods|tramontina|vileda|alfanar|hala|skillmatics|picassotiles|bright starts|wahl|remington|revlon|beurer|amope|dr\.? scholl'?s|wet n wild|babyliss|conair|panasonic|braun|tymo|dreame|laifen|sharkninja|foreo|nuface|omron|microlife|withings|rossmax|sanitas|medisana|homedics|theragun|renpho)\b"
 KIDS_TOY = r"\b(toys for|magnetic tiles|building blocks|stem|toy|toys|kids|children|toddler|plush|squishy|doll|puzzle|blind box|play-?doh|nerf|pretend play|ages? \d)"
+# US Facebook ads (FreeSpyAds `fb_ads_us`), Ahmed 17 Dec: 1,174 a day and mostly skipped as US-habit tools.
+# Requests went to show-effect gadgets (projectors, lights) and home/family problem solvers; skips to tools, DIY,
+# hobby, decor and fitness. So: drop those categories unless the item is a show-effect gadget, and keep only ads
+# that are new (first ad in 3 weeks), growing fast (100+ new ads in 7 days) or very widely run (40+ stores).
+# Watched-store tests and new one-product stores are not affected.
+US_ADS_WEAK = {'Tools & Repair', 'Crafts & DIY', 'Outdoor, Garden & Camping', 'Home Decor & Furniture',
+               'Sports & Fitness', 'Baby & Toys'}
+SHOW_EFFECT = r"\b(projector|projection|hologra\w*|led|light|lights|glow\w*|levitat\w*|neon|laser|lamp)\b"
+
+
+def us_ads_reason(r, t):
+    if (r.get('sources') or [r.get('source')]) != ['fb_ads_us']:
+        return None  # also on another source (a cross-market signal): keep
+    cat = (r.get('category') or '').split(': ', 1)[-1]
+    if cat in US_ADS_WEAK and not re.search(SHOW_EFFECT, t):
+        return 'US ads: weak category for Iraq (tools, DIY, hobby, decor, fitness)'
+    if not (r.get('early') or (r.get('new7d') or 0) >= 100 or (r.get('stores') or 0) >= 40):
+        return 'US ads: weak signal (not new, not growing, under 40 stores)'
+    return None
+
+
 TRENDY_REVIEWS = 1000  # kids' toys only pass when clearly trending (Ahmed: toys rarely make good orders)
 
 STOP = set("for with and the of in to a an on by from new 2026 2027 upgraded pack pcs set 1 2 3 4 5 6 portable mini rechargeable".split())
@@ -79,6 +100,8 @@ def main(src, dst, seen_path=None):
             reason = None  # looks like a device: the judge decides (it rejects real cosmetics with `cosmetic`)
         if not reason and lane and len(r.get('sources') or []) <= 1 and (r.get('reviews') or 0) < lane.get('min_reviews', 0):
             reason = 'lane item with little demand'
+        if not reason:
+            reason = us_ads_reason(r, t)
         ev, state = seasons.classify(t)
         if not reason and state == 'never':
             reason = 'western holiday (no market in Iraq)'

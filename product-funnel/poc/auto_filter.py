@@ -221,6 +221,9 @@ def sheets(size=150):
                             f"{r['product_type']}: {r['type_items']} items, {r['type_passed']}/{r['type_tests']} tests passed")
                 if r.get('lane'):
                     hint += f" | NEW-CATEGORY TRIAL: {lanes.by_id(r['lane'])['name']}"
+                if r.get('caption') and r.get('caption')[:100] != r['title'][:100]:
+                    # Instagram / TikTok / Meta-ads posts (17 Dec): the title is only the post's first line.
+                    hint += " | post: " + re.sub(r'\s+', ' ', r['caption'])[:220]
                 f.write(f"{r['asin']} | {r['title'][:110]} | ${r.get('usd') or '?'} | {r.get('signal') or str(r.get('reviews') or 0) + ' reviews'}"
                         f"{' | season ' + r['season'] if r.get('season') else ''}{hint}\n")
     print(f'{len(q)} items in {(len(q) + size - 1) // size} sheets -> data/judge/')

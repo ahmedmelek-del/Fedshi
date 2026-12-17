@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 
-AD_HOSTS = ('cdn.digitaladgate.com', 'fbcdn.net', 'facebook.com', 'cdninstagram.com', 'scontent')
+AD_HOSTS = ('cdn.digitaladgate.com', 'fbcdn.net', 'facebook.com', 'cdninstagram.com', 'scontent', 'tiktokcdn')
 DIR = 'data/judge/photo_fix'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 

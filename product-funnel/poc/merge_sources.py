@@ -25,6 +25,12 @@ LABEL = {
     'fb_ads_newstore': 'New US store on Facebook ads',
     'fb_ads_watch': 'New test by a watched store',
     'ig_shops': 'Instagram shop',
+    'ig_hashtag': 'Instagram post (Arabic product hashtags)',
+    'tiktok_video': 'TikTok video (useful-products hashtags)',
+    'meta_ads_sa': 'Saudi Facebook/Instagram ads (running 14+ days)',
+    'meta_ads_ae': 'UAE Facebook/Instagram ads (running 14+ days)',
+    'meta_ads_kw': 'Kuwait Facebook/Instagram ads (running 14+ days)',
+    'ali_hot': 'AliExpress hot product (ships to Iraq)',
 }
 
 merged = {}
@@ -65,7 +71,7 @@ def label(s):
 
 for r in out:
     r['source_label'] = ' · '.join(label(s) for s in r['sources'])
-    r['gulf'] = any(s.startswith(('amazon_ae', 'amazon_sa')) for s in r['sources'])
+    r['gulf'] = any(s.startswith(('amazon_ae', 'amazon_sa', 'meta_ads_')) for s in r['sources'])
 multi = sum(1 for r in out if len(r['sources']) > 1)
 print(f'{len(out)} unique items, {multi} on more than one store/list, '
       f'{sum(r["gulf"] for r in out)} from the Gulf', file=sys.stderr)
