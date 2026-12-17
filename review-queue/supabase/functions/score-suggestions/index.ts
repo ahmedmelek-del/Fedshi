@@ -1,16 +1,37 @@
 // score-suggestions: scores new local buyer suggestions with the Claude API and saves them to review_scores.
 // Called every 5 minutes by pg_cron (job "review-score-suggestions-5m") with the x-scorer-secret header.
-// Same formula as review-queue/score_queue.py v1.3 (judge 75%: novelty 50 / wow 25 / video 25; product type 25%;
-// +10 if the same item passed a test before with no fail; +8 if it sold 20+ orders in its first month on Fedshi).
+// v1.4 (17 Dec 2026): judge 75% (novelty 50 / wow 25 / video 25) + data 25%: ghost-test pass rate of the product type
+// shrunk toward its parent category (cat_win_rate); +10 if the same item passed a test before with no fail; +8 if it
+// sold 20+ orders in its first month on Fedshi; minus a delivery-rejection penalty: for kids' items from the identity
+// reader's tag (prank/party -15, kid-impulse toy -12, gift toy or parent need 0), otherwise from the parent category's
+// rejection rate on the app (0 at 22%, -10 at 34% or more).
 // Settings (public.settings): review_scorer_enabled, review_scorer_model, review_scorer_effort, review_scorer_batch.
 // Secrets: ANTHROPIC_API_KEY (edge function secret); review_scorer_secret (vault, sent by the cron job).
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const MODEL_VERSION = "v1.3-api-2026-12-15";
+const MODEL_VERSION = "v1.4-api-2026-12-17";
 const JUDGE_WEIGHTS: Record<string, number> = { novelty: 0.5, wow: 0.25, video: 0.25 };
 const JUDGE_SHARE = 0.75, DATA_SHARE = 0.25;
 const PASSED_BEFORE_BONUS = 10, APP_SELLER_BONUS = 8, APP_SELLER_MIN_O30 = 20;
+const REJ_BASE = 0.22, REJ_SPAN = 0.12, REJ_MAX_PENALTY = 10;
+const INTENT_PENALTY: Record<string, number> = { prank_party: 15, kid_impulse: 12, gift_toy: 0, parent_need: 0 };
+
+// Delivery-rejection penalty (points) and its reason.
+function rejectionPenalty(r: Row): { pts: number; why: string | null; flag: string | null } {
+  const bi = r.buyer_intent as string | null;
+  if (bi && bi in INTENT_PENALTY) {
+    const pts = INTENT_PENALTY[bi];
+    if (bi === "prank_party") return { pts, why: "Prank or party toy: these are refused at delivery about 45% of the time", flag: "high_rejection_toy" };
+    if (bi === "kid_impulse") return { pts, why: "Toy a child wants from an ad (toy cars, consoles, toy guns): often refused at delivery", flag: "high_rejection_toy" };
+    return { pts: 0, why: null, flag: null }; // parents' own choice: kept at delivery like other items
+  }
+  const rr = Number(r.cat_rejection_rate);
+  if (!Number.isFinite(rr)) return { pts: 0, why: null, flag: null };
+  const pts = Math.round(REJ_MAX_PENALTY * clip((rr - REJ_BASE) / REJ_SPAN));
+  if (pts < 3) return { pts, why: null, flag: null };
+  return { pts, why: `${r.cat_name ?? "This category"} orders are refused at delivery ${Math.round(100 * rr)}% of the time`, flag: "high_rejection_category" };
+}
 const TIERS: [string, number][] = [["A", 55], ["B", 40], ["C", 28], ["D", 0]];
 const ANGLES = ["wow", "problem_solver", "mass_appeal", "gift", "seasonal", "video_friendly", "car", "kitchen", "home",
   "health", "baby", "beauty_device", "tools", "outdoor"];
@@ -61,12 +82,13 @@ const clip = (v: number) => Math.max(0, Math.min(1, v));
 
 function scoreOne(r: Row, j: Judge, model: string) {
   const jn = (Object.entries(JUDGE_WEIGHTS).reduce((s, [k, w]) => s + w * (j as any)[k], 0) - 1) / 4;
-  const pt = clip((r.ptype_win_rate - 0.2) / 0.25);
+  const pt = clip(((r.cat_win_rate ?? r.ptype_win_rate) - 0.2) / 0.25);
+  const rej = rejectionPenalty(r);
   const passedBefore = r.item_passed > 0 && r.item_failed === 0;
   const o30 = r.item_app_orders_30d;
   const appSeller = o30 !== null && o30 !== undefined && o30 >= APP_SELLER_MIN_O30;
   let s = 100 * (JUDGE_SHARE * jn + DATA_SHARE * pt) + (passedBefore ? PASSED_BEFORE_BONUS : 0) +
-    (appSeller ? APP_SELLER_BONUS : 0);
+    (appSeller ? APP_SELLER_BONUS : 0) - rej.pts;
   s = Math.round(Math.min(100, Math.max(0, s)));
   const tier = TIERS.find(([, cut]) => s >= cut)![0];
 
@@ -76,6 +98,7 @@ function scoreOne(r: Row, j: Judge, model: string) {
   if (r.item_in_testing) flags.push("in_testing");
   if (r.item_in_app || r.item_delivered) flags.push("already_in_app");
   if (r.item_open_suggestions) flags.push("duplicate_open");
+  if (rej.flag) flags.push(rej.flag);
 
   const reasons: string[] = [];
   if (j.why) reasons.push(j.why);
@@ -83,7 +106,10 @@ function scoreOne(r: Row, j: Judge, model: string) {
   else if (j.novelty <= 2) reasons.push("Common in Iraqi shops");
   if (j.wow >= 4 && j.video >= 4) reasons.push("Strong wow factor and easy to show in a video");
   else if (j.video <= 2) reasons.push("Hard to show in a video ad");
-  if (r.ptype_tests >= 5) {
+  if (rej.why) reasons.push(rej.why);
+  if (r.cat_win_rate != null && r.cat_tests >= 20) {
+    reasons.push(`Items like this (${r.product_type ?? r.cat_name ?? "same type"}) win about ${Math.round(100 * r.cat_win_rate)}% of ghost tests`);
+  } else if (r.ptype_tests >= 5) {
     reasons.push(`Product type wins ${Math.round(100 * r.ptype_win_rate)}% of ghost tests (${r.ptype_tests} tests)`);
   }
   if (r.item_passed) reasons.push(`Same item passed ${r.item_passed} ghost test(s) before`);
@@ -98,7 +124,8 @@ function scoreOne(r: Row, j: Judge, model: string) {
 
   const sigKeys = ["ptype_win_rate", "ptype_tests", "buyer_win_rate", "buyer_tests", "item_passed", "item_failed",
     "item_in_testing", "item_prior_suggestions", "item_open_suggestions", "item_delivered", "item_in_app",
-    "item_app_orders_30d", "item_app_orders_lifetime"];
+    "item_app_orders_30d", "item_app_orders_lifetime", "cat_name", "cat_win_rate", "cat_tests", "cat_rejection_rate",
+    "buyer_intent"];
   return {
     suggestion_id: r.suggestion_id, ticket_id: r.ticket_id, model_version: `${MODEL_VERSION}/${model}`, score: s, tier,
     judge: { wow: j.wow, video: j.video, novelty: j.novelty, mass: j.mass, look: j.look, season: j.season, why: j.why, x: j.x },

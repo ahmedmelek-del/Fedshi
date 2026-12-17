@@ -37,3 +37,16 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
 
 **Matcher:** `match_pending()` now reserves one extra candidate slot for the closest stocked app product by name
 (>= `match_app_slot_min_sim`, 0.5), because SUG-18262's real match AFRQV ranked 4th.
+
+## Scoring v1.4 (17 Dec 2026): category, delivery rejection and kids' toys
+
+- **Data part (25%)** now uses `cat_win_rate`: the product type's ghost-test pass rate shrunk toward its parent
+  category (time-split backtest AUC 0.568, vs 0.553 product type alone and 0.559 category alone). Weakest:
+  Home & Kitchen Tools ~22%, Kitchen Appliances ~25%; strongest: Car Accessories ~43%, Electronics ~41%.
+- **Delivery-rejection penalty** (Ahmed: high rejection lowers the score): from `review_cat_rates()` (app orders and
+  rejections per FC parent category, via `fed_app_link_best`): 0 points at 22% rejection up to -10 at 34%+.
+- **Kids' items:** the identity reader tags `buyer_intent` (`parent_need`, `gift_toy`, `kid_impulse`, `prank_party`,
+  `not_kids`). On 89 kids/toy app products with 15+ orders: prank 44% rejected, kid impulse 37%, not kids 23%,
+  parent need 20%, gift toy 19%. Penalty: prank -15, kid impulse -12, parent need / gift toy 0 (replaces the
+  category penalty for tagged kids' items). The tag definitions were tuned on these same products; recheck on new data.
+- Simulated on 277 v1.3 scores: 74 change by one tier (51 down, 23 up).

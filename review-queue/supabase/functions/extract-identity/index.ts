@@ -27,11 +27,23 @@ label) and the Arabic name. Report:
   false for things that sell all year but peak in a season (blanket, fan, perfume gift set, mug). false if none.
   General decorative lights (LED string, curtain, rope, fairy or waterfall lights) are used all year in Iraq for
   weddings, Ramadan, Eid and home decoration: season none, not strict, unless the product itself is clearly
-  Christmas-shaped (tree, Santa, reindeer, snowman, Christmas ornaments).`;
+  Christmas-shaped (tree, Santa, reindeer, snowman, Christmas ornaments).
+- buyer_intent: who wants this product, for items used by or with children. In Iraq, toys that a child begs for
+  are often ordered from a parent's phone and refused at the door, while things parents choose are kept.
+  "parent_need": a parent buys it for the child's safety, care, health, sleep, feeding, learning or physical
+    development (baby gear, protective gear, educational or developmental items).
+  "gift_toy": a toy a parent or relative picks as a present or for play at home (kids' cameras, play tents,
+    scooters and bikes, musical toys, craft and creative kits, plush toys).
+  "kid_impulse": a toy a child sees in an ad and wants right away, mostly boys' action toys: any toy vehicle
+    (remote-control, stunt, die-cast model or ride-on), video-game devices and consoles, toy guns and weapons,
+    toy drones, fighting or action toys.
+  "prank_party": prank, challenge, dare or party game items meant to shock or trick people.
+  "not_kids": anything else, including hobby, game or decor items mainly bought by adults.`;
 
 const SCHEMA = {
   type: "object", additionalProperties: false,
-  required: ["model_codes", "brand", "name_en", "category_en", "specs", "packaging_photo", "season", "season_strict"],
+  required: ["model_codes", "brand", "name_en", "category_en", "specs", "packaging_photo", "season", "season_strict",
+    "buyer_intent"],
   properties: {
     model_codes: { type: "array", items: { type: "string" } },
     brand: { anyOf: [{ type: "string" }, { type: "null" }] },
@@ -42,6 +54,7 @@ const SCHEMA = {
     season: { type: "string", enum: ["winter", "summer", "ramadan", "eid_fitr", "eid_adha", "muharram", "arbaeen",
       "christmas_new_year", "valentines", "mothers_day", "back_to_school", "none"] },
     season_strict: { type: "boolean" },
+    buyer_intent: { type: "string", enum: ["not_kids", "parent_need", "gift_toy", "kid_impulse", "prank_party"] },
   },
 };
 
