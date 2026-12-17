@@ -19,3 +19,18 @@ Built in a Lovable draft; nothing goes live until Ahmed accepts the draft.
 
 ## The Lovable prompt
 See `MY_SUGGESTIONS_LOVABLE_PROMPT.md` (sent as-is).
+
+## Database lock: buyers see only their own data (applied 17 Dec 2026)
+Migration `buyer_own_data_rls` (source: `supabase/buyer_own_data_rls.sql`, rollback at the end of that file).
+Before it, any logged-in buyer could read all suggestions, scores and PRs through the API and edit any suggestion.
+For users whose only role is `buyer` (all 20 buyers today), restrictive RLS policies now allow:
+- `buyer_suggestions`: read and edit own rows only.
+- `inputs`: own inputs plus account-manager request inputs (Market Check needs them); edit own only.
+- `review_scores`, `ghost_tests`, `ghost_test_reseller_results`, `suggestion_gate_events`, `buyer_suggestion_status_log`: own suggestions only.
+- `purchase_orders`, `po_status_timestamps`: PRs on own suggestions only; no creating or changing PRs, tests or PR dates.
+Everyone else (admin, reviewer, supervisor, account manager), edge functions and the gate jobs are unchanged.
+Checked as a real buyer: 5,885 own suggestions visible, 0 of other buyers; 499 own scores of 1,518; 348 own PRs of 1,101;
+Market Check's 1,070 request rows still visible; submitting and editing own suggestions works; editing others' changes 0 rows.
+Admin, reviewer and account manager counts unchanged. Queries stay fast (20-130 ms).
+Not covered: on a buyer's own suggestion row the gate match fields (gate_note, matched product) are still readable through
+the API, although the page no longer shows them.
