@@ -1,8 +1,10 @@
-// match-suggestions: SHADOW MODE product matching for the Supply Gate (agreed with Ahmed, 16 Dec 2026).
+// match-suggestions: product matching for the Supply Gate (shadow mode from 16 Dec 2026; since 17 Dec its in-app
+// answers are used by the gate: a stocked app product that is the same, possibly the same, or does the same job without
+// the new item being a clear upgrade holds the suggestion for review; see gate_inapp_match()).
 // For each new suggestion, takes up to 3 candidates from match_pending() (same model code, near-identical standard
 // name, or photo fingerprint 0.5-0.79), asks Haiku whether each pair is the same product, and asks Sonnet when Haiku
-// does not say "different". Saves verdicts to suggestion_match_shadow; the view match_shadow_report shows what the
-// gate WOULD have done. It changes no suggestion, ghost test or gate decision.
+// does not say "different" (or says an app product does the same job). Saves verdicts to suggestion_match_shadow;
+// this function itself changes no suggestion: the gate reads the in-app verdicts (setting match_inapp_hold_enabled).
 // Called every 2 minutes by pg_cron (job "match-suggestions-2m") with the x-scorer-secret header.
 // Settings: match_shadow_enabled, match_shadow_since, match_max_candidates, match_first_model, match_second_model.
 import Anthropic from "npm:@anthropic-ai/sdk";
@@ -16,12 +18,21 @@ model code and a price. Decide whether they are the same product:
 - variant: the same base product but a different size, capacity, colour set, pack count or model version.
 - different: different products, even if they are the same kind of item (two different heaters are different).
 - unsure: the photos don't show enough to tell.
+Also answer, comparing A (the new suggestion) with B:
+- same_job: true if A does the same job for the customer as B, so a customer who already has one would not need the
+  other (two extension cord reels, two oil heaters, two over-sink dish racks), even if brand, colour or design differ.
+  false if they solve different problems or are used in clearly different ways.
+- clear_upgrade: true only if A is clearly better than B in a way a seller could advertise as new: notably bigger,
+  longer, more powerful, more functions, or a new mechanism. A lower price, another brand or colour, or a few more
+  sockets is not a clear upgrade.
 Give a confidence from 0 to 100 and one short English reason naming what decided it.`;
 
 const SCHEMA = {
-  type: "object", additionalProperties: false, required: ["verdict", "confidence", "reason"],
+  type: "object", additionalProperties: false, required: ["verdict", "same_job", "clear_upgrade", "confidence", "reason"],
   properties: {
     verdict: { type: "string", enum: ["same", "variant", "different", "unsure"] },
+    same_job: { type: "boolean" },
+    clear_upgrade: { type: "boolean" },
     confidence: { type: "integer" },
     reason: { type: "string" },
   },
@@ -88,11 +99,14 @@ Deno.serve(async (req) => {
         const other = await side(c.cand_ref);
         if (!me.url || !other.url) continue;
         const h = await compare(first, me, other);
-        const row: any = { ...c, haiku_verdict: h.verdict, haiku_reason: h.reason, final_verdict: h.verdict };
-        if (h.verdict !== "different") {
+        const row: any = { ...c, haiku_verdict: h.verdict, haiku_reason: h.reason, final_verdict: h.verdict,
+          same_job: h.same_job, clear_upgrade: h.clear_upgrade };
+        // Sonnet confirms anything Haiku doesn't call different, and any app product Haiku says does the same job.
+        if (h.verdict !== "different" || (c.cand_kind === "app" && h.same_job && !h.clear_upgrade)) {
           const so = await compare(second, me, other);
           sonnetCalls++;
-          Object.assign(row, { sonnet_verdict: so.verdict, sonnet_reason: so.reason, final_verdict: so.verdict });
+          Object.assign(row, { sonnet_verdict: so.verdict, sonnet_reason: so.reason, final_verdict: so.verdict,
+            same_job: so.same_job, clear_upgrade: so.clear_upgrade });
         }
         if (row.final_verdict !== "different") matches++;
         rows.push(row);

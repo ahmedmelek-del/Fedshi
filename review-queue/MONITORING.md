@@ -50,3 +50,15 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
   parent need 20%, gift toy 19%. Penalty: prank -15, kid impulse -12, parent need / gift toy 0 (replaces the
   category penalty for tagged kids' items). The tag definitions were tuned on these same products; recheck on new data.
 - Simulated on 277 v1.3 scores: 74 change by one tier (51 down, 23 up).
+
+## Same-function "already in app" hold (17 Dec 2026)
+
+- Why: SUG-18297 (Marshaall extension reel, 3,700 IQD) passed although AFRCH (OTTO extension reel, 64 in stock) is on the app.
+  Photo match was 0.55 and the matcher judged them "different product" (other brand), so nothing fired.
+- Rule (Ahmed): "already in the App" means the same function, unless the new item is a clear upgrade; a much cheaper
+  version is held too, for review.
+- How: `match-suggestions` now also answers `same_job` and `clear_upgrade` for each pair (Sonnet confirms app pairs).
+  `gate_inapp_match(ref)` returns a stocked app candidate (stock above `gate_l1_min_stock`) that is same / variant /
+  unsure, or same_job and not clear_upgrade. The gate (Layer 1b) waits up to `gate_wait_for_match_minutes` (30) for
+  the matcher, then holds 12 h with reason `already_in_app` and a note naming the app product and the price difference.
+- Off switch: `match_inapp_hold_enabled = false`.
