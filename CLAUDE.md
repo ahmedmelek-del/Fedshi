@@ -27,6 +27,7 @@ Ahmed then requests the ones he likes from China sourcing.
   - `scrapers/freespyads.py`: freespyads.io, free US Facebook-ads data. Its open CSV is `/data/products.csv`. Commands: `crawl`, `photos`, `stores`.
   - `scrapers/ig_shops.py`: reads watched Instagram shops' Shopify `/products.json` directly.
   - AdSpyre (adspyre.ai, Ahmed's paid Competitor plan, no export): read in Ahmed's Chrome by a local session on his PC, following `product-funnel/poc/ADSPYRE.md`. Gulf winners go to `inbox` (`by: "adspyre"`; since 16 Dec they go through the normal filter: the 10 Dec "always pass" rule gave 0 requests in 163 cards); Iraq ads become the saturation list `meta/iraq_ads`.
+  - Added 17 Dec (`scrapers/apify_sources.py`, needs the Apify key on the environment): Instagram posts and TikTok videos on Arabic "useful products" / COD hashtags (`ig_hashtag`, `tiktok_video`); Meta Ad Library Arabic COD ads, where Saudi/UAE/Kuwait ads running 14+ days are candidates (`meta_ads_<cc>`) and Iraq ads only feed the saturation list. `scrapers/aliexpress_hot.py`: AliExpress hot products shipping to Iraq (`ali_hot`); Ahmed saves its key in the page's "AliExpress key" box (private area `data/users/<id>/aliexpress`), the run copies it to `/root/.fedshi/aliexpress.txt` like the funnel key.
   - `shops.json`: the starting watch list. The live list is the review page's `meta/shops` doc.
 - **Other files:**
   - `seasons.py`: Iraq season windows (Christmas, Valentine, Ramadan, Eids, summer, school).
@@ -58,6 +59,12 @@ Ahmed moved this work to a new Claude account (a different organization).
 - AdSpyre items go through the normal filter.
 - Amazon new-release and best-seller lists cut from the crawl; Amazon stays for Gulf seasonal searches and look-alikes.
 - The Fedshi environment goes back to open web access, so every watched and Instagram store loads.
+
+## Changes on 17 Dec (Ahmed's choices)
+- First run in the new account: 1 of 1,059 judged passed. Ahmed: "the main fix is more reliable sources with better items".
+- New sources above (Apify x3, AliExpress hot products). Ahmed adds the Apify key in the environment settings and signs up for AliExpress Portals.
+- US Facebook ads (`fb_ads_us`) cut in `prefilter.py`: no tools/DIY/hobby/decor/fitness unless a show-effect gadget; only new, fast-growing or 40+ store ads.
+- Review page: Skip asks why with one tap (new reasons: not a good dropshipping item, too similar, wrong photo or info); 634 skips had no reason.
 
 ## Hard rules (security and data)
 - **Secrets:**

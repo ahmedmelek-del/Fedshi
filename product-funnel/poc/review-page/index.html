@@ -99,6 +99,7 @@ main .wrap { padding-block: 16px 40px; display: grid; gap: 12px; }
 .reasons input { width: 100%; font: 14px var(--font-body); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
 .decided { font-size: 12px; color: var(--muted); }
 .reasons .opts button.hint { border-style: dashed; border-color: var(--muted); }
+.reasons .opts button.plain { border: none; background: none; color: var(--muted); text-decoration: underline; }
 .runline { font-size: 13px; padding: 9px 12px; border-radius: 8px; background: var(--chip); color: var(--muted); line-height: 1.4; }
 .runline b { color: var(--ink); font-weight: 600; }
 .runline[data-tone="ok"] { background: var(--go-soft); color: var(--go); }
@@ -235,6 +236,17 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       </form>
       <ul class="inbox" id="inboxList"></ul>
     </details>
+    <details class="addbox" id="keybox">
+      <summary>AliExpress key for the daily run <span id="keyState"></span></summary>
+      <form id="keyForm" novalidate>
+        <p class="fine">From AliExpress Portals (portals.aliexpress.com, once your app is approved). Saved only in your private area of this page; the daily run uses it to fetch hot products that ship to Iraq. Nobody else can read it, and it isn't shown again here.</p>
+        <label class="fld" for="kApp"><span>App key</span><input type="text" id="kApp" autocomplete="off" spellcheck="false"></label>
+        <label class="fld" for="kSecret"><span>App secret</span><input type="password" id="kSecret" autocomplete="off"></label>
+        <label class="fld" for="kTrack"><span>Tracking id (optional)</span><input type="text" id="kTrack" autocomplete="off" spellcheck="false"></label>
+        <button type="submit" id="kBtn">Save key</button>
+        <p class="fine" id="kMsg" role="status"></p>
+      </form>
+    </details>
     <div class="status" id="status">Loading this week's shortlist…</div>
     <div id="list"></div>
   </div>
@@ -244,6 +256,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 (() => {
   // Reason codes are stable keys: each maps to an item feature a future rule or model can learn from.
   const REJECT_REASONS = [
+    ["not_dropship", "Not a good dropshipping item"],
     ["saturated", "Already common in Iraq"],
     ["no_wow", "No wow, hard to demo"],
     ["low_value", "Looks cheap / low value"],
@@ -254,6 +267,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     ["returns", "Quality or return risk"],
     ["season", "Wrong season"],
     ["weak_proof", "Weak proof it sells"],
+    ["similar", "Too similar to another card"],
+    ["wrong_info", "Wrong photo or info"],
   ];
   const APPROVE_REASONS = [
     ["demo", "Strong demo video"],
@@ -271,6 +286,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     const flags = it.flags || "";
     if (status === "rejected") {
       if (it.open <= 2) s.add("saturated");
+      if (!it.image) s.add("wrong_info");
       if (it.wow <= 3) s.add("no_wow");
       if (it.mass <= 3) s.add("niche");
       if (/battery|kg/.test(flags)) s.add("shipping");
@@ -287,7 +303,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   const SUBMITTER_ID = "3bab3426-396f-407b-88e2-85527cee3f3b"; // Ahmed's Commercial Platform user
   const LANDED_MIN = 11700, LANDED_MAX = 25000;
   const STATUS_LABEL = { approved: "Approved", rejected: "Skipped", later: "Later" };
-  const state = { items: [], decisions: {}, filter: "open", canWrite: true, uid: null, openReason: null };
+  const state = { items: [], decisions: {}, filter: "open", canWrite: true, uid: null, openReason: null, pendingSkip: null };
   const $ = id => document.getElementById(id);
   const fmt = n => Number(n).toLocaleString("en-US");
 
@@ -379,10 +395,32 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     [["approved", "Request"], ["later", "Later"], ["rejected", "Skip"]].forEach(([act, label]) => {
       const b = el("button", { type: "button", "data-act": act, "aria-pressed": String(st === act), text: label });
       b.disabled = !state.canWrite;
-      b.addEventListener("click", () => decide(it.id, st === act ? null : act));
+      if (act === "rejected" && st !== "rejected" && state.pendingSkip === it.id) b.setAttribute("aria-pressed", "true");
+      b.addEventListener("click", () => {
+        // Ahmed, 17 Dec: a skip asks why with one tap (634 skips had no reason, so the filter couldn't learn).
+        if (act === "rejected" && st !== "rejected") { state.pendingSkip = state.pendingSkip === it.id ? null : it.id; render(); return; }
+        state.pendingSkip = null;
+        decide(it.id, st === act ? null : act);
+      });
       actions.append(b);
     });
     c.append(actions);
+    if (state.pendingSkip === it.id && st !== "rejected" && state.canWrite) {
+      const hint = suggest(it, "rejected");
+      const ordered = [...REJECT_REASONS].sort((a, b) => Number(hint.has(b[0])) - Number(hint.has(a[0])));
+      const opts = el("div", { class: "opts" });
+      ordered.forEach(([code, label]) => {
+        const b = el("button", { type: "button", "aria-pressed": "false", text: label });
+        if (hint.has(code)) b.classList.add("hint");
+        b.addEventListener("click", () => { state.pendingSkip = null; skipWith(it.id, [code]); });
+        opts.append(b);
+      });
+      const plain = el("button", { type: "button", class: "plain", text: "Skip without a reason" });
+      plain.addEventListener("click", () => { state.pendingSkip = null; skipWith(it.id, []); });
+      opts.append(plain);
+      c.append(el("div", { class: "reasons" },
+        el("p", { text: "Why skip it? One tap skips it with that reason. Dashed ones are suggestions from its scores." }), opts));
+    }
 
     if ((st === "rejected" || st === "approved") && state.canWrite) {
       const list = st === "rejected" ? REJECT_REASONS : APPROVE_REASONS;
@@ -517,6 +555,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     const shown = state.items.filter(it => {
       const st = statusOf(it.id);
       if (state.filter === "reason") return needsReason(it);
+      if (it.id === state.pendingSkip) return true;  // stays until a reason is tapped
       return state.filter === "all" || (state.filter === "open" ? st === "none" : st === state.filter);
     });
     if (state.items.length && !shown.length) {
@@ -546,6 +585,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       if (e && e.code === "invalid_argument") { state.canWrite = false; render(); setStatus("You can view this list but not record decisions. Ask Ahmed for Contributor access.", "warn"); }
       else setStatus("Couldn't save that change. Check your connection and tap it again.", "warn");
     }
+  }
+  function skipWith(id, reasons) {
+    const prev = state.decisions[id] || {};
+    save(id, { status: "rejected", reasons, note: prev.note || "" });
   }
   function decide(id, status) {
     const prev = state.decisions[id] || {};
@@ -732,6 +775,31 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     return set("muted", "Next run today at " + RUN_TIME + " Baghdad." + lastTxt);
   }
 
+  // ---- AliExpress key (17 Dec): stored in Ahmed's private area for the daily run; never read back into the page ----
+  async function keyPath() { return state.uid ? "data/users/" + state.uid + "/aliexpress" : null; }
+  async function showKeyState() {
+    const p = await keyPath();
+    if (!db || !p) return;
+    try { const snap = await db.doc(p).get(); $("keyState").textContent = snap.exists ? "(saved)" : "(not saved yet)"; }
+    catch (e) { $("keyState").textContent = ""; }
+  }
+  $("keyForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const app = $("kApp").value.trim(), secret = $("kSecret").value.trim(), track = $("kTrack").value.trim();
+    const msg = $("kMsg");
+    if (!app || !secret) { msg.textContent = "Enter the app key and the app secret."; return; }
+    const p = await keyPath();
+    if (!db || !p) { msg.textContent = "Sign in to claude.ai first."; return; }
+    $("kBtn").disabled = true;
+    try {
+      await db.doc(p).set({ app_key: app, app_secret: secret, tracking_id: track, at: new Date().toISOString() });
+      $("kApp").value = $("kSecret").value = $("kTrack").value = "";
+      msg.textContent = "Saved. The next daily run starts using it.";
+      showKeyState();
+    } catch (err) { msg.textContent = "Couldn't save it. Try again."; }
+    $("kBtn").disabled = false;
+  });
+
   async function start() {
     render();
     claude.use("assets").then(a => { assets = a; }).catch(() => {});
@@ -741,6 +809,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     const user = await claude.use("user");
     if (user) {
       try { state.uid = await user.id(); } catch (e) {}
+      showKeyState();
       try { const w = await user.can("data.write"); if (w === false) state.canWrite = false; } catch (e) {}
     }
     let gotItems = false;
