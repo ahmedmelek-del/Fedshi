@@ -44,7 +44,8 @@ async function embed(url: string, apiKey: string): Promise<Embed> {
   if (!r) return { kind: "bad_image", detail: "no result for image" };
   if (r.error) return { kind: "bad_image", detail: String(r.error).slice(0, 160) };
   if (!r.objects?.length) return { kind: "no_objects" };
-  const best = r.objects.reduce((b: any, o: any) => (o.score > (b?.score ?? 0) ? o : b), null);
+  // Highest score, else the first object (the API's whole-photo "full_image" fallback has no score).
+  const best = r.objects.reduce((b: any, o: any) => ((o.score ?? 0) > (b?.score ?? 0) ? o : b), r.objects[0]);
   if (!best?.dino_embedding?.length) return { kind: "bad_image", detail: "missing embedding" };
   return { kind: "ok", dino: best.dino_embedding, label: best.label ?? null, score: best.score ?? null };
 }

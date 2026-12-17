@@ -17,3 +17,23 @@ Health checks: `select * from gate_health();` (empty = all good). Cron `gate-hea
 - recognition_down — working hours, new inputs but no photo fingerprints for 3h
 - scoring_behind — 3+ suggestions without an AI score after 1h
 - price_check_empty — last 5 price checks all empty or failed
+
+## Missing photo fingerprints (fixed 17 Dec 2026)
+
+**Root cause:** when the recognition API can't single out a product it returns one `full_image` object (whole-photo
+CLIP + DINO) with no score. `process-input`'s best-object pick (`reduce(..., null)` with `o.score > (b?.score || 0)`)
+drops it, saves `image_embeddings` as `completed` with empty vectors, and the input never gets a fingerprint.
+About 10% of inputs a day (108 in 10 days), e.g. SUG-18262 (same item as AFRQV) passed the gate unchecked.
+
+**Fix in place:**
+- `repair-input-fingerprints` (cron `repair-input-fingerprints-5m`) retries those photos with the same API and keeps the
+  `full_image` fallback; writes only into empty `image_embeddings` rows, then runs `sync_inputs_vectors`.
+  Tracking: `input_fingerprint_repairs`. Settings `input_fp_repair_*`.
+- `embed-stocked-photos` has the same fix.
+- One-line fix for the owner of `process-input`: start the reduce from `result.objects[0]` and compare `(obj.score ?? 0)`.
+
+**New health checks** (`gate_health()`): `recognition_not_processing` (critical: no recognition row 30 min after an
+input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, critical at 5+), and the repair job itself.
+
+**Matcher:** `match_pending()` now reserves one extra candidate slot for the closest stocked app product by name
+(>= `match_app_slot_min_sim`, 0.5), because SUG-18262's real match AFRQV ranked 4th.
