@@ -70,3 +70,12 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
 - Health check fixes: `price_check_empty` ignores `skipped_cap` rows (they had hidden the problem) and only
   alerts while the price check is enabled.
 - To resume after the Price Seeker is fixed: set `gate_price_enabled = true`.
+
+## Matcher cost cut (19 Dec 2026)
+
+- Measured cost was ~$1.55/day (~$46/month): Sonnet re-checked about half of all pairs.
+- Now Sonnet re-checks only: app products (they can hold) when Haiku isn't sure they're different or says they do
+  the same job; past suggestions only when Haiku says variant or unsure. Haiku's "same" on past suggestions agreed
+  with Sonnet 93% of the time (81 of 87), so those are no longer re-checked.
+- On the last 48 h of pairs this would have cut Sonnet calls from 189 to 102: about $0.70/day (~$21/month) for the
+  matcher, ~$24/month for everything.

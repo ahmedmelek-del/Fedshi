@@ -3,7 +3,7 @@
 // the new item being a clear upgrade holds the suggestion for review; see gate_inapp_match()).
 // For each new suggestion, takes up to 3 candidates from match_pending() (same model code, near-identical standard
 // name, or photo fingerprint 0.5-0.79), asks Haiku whether each pair is the same product, and asks Sonnet when Haiku
-// does not say "different" (or says an app product does the same job). Saves verdicts to suggestion_match_shadow;
+// is unsure or says variant (and, for app products, when it isn't sure they're different or says they do the same job). Saves verdicts to suggestion_match_shadow;
 // this function itself changes no suggestion: the gate reads the in-app verdicts (setting match_inapp_hold_enabled).
 // Called every 2 minutes by pg_cron (job "match-suggestions-2m") with the x-scorer-secret header.
 // Settings: match_shadow_enabled, match_shadow_since, match_max_candidates, match_first_model, match_second_model.
@@ -101,8 +101,13 @@ Deno.serve(async (req) => {
         const h = await compare(first, me, other);
         const row: any = { ...c, haiku_verdict: h.verdict, haiku_reason: h.reason, final_verdict: h.verdict,
           same_job: h.same_job, clear_upgrade: h.clear_upgrade };
-        // Sonnet confirms anything Haiku doesn't call different, and any app product Haiku says does the same job.
-        if (h.verdict !== "different" || (c.cand_kind === "app" && h.same_job && !h.clear_upgrade)) {
+        // Sonnet only where it changes outcomes (19 Dec 2026, cost cut): app products (they can hold a suggestion) when
+        // Haiku isn't sure they're different or says they do the same job; past suggestions only when Haiku says
+        // variant or unsure (Haiku's "same" agreed with Sonnet 93% of the time in the first 48 h).
+        const needSonnet = c.cand_kind === "app"
+          ? (h.verdict !== "different" || (h.same_job && !h.clear_upgrade))
+          : (h.verdict === "variant" || h.verdict === "unsure");
+        if (needSonnet) {
           const so = await compare(second, me, other);
           sonnetCalls++;
           Object.assign(row, { sonnet_verdict: so.verdict, sonnet_reason: so.reason, final_verdict: so.verdict,
