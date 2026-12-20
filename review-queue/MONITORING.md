@@ -115,3 +115,11 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
   x-scorer-secret header. "start" costs one paid check (~$0.30); keep polling until status is ready (~5 minutes).
 - Test on SUG-18513: ready in 5 minutes with 66 market rows from 28 sellers (12 exact), median 34,000 IQD,
   action LOWER_WHOLESALE. The Price Seeker returns data again.
+
+## Price check back on, tiers A and B only (20 Dec 2026)
+
+- `gate_price_enabled = true`, `gate_price_tiers = A,B` (Ahmed: evaluate first, then decide whether to spend more).
+  C and D suggestions skip the paid check and are decided on Layer 1 / season / matcher rules alone.
+- Volume: A+B were 199 of 442 passed suggestions in the 7 days before (~28/day, ~$8/day at $0.30), within the
+  daily cap of 32. Price problems still only hold (`gate_price_block_enabled = false`).
+- To widen: set `gate_price_tiers` to e.g. `A,B,C`.
