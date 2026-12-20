@@ -90,3 +90,11 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
   returns a JPEG. The stored photo is unchanged.
 - Not fixed here: process-input (recognition team) still sends the raw HEIC on the first try; the repair job fills
   it within ~5 minutes. Best fix at the source: convert to JPEG when the photo is uploaded.
+
+## Matcher app slot uses photo too (20 Dec 2026)
+
+- SUG-18507 = AFRFR (54 in stock) passed: photo 0.66 but name similarity 0.21, and two older suggestions took both
+  photo slots, so AFRFR was never compared.
+- `match_pending` reserved app slot now takes the closest stocked app product by name (>= match_app_slot_min_sim)
+  OR by photo (0.5-0.79), whichever is closer. Same single slot, so at most one extra pair per suggestion.
+- In the 7 days before the fix this gap affected 34 passed suggestions (~5 a day); Ahmed chose not to re-check them.
