@@ -123,3 +123,10 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
 - Volume: A+B were 199 of 442 passed suggestions in the 7 days before (~28/day, ~$8/day at $0.30), within the
   daily cap of 32. Price problems still only hold (`gate_price_block_enabled = false`).
 - To widen: set `gate_price_tiers` to e.g. `A,B,C`.
+
+## Price Seeker health checks (20 Dec 2026)
+
+- `price_check_empty` now only looks at checks finished in the last 24 hours (it was showing old 17 Dec results).
+- New `price_check_slow`: 3+ checks in 24 h took longer than the 2-hour wait.
+- New `price_check_stuck`: a check started 3+ hours ago and never finished.
+- All three only run while `gate_price_enabled = true`. The `price-gate-5m` job is also watched for failures.
