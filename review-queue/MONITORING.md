@@ -108,3 +108,10 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
   requests. Function `gate_restock_match(ref)`; gate Layer 1c; switch `gate_restock_hold_enabled`.
 - The matcher's reserved app slot now considers app products at any stock level (it was stock > 15 only).
 - "Does the same job" with low stock still passes, as before.
+
+## Price Seeker check (20 Dec 2026)
+
+- price-gate has a one-ticket test mode: POST {"test_ticket":"SUG-...","test_action":"start"|"poll"} with the
+  x-scorer-secret header. "start" costs one paid check (~$0.30); keep polling until status is ready (~5 minutes).
+- Test on SUG-18513: ready in 5 minutes with 66 market rows from 28 sellers (12 exact), median 34,000 IQD,
+  action LOWER_WHOLESALE. The Price Seeker returns data again.

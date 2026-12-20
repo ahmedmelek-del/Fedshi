@@ -22,6 +22,18 @@ Deno.serve(async (req) => {
   const db = createClient(URL, SERVICE, { auth: { persistSession: false } });
   const { data: ok } = await db.rpc("review_scorer_secret_ok", { p: req.headers.get("x-scorer-secret") ?? "" });
   if (ok !== true) return new Response("not allowed", { status: 401 });
+  const body = await req.json().catch(() => ({}));
+  // Test mode: start or poll one check for one ticket, to see whether the Price Seeker returns data. Saves nothing
+  // to the gate queue (the check itself is saved by pricing-check as usual and costs one paid run on "start").
+  if (typeof body.test_ticket === "string" && /^SUG-\d+$/.test(body.test_ticket)) {
+    const r = await pricing({ action: body.test_action === "start" ? "start" : "poll", item_code: body.test_ticket,
+      trigger: "manual" });
+    const res = r.result ?? {};
+    return Response.json({ check: r.check ? { status: r.check.status, error: r.check.error ?? null } : null,
+      started: r.started ?? null, cached: r.cached ?? null, skipped_cap: r.skipped_cap ?? null,
+      result_keys: Object.keys(res).slice(0, 40), market_rows: Array.isArray(res.market) ? res.market.length : null,
+      action: res.action ?? null });
+  }
   const { data: en } = await db.from("settings").select("value").eq("key", "gate_price_enabled").maybeSingle();
   if (en?.value !== "true") return Response.json({ skipped: "disabled" });
 
