@@ -98,3 +98,13 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
 - `match_pending` reserved app slot now takes the closest stocked app product by name (>= match_app_slot_min_sim)
   OR by photo (0.5-0.79), whichever is closer. Same single slot, so at most one extra pair per suggestion.
 - In the 7 days before the fix this gap affected 34 passed suggestions (~5 a day); Ahmed chose not to re-check them.
+
+## Restock review hold (20 Dec 2026)
+
+- SUG-18513 = AFR9M (bed mite vacuum, passed its ghost test, 134 orders in its first month) passed the gate because
+  AFR9M was down to 8 in stock and the in-app rule only counts stock above 15.
+- Ahmed's rule: when the matcher says a suggestion is the SAME product as an app product with stock <= 15
+  (gate_l1_min_stock), hold it as `resourcing_review` with no auto-reject ("restock?"), like auto-raised resourcing
+  requests. Function `gate_restock_match(ref)`; gate Layer 1c; switch `gate_restock_hold_enabled`.
+- The matcher's reserved app slot now considers app products at any stock level (it was stock > 15 only).
+- "Does the same job" with low stock still passes, as before.
