@@ -16,13 +16,21 @@ const ITEM_ID_API = "https://trendify-web-api.fedshi.ice.global/item-identificat
 type Embed = { kind: "ok"; clip: number[]; dino: number[]; label: string | null; score: number | null; count: number }
   | { kind: "no_objects" } | { kind: "bad_image"; detail: string } | { kind: "api_down"; detail: string };
 
+// iPhone photos arrive as HEIC/HEIF, which the recognition API and Claude can't read (first seen 20 Dec 2026,
+// SUG-18503/18505). Supabase Storage converts them to JPEG on the fly through its render endpoint.
+function aiImageUrl(url: string): string {
+  if (!url || !/\.(heic|heif)(\?|$)/i.test(url) || !url.includes("/storage/v1/object/public/")) return url;
+  return url.split("?")[0].replace("/storage/v1/object/public/", "/storage/v1/render/image/public/") + "?width=1600&quality=80";
+}
+
 async function embed(url: string, apiKey: string): Promise<Embed> {
+  const sendUrl = aiImageUrl(url);
   let res: Response;
   try {
     res = await fetch(ITEM_ID_API, {
       method: "POST",
       headers: { "X-API-Key": apiKey, "Content-Type": "application/json" },
-      body: JSON.stringify({ image_urls: [url] }),
+      body: JSON.stringify({ image_urls: [sendUrl] }),
       signal: AbortSignal.timeout(60_000),
     });
   } catch (e) {
@@ -34,7 +42,7 @@ async function embed(url: string, apiKey: string): Promise<Embed> {
   }
   if (!res.ok) { await res.body?.cancel(); return { kind: "bad_image", detail: `recognition API ${res.status}` }; }
   const data = await res.json().catch(() => null);
-  const r = data?.results?.[url];
+  const r = data?.results?.[sendUrl] ?? data?.results?.[url];
   if (!r) return { kind: "bad_image", detail: "no result for image" };
   if (r.error) return { kind: "bad_image", detail: String(r.error).slice(0, 160) };
   if (!r.objects?.length) return { kind: "no_objects" };

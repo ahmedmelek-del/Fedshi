@@ -79,3 +79,14 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
   with Sonnet 93% of the time (81 of 87), so those are no longer re-checked.
 - On the last 48 h of pairs this would have cut Sonnet calls from 189 to 102: about $0.70/day (~$21/month) for the
   matcher, ~$24/month for everything.
+
+## iPhone HEIC photos (20 Dec 2026)
+
+- SUG-18503 and SUG-18505 (both from one buyer, 20 Dec) were uploaded as .heic. The recognition API answered
+  "external preprocess-embed service returned status 500" and Claude rejected the file format, so they had no
+  fingerprint, no identity and no AI score, and the gate kept waiting (banner: fingerprint_missing).
+- Fix: score-suggestions, extract-identity, match-suggestions and repair-input-fingerprints send HEIC/HEIF photos
+  through Supabase Storage's render endpoint (`/storage/v1/render/image/public/...?width=1600&quality=80`), which
+  returns a JPEG. The stored photo is unchanged.
+- Not fixed here: process-input (recognition team) still sends the raw HEIC on the first try; the repair job fills
+  it within ~5 minutes. Best fix at the source: convert to JPEG when the photo is uploaded.

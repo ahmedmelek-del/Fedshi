@@ -10,6 +10,13 @@
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+// iPhone photos arrive as HEIC/HEIF, which the recognition API and Claude can't read (first seen 20 Dec 2026,
+// SUG-18503/18505). Supabase Storage converts them to JPEG on the fly through its render endpoint.
+function aiImageUrl(url: string): string {
+  if (!url || !/\.(heic|heif)(\?|$)/i.test(url) || !url.includes("/storage/v1/object/public/")) return url;
+  return url.split("?")[0].replace("/storage/v1/object/public/", "/storage/v1/render/image/public/") + "?width=1600&quality=80";
+}
+
 const SYSTEM = `You compare two product listings for Fedshi, an Iraqi e-commerce company, to stop the same product being
 tested or bought twice. Each listing has a photo (sometimes only the box or a pile of stock), an Arabic name, an AI-read
 model code and a price. Decide whether they are the same product:
@@ -79,8 +86,8 @@ Deno.serve(async (req) => {
       model, max_tokens: 3000, system: SYSTEM,
       output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
       messages: [{ role: "user", content: [
-        { type: "text", text: "Listing A" }, { type: "image", source: { type: "url", url: a.url } }, { type: "text", text: a.text },
-        { type: "text", text: "Listing B" }, { type: "image", source: { type: "url", url: b.url } }, { type: "text", text: b.text },
+        { type: "text", text: "Listing A" }, { type: "image", source: { type: "url", url: aiImageUrl(a.url) } }, { type: "text", text: a.text },
+        { type: "text", text: "Listing B" }, { type: "image", source: { type: "url", url: aiImageUrl(b.url) } }, { type: "text", text: b.text },
       ] }],
     } as any);
     if (resp.stop_reason === "refusal") throw new Error("refused");

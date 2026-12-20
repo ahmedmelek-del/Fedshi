@@ -134,9 +134,16 @@ function scoreOne(r: Row, j: Judge, model: string) {
   };
 }
 
+// iPhone photos arrive as HEIC/HEIF, which the recognition API and Claude can't read (first seen 20 Dec 2026,
+// SUG-18503/18505). Supabase Storage converts them to JPEG on the fly through its render endpoint.
+function aiImageUrl(url: string): string {
+  if (!url || !/\.(heic|heif)(\?|$)/i.test(url) || !url.includes("/storage/v1/object/public/")) return url;
+  return url.split("?")[0].replace("/storage/v1/object/public/", "/storage/v1/render/image/public/") + "?width=1600&quality=80";
+}
+
 async function imageBlock(url: string) {
   // Send the photo as base64 so a slow or unusual image host can't fail the request.
-  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  const res = await fetch(aiImageUrl(url), { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`photo ${res.status}`);
   let type = (res.headers.get("content-type") || "").split(";")[0].trim();
   if (!["image/jpeg", "image/png", "image/gif", "image/webp"].includes(type)) type = "image/jpeg";
