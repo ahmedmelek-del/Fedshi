@@ -298,15 +298,20 @@ def store_photo(r):
         t = {w[:5] for w in re.findall(r'[a-z0-9]+', title.lower())}
         return want and sum(w[:5] in t for w in want) / len(want) >= 0.6
 
-    def first_image(p):
-        img = p.get('image') or (p.get('featured_image') or {}).get('url') or ''
-        if not img and p.get('images'):
-            img = p['images'][0] if isinstance(p['images'][0], str) else p['images'][0].get('src', '')
-        return ('https:' + img) if img.startswith('//') else img
+    def first_image(p):  # stores answer in several shapes: a link, or {"src"/"url": link}, or a list of either
+        if not isinstance(p, dict):
+            return ''
+        for v in (p.get('image'), p.get('featured_image'), (p.get('images') or [None])[0]):
+            if isinstance(v, dict):
+                v = v.get('src') or v.get('url')
+            if isinstance(v, str) and v:
+                return ('https:' + v) if v.startswith('//') else v
+        return ''
     url = r.get('url') or ''
     if '/products/' in url and 'freespyads.io' not in url:
         try:
-            p = json.loads(get(url.split('?')[0] + '.json', tries=2) or '{}').get('product') or {}
+            p = json.loads(get(url.split('?')[0] + '.json', tries=2) or '{}')
+            p = (p.get('product') if isinstance(p, dict) else None) or {}
             if first_image(p):
                 return first_image(p), url
         except ValueError:
@@ -319,15 +324,18 @@ def store_photo(r):
         try:
             res = json.loads(get(f'https://{st}/search/suggest.json?q={q}&resources%5Btype%5D=product&resources%5Blimit%5D=3', tries=1) or '{}')
             prods = res['resources']['results']['products']
+            if not isinstance(prods, list):
+                raise TypeError
         except (ValueError, KeyError, TypeError):
             try:  # no search endpoint: read the store's whole catalogue (small dropshipping stores)
-                prods = json.loads(get(f'https://{st}/products.json?limit=250', tries=1) or '{}').get('products', [])
+                prods = json.loads(get(f'https://{st}/products.json?limit=250', tries=1) or '{}')
+                prods = [p for p in (prods.get('products') or [] if isinstance(prods, dict) else []) if isinstance(p, dict)]
                 for p in prods:
                     p['url'] = '/products/' + p.get('handle', '')
             except ValueError:
                 continue
         for p in prods:
-            if match(p.get('title', '')) and first_image(p):
+            if isinstance(p, dict) and match(p.get('title') or '') and first_image(p):
                 return first_image(p), f"https://{st}{p.get('url', '').split('?')[0]}"
     return '', ''
 
@@ -343,7 +351,11 @@ def photos(pool_path, cand_path='data/candidates.json'):
     # First the real photo from a store that sells it (exact product); AliExpress look-alikes only for the rest.
     img, src = {}, {}
     for r in need:
-        im, at = store_photo(r)
+        try:
+            im, at = store_photo(r)
+        except Exception as e:  # one store's odd answer must not stop the photo step (20 Dec crash)
+            print(f"store photo failed for {r.get('asin')}: {str(e)[:120]}", file=sys.stderr)
+            im, at = '', ''
         if im:
             img[r['asin']], src[r['asin']] = im, f'the US store selling it ({at})'
     print(f'store photos for {len(img)} of {len(need)} FreeSpyAds rows', file=sys.stderr)

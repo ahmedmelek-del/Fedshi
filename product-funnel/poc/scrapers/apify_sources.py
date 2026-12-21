@@ -41,14 +41,27 @@ def rotate(lst, n):
     return [lst[(DAY * n + k) % len(lst)] for k in range(min(n, len(lst)))]
 
 
-def run_actor(actor, body, cap):
-    url = (f'https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items'
-           f'?timeout=280&maxTotalChargeUsd={cap}')
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), method='POST',
+def _api(path, body=None, timeout=90):
+    req = urllib.request.Request('https://api.apify.com/v2/' + path, method='POST' if body is not None else 'GET',
+                                 data=json.dumps(body).encode() if body is not None else None,
                                  headers={'Content-Type': 'application/json', 'Authorization': 'Bearer dummy'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def run_actor(actor, body, cap, max_wait=900):
+    """Start the actor, wait for it (up to max_wait s; a 280 s synchronous call timed out on 16 Dec), return its
+    dataset items. maxTotalChargeUsd caps the spend of this run. The proxy adds the Apify token."""
+    import time
     try:
-        with urllib.request.urlopen(req, timeout=300) as r:
-            items = json.load(r)
+        run = _api(f'acts/{actor}/runs?maxTotalChargeUsd={cap}&waitForFinish=60', body)['data']
+        t0 = time.time()
+        while run.get('status') in ('READY', 'RUNNING') and time.time() - t0 < max_wait:
+            run = _api(f"actor-runs/{run['id']}?waitForFinish=60")['data']
+        if run.get('status') not in ('SUCCEEDED', 'TIMED-OUT', 'ABORTED', 'RUNNING'):
+            print(f"Apify {actor}: run {run.get('status')}", file=sys.stderr)
+        # Partial results are still useful when a run hit its spend cap or the wait ran out.
+        items = _api(f"datasets/{run['defaultDatasetId']}/items?clean=true&format=json", timeout=120)
         return items if isinstance(items, list) else []
     except Exception as e:  # 401 = no key on the environment
         print(f'Apify {actor}: {str(e)[:160]}', file=sys.stderr)

@@ -148,15 +148,10 @@ def apify(out, per_day=8):
     day = dt.date.today().toordinal()
     qs = [APIFY_QUERIES[(day * per_day + k) % len(APIFY_QUERIES)] for k in range(per_day)]
     body = {'searchQueries': qs, 'market': 'us', 'maxProductsPerSource': 10}
-    url = f'https://api.apify.com/v2/acts/{APIFY_ACTOR}/run-sync-get-dataset-items?timeout=280'
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), method='POST',
-                                 headers={'Content-Type': 'application/json', 'Authorization': 'Bearer dummy'})
-    try:
-        with urllib.request.urlopen(req, timeout=300) as r:
-            items = json.load(r)
-    except Exception as e:
-        print(f'Apify TikTok: {str(e)[:160]}', file=sys.stderr)
-        items = []
+    # Started and waited for (up to 15 min): the 280 s synchronous call timed out 3 times on 16 Dec.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from apify_sources import run_actor
+    items = run_actor(APIFY_ACTOR, body, 0.3)
     rows = {}
     for p in items if isinstance(items, list) else []:
         if not p.get('productId') or not p.get('title'):

@@ -32,7 +32,10 @@ EVENTS = [
      'queries': ['valentines gifts for her', 'eternal rose gift box', 'valentines gifts for him']},
     {'id': 'ramadan', 'name': 'Ramadan', 'date': '2027-02-08',
      'keywords': r'ramadan|ramadhan|fanoos|fanous|crescent lantern|iftar|suhoor|quran|prayer mat|tasbih|misbaha|islamic',
-     'queries': ['ramadan decorations', 'ramadan lantern', 'quran speaker', 'prayer mat', 'iftar serving']},
+     # 21 Dec: Ramadan passes so far are show-effect lights (mosque wall projector, crescent shadow lamp); 'iftar serving'
+     # only found porcelain and glass (always rejected as fragile) and Ahmed skipped a Quran speaker lamp.
+     'queries': ['ramadan decorations', 'ramadan lantern', 'ramadan projector light', 'crescent moon night light',
+                 'mosque night light', 'azan clock', 'prayer mat']},
     {'id': 'eid_fitr', 'name': 'Eid al-Fitr', 'date': '2027-03-10',
      'keywords': r'\beid\b|eidi|eid mubarak',
      'queries': ['eid decorations', 'eid gifts', 'eidi money envelope']},
