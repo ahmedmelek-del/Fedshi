@@ -130,3 +130,10 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
 - New `price_check_slow`: 3+ checks in 24 h took longer than the 2-hour wait.
 - New `price_check_stuck`: a check started 3+ hours ago and never finished.
 - All three only run while `gate_price_enabled = true`. The `price-gate-5m` job is also watched for failures.
+
+## Recognition outage, 20-21 Dec 2026, and wait-during-outage rule
+
+- Item Identification API returned 503 ("failure to get a peer from the ring-balancer") from 20 Dec 21:42 to 21 Dec ~09:57 Baghdad. 30 suggestions passed unchecked after the 3-hour wait. Banner was red from 22:30.
+- Re-check after recovery: 7 of the 30 would have been held as duplicates (SUG-18568, 18596, 18597, 18598, 18599, 18600, 18601). Not changed.
+- New rule: while a critical `recognition_down` or `fingerprint_missing` alert is open, the gate keeps waiting for the fingerprint (up to 24 hours) instead of passing unchecked after 3 hours. Function `gate_recognition_outage()`, setting `gate_wait_during_outage` (true).
+- Sent to Mohammad: the 503 outage, Gemini 429 quota on `generate-input-description`, Vertex token mint 400 in `process-input`.
