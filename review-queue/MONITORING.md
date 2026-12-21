@@ -137,3 +137,10 @@ input arrives), `fingerprint_missing` (no fingerprint 45 min after arriving, cri
 - Re-check after recovery: 7 of the 30 would have been held as duplicates (SUG-18568, 18596, 18597, 18598, 18599, 18600, 18601). Not changed.
 - New rule: while a critical `recognition_down` or `fingerprint_missing` alert is open, the gate keeps waiting for the fingerprint (up to 24 hours) instead of passing unchecked after 3 hours. Function `gate_recognition_outage()`, setting `gate_wait_during_outage` (true).
 - Sent to Mohammad: the 503 outage, Gemini 429 quota on `generate-input-description`, Vertex token mint 400 in `process-input`.
+
+## Price check: loss hold, reuse, priority (21 Dec 2026)
+
+- `gate_price_decide`: a CHECK result (similar-only matches) is held when `reseller_profit_rec` < -`gate_price_check_loss_iqd` (10000). Note says to check if our item differs or the cost is wrong.
+- Reuse: before paying, `gate_price_reuse_code(ticket)` looks for a matcher 'same' earlier suggestion with a non-empty check in the last `gate_price_reuse_days` (30). The queue row is written ready, `paid=false`, `facts.reused_from`. Reused rows don't count toward the daily cap.
+- `gate_price_work` starts queued checks by AI score (highest first), so A items get the budget first when the cap is tight.
+- Views: `gate_price_results` (one row per check, incl. reused_from) and `gate_price_sellers` (Iraqi sellers with Ad Library links).
